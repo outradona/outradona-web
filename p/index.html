@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A sua proposta · Outra Dona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffafa;--card:#fff;--ink:#1d1418;--mute:#6b5d63;--line:#efe2e6;--panel:#fbf0f3;--blush:#f8dbe3;--amora:#8c1d40;--kraft:#d4a86a;--ok:#2f7d4f;--no:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif}
+.top{background:var(--amora);color:#fff;padding:22px 18px 26px;text-align:center}
+.top .logo{font:400 30px/1 'DM Serif Display',Georgia,serif;letter-spacing:.01em}
+.top p{margin:6px 0 0;opacity:.85;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:22px 16px 140px}
+h1{font:400 32px/1.15 'DM Serif Display',Georgia,serif;margin:0 0 8px}
+.just{text-align:justify;hyphens:auto}
+.nota{background:var(--panel);border-radius:14px;padding:14px 16px;margin:14px 0 22px}
+.capa{width:100%;border-radius:16px;margin:0 0 18px;display:block}
+.peca{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:0 0 18px;box-shadow:0 6px 20px rgb(140 29 64 / .07)}
+.peca img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--blush)}
+.peca .in{padding:14px 16px 16px}
+.peca h2{font:400 22px/1.2 'DM Serif Display',Georgia,serif;margin:0}
+.meta{color:var(--mute);font-size:15px;margin:4px 0 8px}
+.preco{font:400 24px/1 'DM Serif Display',Georgia,serif;color:var(--amora)}
+.med{font-size:14px;color:var(--mute);margin:8px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button,.btn{font:600 15px/1 Figtree,system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.quero[aria-pressed=true]{background:var(--amora);border-color:var(--amora);color:#fff}
+.g[aria-pressed=true].sim{background:#e6f3ea;border-color:var(--ok);color:var(--ok)}
+.g[aria-pressed=true].nao{background:#fbe9e8;border-color:var(--no);color:var(--no)}
+label{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+input,textarea{width:100%;font:16px Figtree,system-ui,sans-serif;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;color:var(--ink)}
+textarea{min-height:90px}
+.barra{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgb(0 0 0 / .08);padding:12px 16px max(12px,env(safe-area-inset-bottom))}
+.barra .in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.tot{font-size:14px;color:var(--mute)}.tot b{display:block;font:400 24px/1.1 'DM Serif Display',Georgia,serif;color:var(--ink)}
+.pri{background:var(--amora);border-color:var(--amora);color:#fff}
+.pri:disabled{opacity:.5}
+.ok{background:#e6f3ea;border:1px solid var(--ok);border-radius:14px;padding:16px;margin:18px 0}
+.aviso{color:var(--mute);font-size:14px;margin-top:22px}
+.c{text-align:center;padding:60px 10px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo">Outra Dona</div><p>Peças com história, escolhidas a dedo</p></header>
+<main id="m"><p class="c">A abrir a sua proposta…</p></main>
+<div class="barra" id="barra" hidden><div class="in"><div class="tot" id="tot"></div><button class="pri" id="enviar">Enviar escolha</button></div></div>
+<script>
+const URL_='https://omvwffdfkxprkhlyglxl.supabase.co',KEY='sb_publishable_R4Sg7fhwThLngjsJKg6K-w_27JiG2Hk';
+const t=new URLSearchParams(location.search).get('t')||'';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>Number(v)||0;const eur=v=>n(v).toLocaleString('pt-PT',{style:'currency',currency:'EUR',minimumFractionDigits:n(v)%1?2:0});
+async function rpc(f,body){const r=await fetch(URL_+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(m||('erro '+r.status))}return r.json()}
+let P=null;const quero=new Set(),gosto={};
+function med(p){const m=[];if(n(p.axila))m.push('axila a axila '+p.axila);if(n(p.cintura))m.push('cintura '+p.cintura);if(n(p.anca))m.push('anca '+p.anca);if(n(p.comprimento))m.push('comprimento '+p.comprimento);if(n(p.entrepernas))m.push('entrepernas '+p.entrepernas);return m.length?'Medidas da peça deitada (cm): '+m.join(' · ')+(p.medOrigem&&/IA|estim/i.test(p.medOrigem)?' (aproximadas)':''):''}
+function total(){const ps=P.pecas;if(quero.size===ps.length&&n(P.preco))return n(P.preco);return ps.filter(p=>quero.has(p.id)).reduce((s,p)=>s+n(p.preco),0)}
+function barra(){const tt=total();$('#tot').innerHTML=quero.size?'<b>'+eur(tt)+'</b>'+quero.size+' de '+P.pecas.length+' peças'+(quero.size===P.pecas.length&&n(P.preco)?' · preço do conjunto':''):'Escolha as peças que quer';$('#enviar').disabled=!quero.size&&!Object.keys(gosto).length}
+function desenhar(){
+ const ps=P.pecas;const soma=ps.reduce((s,p)=>s+n(p.preco),0);
+ $('#m').innerHTML='<h1>'+esc(P.titulo||'A sua proposta')+'</h1>'+
+ (P.nota?'<div class="nota just">'+esc(P.nota)+'</div>':'')+
+ '<p class="just">Veja cada peça com calma. Carregue em <b>«Quero»</b> nas que quer receber e diga-nos o que achou das outras: ajuda-nos a acertar na próxima. Só paga o que escolher.'+(n(P.preco)&&n(P.preco)<soma?' Se ficar com todas, o conjunto fica por <b>'+eur(P.preco)+'</b> em vez de '+eur(soma)+'.':'')+'</p>'+
+ (P.capa?'<img class="capa" src="'+esc(P.capa)+'" alt="As peças da proposta">':'')+
+ ps.map(p=>'<article class="peca">'+(p.foto?'<img src="'+esc(p.foto)+'" alt="'+esc([p.marca,p.tipo].filter(Boolean).join(' '))+'" loading="lazy">':'')+'<div class="in"><h2>'+esc(p.marca||'Peça')+'</h2><div class="meta">'+esc([p.tipo,p.tamanho&&('tamanho '+p.tamanho),p.cor,p.estado].filter(Boolean).join(' · '))+'</div><div class="preco">'+eur(p.preco)+'</div>'+(p.defeitos?'<p class="med">Atenção: '+esc(p.defeitos)+'</p>':'')+(med(p)?'<p class="med">'+esc(med(p))+'</p>':'')+
+ '<div class="acts"><button class="quero" data-q="'+esc(p.id)+'" aria-pressed="'+quero.has(p.id)+'">'+(quero.has(p.id)?'✓ Quero':'Quero')+'</button><button class="g sim" data-g="'+esc(p.id)+'" data-v="sim" aria-pressed="'+(gosto[p.id]==='sim')+'">Gosto</button><button class="g nao" data-g="'+esc(p.id)+'" data-v="nao" aria-pressed="'+(gosto[p.id]==='nao')+'">Não é para mim</button></div></div></article>').join('')+
+ '<label for="nome">O seu nome</label><input id="nome" autocomplete="given-name" maxlength="80">'+
+ '<label for="com">Algum comentário? (tamanho, cores, o que procura)</label><textarea id="com" maxlength="1000"></textarea>'+
+ '<p class="aviso just">'+esc([P.envio,P.devolucoes&&('Devoluções: '+P.devolucoes)].filter(Boolean).join(' · '))+'</p><div id="fim"></div>';
+ $('#barra').hidden=false;barra();
+}
+document.addEventListener('click',e=>{
+ const q=e.target.closest('[data-q]'),g=e.target.closest('[data-g]');
+ if(q){const id=q.dataset.q;quero.has(id)?quero.delete(id):(quero.add(id),gosto[id]='sim');const y=scrollY;desenhar();scrollTo(0,y)}
+ if(g){const id=g.dataset.g;gosto[id]=gosto[id]===g.dataset.v?undefined:g.dataset.v;if(gosto[id]==='nao')quero.delete(id);if(!gosto[id])delete gosto[id];const y=scrollY;const nm=$('#nome')?.value,cm=$('#com')?.value;desenhar();$('#nome').value=nm||'';$('#com').value=cm||'';scrollTo(0,y)}
+});
+$('#enviar').onclick=async()=>{
+ const b=$('#enviar');b.disabled=true;b.textContent='A enviar…';
+ try{
+  await rpc('proposta_responder',{t,escolhidas:[...quero],gostos:gosto,comentario:$('#com').value,nome:$('#nome').value});
+  const tt=total();const sinal=Math.ceil(tt*n(P.sinal)/100);
+  $('#barra').hidden=true;
+  $('#m').innerHTML='<h1>Obrigada'+($('#nome').value?', '+esc($('#nome').value.split(' ')[0]):'')+'!</h1><div class="ok just">Recebemos a sua escolha: <b>'+quero.size+' peça(s), '+eur(tt)+'</b>. '+(quero.size?(sinal?'Para as reservarmos, envie um sinal de <b>'+eur(sinal)+'</b>'+(P.mbway?' por MB WAY para o <b>'+esc(P.mbway)+'</b>':'')+'. O resto paga quando as receber.':'')+' Vamos responder-lhe em breve por mensagem.':'Obrigada pela sua opinião: vamos usá-la para a próxima proposta.')+'</div><p class="just">Se mudar de ideias, pode abrir este link outra vez e enviar uma nova escolha.</p><p>Equipa Outra Dona</p>';
+  scrollTo(0,0);
+ }catch(e){b.disabled=false;b.textContent='Enviar escolha';alert('Não foi possível enviar: '+e.message)}
+};
+(async()=>{
+ try{P=await rpc('proposta',{t});}catch(e){P=null}
+ if(!P){$('#m').innerHTML='<p class="c">Esta proposta já não está disponível. Fale connosco por mensagem no Instagram @outradona.pt.</p>';return}
+ const r=P.resposta;if(r){(r.escolhidas||[]).forEach(id=>quero.add(id));Object.assign(gosto,r.gostos||{})}
+ desenhar();if(r){$('#nome').value=r.nome||'';$('#com').value=r.comentario||''}
+})();
+</script>
+</body>
+</html>

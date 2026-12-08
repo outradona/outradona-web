@@ -483,7 +483,7 @@ function vCaixas(){
  let h='<h2>Caixas e packs</h2><p class="sub">Caixas personalizadas para uma cliente, ou packs temáticos para o drop de domingo.</p><div class="tools"><button class="btn pri" data-act="novaCaixa">+ Caixa personalizada</button><button class="btn" data-act="novoPack">+ Pack temático</button></div>';
  if(!L.length)return h+'<div class="empty"><b>Sem caixas ainda</b>A app escolhe as peças do stock que servem à cliente; a IA monta o conjunto e escreve a nota.</div>';
  return h+'<div class="rows">'+L.map(b=>{const cli=S.clientes.find(c=>c.id===b.clienteId);const ps=(b.pecas||[]).map(pecaById).filter(Boolean);
-  return '<button class="row" data-act="caixa" data-id="'+esc(b.id)+'"><span class="thumbs">'+ps.slice(0,4).map(p=>'<span>'+imgOr(p)+'</span>').join('')+'</span><span><span class="t">'+esc(b.titulo||'Sem título')+'</span><br><span class="s">'+esc(b.tipo==='Pack temático'?'Pack · '+(b.tema||''):'Para '+(cli?cli.nome:'cliente apagada'))+' · '+ps.length+' peças · '+dataPT(b.data)+'</span></span><span><span class="chip estado">'+esc(b.estado)+'</span><br><span class="s">'+eur0(b.estado==='Fechada'?b.recebido:b.preco)+'</span></span></button>'}).join('')+'</div>';
+  return '<button class="row" data-act="caixa" data-id="'+esc(b.id)+'"><span class="thumbs">'+ps.slice(0,4).map(p=>'<span>'+imgOr(p)+'</span>').join('')+'</span><span><span class="t">'+esc(b.titulo||'Sem título')+'</span><br><span class="s">'+esc(b.tipo==='Pack temático'?'Pack · '+(b.tema||''):'Para '+(cli?cli.nome:'cliente apagada'))+' · '+ps.length+' peças · '+dataPT(b.data)+'</span></span><span><span class="chip estado">'+esc(b.estado)+'</span>'+(b.resposta&&!b.resposta.vista&&b.estado!=='Fechada'&&b.estado!=='Cancelada'?' <span class="pill">Respondeu</span>':'')+'<br><span class="s">'+eur0(b.estado==='Fechada'?b.recebido:b.preco)+'</span></span></button>'}).join('')+'</div>';
 }
 
 /* ---- radar ---- */
@@ -708,7 +708,7 @@ function packParadas(){
 const cfg=()=>S.config.find(c=>c.id==='geral')||{id:'geral'};
 function sheetConfig(){
  const c=cfg();S.ed={c:'config',o:c};
- abrir('<h2>Dados para mensagens</h2><p class="sub just">A IA usa estes dados nas respostas às clientes e nas legendas, para não ter de os escrever de cada vez.</p>'+fld('Link do questionário de medidas e estilo','linkQuest',c.linkQuest,'url')+'<div style="height:12px"></div>'+fld('Como se paga','pagamento',c.pagamento,'text',' placeholder="MB WAY ou transferência"')+'<div style="height:12px"></div>'+fld('Envios','envio',c.envio,'text',' placeholder="Envio em 48 h, CTT ou ponto de recolha"')+'<div style="height:12px"></div>'+fld('Devoluções','devolucoes',c.devolucoes||'14 dias; portes de devolução pagos pela cliente','text')+'<div style="height:12px"></div>'+fld('Instagram da loja','insta',c.insta||'@outradona.pt')+'<h3>Preços</h3><div class="grid">'+fld('Preparação por peça (€): lavar, passar, embalagem, etiqueta','prep',c.prep??1.5,'number')+fld('Multiplicador sobre o custo total','mult',c.mult??4,'number')+'</div><p class="hint just">Preço de venda = (custo + portes + preparação) × multiplicador. Se o mercado pagar mais, venda ao preço de mercado; se pagar menos, a peça não devia ter sido comprada.</p>'+
+ abrir('<h2>Dados para mensagens</h2><p class="sub just">A IA usa estes dados nas respostas às clientes e nas legendas, para não ter de os escrever de cada vez.</p>'+fld('Link do questionário de medidas e estilo','linkQuest',c.linkQuest,'url')+'<div style="height:12px"></div>'+fld('Como se paga','pagamento',c.pagamento,'text',' placeholder="MB WAY ou transferência"')+'<div style="height:12px"></div><div class="grid">'+fld('Número MB WAY (aparece na página da proposta)','mbway',c.mbway,'tel')+fld('Sinal para reservar (%)','sinal',c.sinal??20,'number')+'</div>'+'<div style="height:12px"></div>'+fld('Envios','envio',c.envio,'text',' placeholder="Envio em 48 h, CTT ou ponto de recolha"')+'<div style="height:12px"></div>'+fld('Devoluções','devolucoes',c.devolucoes||'14 dias; portes de devolução pagos pela cliente','text')+'<div style="height:12px"></div>'+fld('Instagram da loja','insta',c.insta||'@outradona.pt')+'<h3>Preços</h3><div class="grid">'+fld('Preparação por peça (€): lavar, passar, embalagem, etiqueta','prep',c.prep??1.5,'number')+fld('Multiplicador sobre o custo total','mult',c.mult??4,'number')+'</div><p class="hint just">Preço de venda = (custo + portes + preparação) × multiplicador. Se o mercado pagar mais, venda ao preço de mercado; se pagar menos, a peça não devia ter sido comprada.</p>'+
  '<div class="bar"><button class="btn pri" data-act="guardarConfig">Guardar</button></div>');
 }
 
@@ -898,16 +898,23 @@ function drawCands(){
  $('#selInfo').textContent=N.sel.length+' escolhidas · valor em separado '+eur0(soma);
  el.innerHTML=L.length?'<div class="rows">'+L.slice(0,40).map(({p,f})=>'<label class="row" style="cursor:pointer"><input type="checkbox" data-sel="'+esc(p.id)+'"'+(N.sel.includes(p.id)?' checked':'')+' style="width:20px;height:20px"><span><span class="t">'+esc(p.marca||'Sem marca')+'</span> <span class="s">'+esc([p.tipo,p.tamanho,p.cor].filter(Boolean).join(' · '))+'</span><br><span class="s '+(f.ok===true?'okc':'')+'">'+esc(f.t||medidasTxt(p))+'</span>'+(N.porque[p.id]?'<br><span class="s">'+esc(N.porque[p.id])+'</span>':'')+'</span><span class="thumbs"><span>'+imgOr(p)+'</span></span></label>').join('')+'</div>':'<div class="empty"><b>Sem peças compatíveis</b>Não há peças em stock que sirvam'+(cli?' a '+esc(cli.nome):'')+'. Meça as peças ou junte stock.</div>';
 }
+function historico(cid){
+ const h={gostou:[],nao_gostou:[],ficou:[]};const d=p=>[p.marca,p.tipo,p.cor,p.estilo].filter(Boolean).join(' ');
+ S.caixas.filter(b=>b.clienteId===cid).forEach(b=>{const g=(b.resposta&&b.resposta.gostos)||{};
+  Object.keys(g).forEach(k=>{const p=pecaById(k);if(p)(g[k]==='sim'?h.gostou:h.nao_gostou).push(d(p))});
+  if(b.estado==='Fechada')(b.ficou||[]).forEach(k=>{const p=pecaById(k);if(p)h.ficou.push(d(p))})});
+ return h;
+}
 async function aiCaixa(b){
  const N=S.nova,pk=N.tipo==='Pack temático';const cli=pk?null:S.clientes.find(c=>c.id===N.clienteId);const out=$('#aiCx');
  if(!pk&&!cli){out.textContent='Escolha primeiro a cliente.';return}
  const L=candidatos(cli,pk?N.publico:(cli.publico||'')).slice(0,30);
  if(!L.length){out.textContent='Não há peças compatíveis em stock.';return}
  const lista=L.map(({p,f})=>({id:p.id,marca:p.marca,tipo:p.tipo,tamanho:p.tamanho,cor:p.cor,estilo:p.estilo,estacao:p.estacao,estado:p.estado,preco:p.preco,ajuste:f.t}));
- const alvo=pk?'Pack temático «'+(N.tema||'livre')+'», público '+N.publico+(N.tamanho?', tamanho '+N.tamanho:'')+'.':'Cliente: '+JSON.stringify({publico:cli.publico,tamanho:cli.tamanho,medidas:{peito:cli.peito,cintura:cli.cintura,anca:cli.anca,entrepernas:cli.entrepernas,altura:cli.altura},estilo:cli.estilo,gosta:cli.gosta,evita:cli.evita,nao_usa:cli.naoUsa,orcamento:cli.orcamento,notas:cli.notas,primeiro_nome:(cli.nome||'').split(' ')[0]});
+ const alvo=pk?'Pack temático «'+(N.tema||'livre')+'», público '+N.publico+(N.tamanho?', tamanho '+N.tamanho:'')+'.':'Cliente: '+JSON.stringify({publico:cli.publico,tamanho:cli.tamanho,medidas:{peito:cli.peito,cintura:cli.cintura,anca:cli.anca,entrepernas:cli.entrepernas,altura:cli.altura},estilo:cli.estilo,gosta:cli.gosta,evita:cli.evita,nao_usa:cli.naoUsa,orcamento:cli.orcamento,notas:cli.notas,historico:historico(cli.id),primeiro_nome:(cli.nome||'').split(' ')[0]});
  busy(b,true,'A montar…');out.textContent='';
  try{
-  const r=await aiJSON('És a stylist da Outra Dona, uma pequena loja de moda pré-amada com peças com história escolhidas a dedo. '+VOC+' '+alvo+' Escolhe até '+N.n+' peças da lista abaixo que formem um conjunto coerente, combinável entre si e adequado à estação atual (estamos em '+MESES[new Date().getMonth()]+'). Respeita as cores a evitar e o que a cliente não usa; prefere peças com ajuste confirmado. Responde apenas com JSON válido: {"titulo":"título curto e bonito","ids":["ids escolhidos"],"porque":{"id":"razão curta"},"nota":"'+(pk?'texto do pack para o Instagram: 3 frases, tom próximo, termina a convidar a escrever CAIXA por mensagem, sem hashtags':'nota curta e calorosa para a cliente, em português de Portugal, tratando-a por tu e pelo primeiro nome, 3 a 4 frases, assinada Equipa Outra Dona')+'"}. Peças: '+JSON.stringify(lista));
+  const r=await aiJSON('És a stylist da Outra Dona, uma pequena loja de moda pré-amada com peças com história escolhidas a dedo. '+VOC+' '+alvo+' Escolhe até '+N.n+' peças da lista abaixo que formem um conjunto coerente, combinável entre si e adequado à estação atual (estamos em '+MESES[new Date().getMonth()]+'). Respeita as cores a evitar e o que a cliente não usa; usa o histórico (peças de que gostou, de que não gostou e com que ficou) para acertar no gosto dela; prefere peças com ajuste confirmado. Responde apenas com JSON válido: {"titulo":"título curto e bonito","ids":["ids escolhidos"],"porque":{"id":"razão curta"},"nota":"'+(pk?'texto do pack para o Instagram: 3 frases, tom próximo, termina a convidar a escrever CAIXA por mensagem, sem hashtags':'nota curta e calorosa para a cliente, em português de Portugal, tratando-a por tu e pelo primeiro nome, 3 a 4 frases, assinada Equipa Outra Dona')+'"}. Peças: '+JSON.stringify(lista));
   const ok=new Set(L.map(x=>x.p.id));const ids=(Array.isArray(r.ids)?r.ids:[]).filter(id=>ok.has(id)).slice(0,N.n);
   if(!ids.length){out.textContent='A IA não encontrou um conjunto coerente. Escolha à mão.';return}
   N.sel=ids;N.porque=r.porque||{};N.titulo=r.titulo||N.titulo;N.nota=r.nota||N.nota;
@@ -925,6 +932,29 @@ async function guardarNova(){
 }
 
 /* ---- ver caixa ---- */
+function respostaHTML(b,ps,fe){
+ const r=b.resposta;if(!r)return '';
+ const nome=id=>{const p=ps.find(x=>x.id===id);return p?esc([p.marca||'Sem marca',p.tipo].join(' · ')):'peça'};
+ const esc_=(r.escolhidas||[]);const g=r.gostos||{};
+ const gs=Object.keys(g).filter(k=>g[k]==='sim'&&!esc_.includes(k)),gn=Object.keys(g).filter(k=>g[k]==='nao');
+ if(!r.vista&&!fe){setTimeout(()=>{const x=S.caixas.find(y=>y.id===b.id);if(x&&x.resposta&&!x.resposta.vista)guardar('caixas',{...x,resposta:{...x.resposta,vista:true}})},400)}
+ return '<div class="note" style="display:block;margin-top:16px"><b>Resposta'+(r.nome?' de '+esc(r.nome):'')+'</b> · '+esc(quandoPT(r.em))+
+  '<p style="margin:8px 0 0">Quer: '+(esc_.length?esc_.map(nome).join(', '):'nenhuma')+'</p>'+
+  (gs.length?'<p style="margin:4px 0 0">Gosta mas não quer agora: '+gs.map(nome).join(', ')+'</p>':'')+
+  (gn.length?'<p style="margin:4px 0 0">Não é para ela: '+gn.map(nome).join(', ')+'</p>':'')+
+  (r.comentario?'<p style="margin:4px 0 0">Comentário: «'+esc(r.comentario)+'»</p>':'')+
+  (!fe&&esc_.length?'<div class="bar" style="margin:10px 0 0;padding:0;border:0;position:static;background:none"><button class="btn" data-act="aplicarResp" data-id="'+esc(b.id)+'">Marcar estas peças como «ficou»</button></div>':'')+'</div>';
+}
+async function linkCaixa(id){
+ const b=S.caixas.find(x=>x.id===id);if(!b)return;let tk=b.token;
+ if(!tk){const a=new Uint8Array(18);crypto.getRandomValues(a);tk=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');await guardar('caixas',{...b,token:tk})}
+ const url='https://outradona.pt/p/?t='+tk;const cli=S.clientes.find(c=>c.id===b.clienteId);
+ const msg='Olá'+(cli&&cli.nome?' '+cli.nome.split(' ')[0]:'')+'! Preparámos uma proposta para si 💌 Veja as peças, as medidas e os preços neste link e escolha as que quer: '+url;
+ const out=$('#legOut');if(out)out.innerHTML='<p class="hint just">Envie este link à cliente (Instagram ou WhatsApp). Ela vê as fotos e as medidas, escolhe as peças e diz o que achou das outras. A resposta aparece aqui na caixa.</p><label class="f"><span>Mensagem com o link</span><textarea id="linkMsg">'+esc(msg)+'</textarea></label><div class="bar" style="position:static;border:0;padding:0;background:none"><button class="btn" data-act="copiar" data-id="linkMsg">Copiar mensagem</button><a class="btn" target="_blank" rel="noopener" href="'+esc(url)+'">Ver como a cliente vê</a></div>';
+ try{await navigator.clipboard.writeText(msg);toast('Mensagem com o link copiada')}catch(e){}
+ if(b.estado==='Proposta'){const x=S.caixas.find(y=>y.id===id);await guardar('caixas',{...x,estado:'Enviada'})}
+}
+function aplicarResp(id){const b=S.caixas.find(x=>x.id===id);const q=new Set((b.resposta&&b.resposta.escolhidas)||[]);document.querySelectorAll('#sheetBody input[name=ficou]').forEach(i=>{i.checked=q.has(i.value)});toast('Marquei as peças que a cliente escolheu')}
 function sheetCaixa(id){
  const b=S.caixas.find(x=>x.id===id);if(!b)return;const cli=S.clientes.find(c=>c.id===b.clienteId);const ps=(b.pecas||[]).map(pecaById).filter(Boolean);
  const fe=b.estado==='Fechada'||b.estado==='Cancelada';const ficou=b.ficou||ps.map(p=>p.id);const soma=ps.reduce((s,p)=>s+num(p.preco),0);
@@ -932,9 +962,9 @@ function sheetCaixa(id){
  '<p class="hint">Valor das peças em separado: '+eur0(soma)+' · preço da caixa: <b>'+eur0(b.preco)+'</b></p>'+
  (!fe&&ps.some(isEst)?'<p class="warnc"><b>'+ps.filter(isEst).length+' peça(s) com medidas estimadas.</b> Meça-as com a fita antes de enviar a proposta à cliente.</p>':'')+'<h3>'+(fe?'Resultado':'Peças · marque as que a cliente ficou')+'</h3><div class="rows">'+ps.map(p=>'<label class="row"><input type="checkbox" name="ficou" value="'+esc(p.id)+'"'+(ficou.includes(p.id)?' checked':'')+(fe?' disabled':'')+' style="width:20px;height:20px"><span><span class="t">'+esc(p.marca||'Sem marca')+'</span> <span class="s">'+esc([p.tipo,p.tamanho].filter(Boolean).join(' · '))+'</span><br><span class="s">'+esc(medidasTxt(p))+(cli?' · '+esc(fit(p,cli).t):'')+'</span></span><span class="thumbs"><span>'+imgOr(p)+'</span></span></label>').join('')+'</div>'+
  (fe?(b.estado==='Fechada'?'<p>Recebido: <b>'+eur(b.recebido)+'</b> · devolvidas: '+num(b.devolvidas)+'</p>':''):'<div class="grid" style="margin-top:12px">'+fld('Valor recebido (€)','recebido',b.recebido??b.preco,'number')+'</div>')+
- '<div style="margin-top:12px"><label class="f"><span>'+(b.tipo==='Pack temático'?'Texto do pack':'Nota para a cliente')+'</span><textarea id="notaVer" name="nota">'+esc(b.nota||'')+'</textarea></label></div><div id="legOut"></div>'+
+ respostaHTML(b,ps,fe)+'<div style="margin-top:12px"><label class="f"><span>'+(b.tipo==='Pack temático'?'Texto do pack':'Nota para a cliente')+'</span><textarea id="notaVer" name="nota">'+esc(b.nota||'')+'</textarea></label></div><div id="legOut"></div>'+
  '<div class="bar">'+(b.estado==='Proposta'?'<button class="btn pri" data-act="enviada" data-id="'+esc(id)+'">Marcar como enviada</button>':'')+(b.estado==='Enviada'||b.estado==='Proposta'?'<button class="btn '+(b.estado==='Enviada'?'pri':'')+'" data-act="fecharCaixa" data-id="'+esc(id)+'">Fechar (pago)</button><button class="btn" data-act="cancelarCaixa" data-id="'+esc(id)+'">Cancelar</button>':'')+
- '<button class="btn" data-act="copiar" data-id="notaVer">Copiar nota</button>'+(b.tipo==='Pack temático'&&window.__sb?'<button class="btn ai" data-act="imagemPack" data-id="'+esc(id)+'">Imagem do pack</button>':'')+(b.tipo==='Pack temático'&&!fe?'<button class="btn" data-act="pubCaixa" data-id="'+esc(id)+'">Publicar nas redes</button>':'')+(S.ai?'<button class="btn ai" data-act="aiLegenda" data-id="'+esc(id)+'">Legenda Instagram</button>'+(cli?'<button class="btn ai" data-act="respCaixa" data-id="'+esc(id)+'">Mensagem para a cliente</button>':''):'')+'<button class="btn ghost dealc" data-act="apagarCaixa" data-id="'+esc(id)+'">Apagar</button></div>');
+ (!fe?'<button class="btn pri" data-act="linkCaixa" data-id="'+esc(id)+'">Link para a cliente</button>':'')+'<button class="btn" data-act="copiar" data-id="notaVer">Copiar nota</button>'+(b.tipo==='Pack temático'&&window.__sb?'<button class="btn ai" data-act="imagemPack" data-id="'+esc(id)+'">Imagem do pack</button>':'')+(b.tipo==='Pack temático'&&!fe?'<button class="btn" data-act="pubCaixa" data-id="'+esc(id)+'">Publicar nas redes</button>':'')+(S.ai?'<button class="btn ai" data-act="aiLegenda" data-id="'+esc(id)+'">Legenda Instagram</button>'+(cli?'<button class="btn ai" data-act="respCaixa" data-id="'+esc(id)+'">Mensagem para a cliente</button>':''):'')+'<button class="btn ghost dealc" data-act="apagarCaixa" data-id="'+esc(id)+'">Apagar</button></div>');
 }
 async function fecharCaixa(id){
  const b=S.caixas.find(x=>x.id===id);const ps=(b.pecas||[]).map(pecaById).filter(Boolean);
@@ -1036,7 +1066,7 @@ const ACT={
  caixaPara:id=>sheetNova('Personalizada',id),
  novaCaixa:()=>sheetNova('Personalizada'),novoPack:()=>sheetNova('Pack temático'),
  aiCaixa:(id,b)=>aiCaixa(b),guardarNova:()=>guardarNova(),
- caixa:id=>sheetCaixa(id),
+ caixa:id=>sheetCaixa(id),linkCaixa:id=>linkCaixa(id),aplicarResp:id=>aplicarResp(id),
  enviada:async id=>{const b=S.caixas.find(x=>x.id===id);await guardar('caixas',{...b,estado:'Enviada',enviada:hoje(),nota:($('#notaVer')||{}).value??b.nota});sheetCaixa(id);toast('Marcada como enviada')},
  fecharCaixa:id=>fecharCaixa(id),cancelarCaixa:id=>cancelarCaixa(id),
  aiLegenda:(id,b)=>aiLegenda(id,b),
