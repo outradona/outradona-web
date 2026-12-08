@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Outra Dona · receber imagem</title>
+<style>body{font:16px system-ui,sans-serif;background:#fffafa;color:#1d1418;padding:30px;text-align:center}</style></head>
+<body><p id="m">À espera da imagem…</p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Recebe uma imagem gerada no Google Flow (postMessage) e guarda-a como «imagem com modelo» de um pack.
+const sb=supabase.createClient('https://omvwffdfkxprkhlyglxl.supabase.co','sb_publishable_R4Sg7fhwThLngjsJKg6K-w_27JiG2Hk',{auth:{persistSession:true}});
+const ORIGENS=['https://flow.google.com','https://labs.google'];
+const m=document.getElementById('m');
+window.addEventListener('message',async e=>{
+  if(!ORIGENS.includes(e.origin))return;
+  const {blob,pack}=e.data||{};
+  if(!(blob instanceof Blob)||!/^image\//.test(blob.type)||blob.size>8e6||!/^pk-[a-z0-9-]+$/.test(pack||'')){m.textContent='Pedido inválido.';return}
+  try{
+    const {data:{session}}=await sb.auth.getSession();if(!session)throw new Error('Abra primeiro a app e entre.');
+    const path='modelo/'+pack+'-'+Date.now()+'.jpg';
+    const up=await sb.storage.from('fotos').upload(path,blob,{contentType:blob.type});if(up.error)throw up.error;
+    const url=sb.storage.from('fotos').getPublicUrl(path).data.publicUrl;
+    const {data:row,error}=await sb.from('docs').select('data').eq('col','caixas').eq('id',pack).single();if(error)throw error;
+    const d=row.data;d.modelo=url;d.modeloIA=true;
+    const r=await sb.from('docs').update({data:d,updated_at:new Date().toISOString()}).eq('col','caixas').eq('id',pack);if(r.error)throw r.error;
+    m.textContent='Imagem guardada no pack.';e.source.postMessage({ok:true,url},e.origin);
+  }catch(err){m.textContent='Erro: '+(err.message||err);e.source.postMessage({ok:false,erro:String(err.message||err)},e.origin)}
+});
+if(window.opener)window.opener.postMessage({pronto:true},'*');
+</script></body></html>
