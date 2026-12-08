@@ -74,19 +74,41 @@ function ditado(){
 let pronto;
 window.claude={use(n){return pronto.then(()=>({db:{collection},assets,sample,dictation:ditado()}[n]||null))}};
 
-/* ---- entrada: só a equipa (email na tabela «equipa») ---- */
+/* ---- entrada: só a equipa (email na tabela «equipa») — PIN ou link por email ---- */
+function pedirPin(user){
+  return new Promise(res=>{
+    const g=document.createElement('div');g.id='entrada';
+    g.innerHTML='<div class="ent-in"><img src="/img/icone.svg" alt="" width="72" height="72"><h1>Cria o teu PIN</h1><p>Da próxima vez entras só com o email e este PIN, sem esperar pelo email. Usa pelo menos 6 algarismos.</p><form><input type="password" inputmode="numeric" pattern="[0-9]{6,12}" minlength="6" maxlength="12" required placeholder="PIN (6 a 12 algarismos)" autocomplete="new-password"><input type="password" inputmode="numeric" required placeholder="Repete o PIN" autocomplete="new-password"><button>Guardar PIN</button></form><p class="msg"></p><p style="text-align:center"><a href="#" class="saltar">Agora não</a></p></div>';
+    document.body.appendChild(g);const msg=g.querySelector('.msg');const [a,b]=g.querySelectorAll('input');
+    g.querySelector('.saltar').onclick=e=>{e.preventDefault();g.remove();res()};
+    g.querySelector('form').onsubmit=async e=>{e.preventDefault();
+      if(a.value!==b.value){msg.textContent='Os dois PIN não são iguais.';return}
+      if(/^(\d)\1+$/.test(a.value)||'0123456789'.includes(a.value)||'9876543210'.includes(a.value)){msg.textContent='Esse PIN é fácil de adivinhar. Escolhe outro.';return}
+      const {error}=await sb.auth.updateUser({password:a.value,data:{pin:true}});
+      if(error){msg.textContent='Não foi possível guardar: '+error.message;return}
+      g.remove();res()};
+  });
+}
 pronto=new Promise(async resolve=>{
   const ok=async()=>{const {data}=await sb.rpc('e_equipa');return data===true};
+  const fim=async s=>{if(!(s.user.user_metadata||{}).pin)await pedirPin(s.user);resolve()};
   const {data:{session}}=await sb.auth.getSession();
-  if(session&&await ok()){resolve();return}
-  const g=document.createElement('div');g.id='entrada';
-  g.innerHTML='<div class="ent-in"><img src="/img/icone.svg" alt="" width="72" height="72"><h1>Outra Dona</h1><p>Gestão da loja. Escreve o teu email e recebes um link para entrar.</p><form><input type="email" required placeholder="o.teu@email.pt" autocomplete="email"><button>Enviar link</button></form><p class="msg"></p></div>';
-  document.body.appendChild(g);
-  const msg=g.querySelector('.msg');
-  if(session){msg.textContent='Este email ('+session.user.email+') não faz parte da equipa.';await sb.auth.signOut()}
-  g.querySelector('form').onsubmit=async e=>{e.preventDefault();const em=g.querySelector('input').value.trim();
-    const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:true}});
-    msg.textContent=error?'Não foi possível enviar: '+error.message:'Link enviado para '+em+'. Abre o email neste aparelho.'};
-  sb.auth.onAuthStateChange(async(ev,s)=>{if(s&&await ok()){g.remove();resolve()}});
+  if(session&&await ok()){await fim(session);return}
+  let modo='pin';const lembrado=(()=>{try{return localStorage.getItem('od-email')||''}catch(e){return ''}})();
+  const g=document.createElement('div');g.id='entrada';document.body.appendChild(g);
+  const draw=(aviso)=>{
+    g.innerHTML='<div class="ent-in"><img src="/img/icone.svg" alt="" width="72" height="72"><h1>Outra Dona</h1><p>'+(modo==='pin'?'Entra com o teu email e o teu PIN.':'Escreve o teu email e recebes um link para entrar.')+'</p><form><input type="email" required placeholder="o.teu@email.pt" autocomplete="email">'+(modo==='pin'?'<input type="password" inputmode="numeric" required placeholder="PIN" autocomplete="current-password">':'')+'<button>'+(modo==='pin'?'Entrar':'Enviar link')+'</button></form><p class="msg"></p><p style="text-align:center;margin:10px 0 0"><a href="#" class="troca">'+(modo==='pin'?'Primeira vez ou esqueceste o PIN? Entrar por email':'Já tenho PIN')+'</a></p></div>';
+    const [em,pin]=g.querySelectorAll('input');em.value=lembrado;const msg=g.querySelector('.msg');if(aviso)msg.textContent=aviso;
+    g.querySelector('.troca').onclick=e=>{e.preventDefault();modo=modo==='pin'?'link':'pin';draw()};
+    g.querySelector('form').onsubmit=async e=>{e.preventDefault();const email=em.value.trim();try{localStorage.setItem('od-email',email)}catch(x){}
+      if(modo==='pin'){msg.textContent='A entrar…';const {error}=await sb.auth.signInWithPassword({email,password:pin.value});
+        if(error)msg.textContent='Email ou PIN errados. Se ainda não criaste PIN, entra por email.';return}
+      const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:true}});
+      msg.textContent=error?'Não foi possível enviar: '+error.message:'Link enviado para '+email+'. Abre o email neste aparelho.'};
+  };
+  draw(session?'Este email ('+session.user.email+') não faz parte da equipa.':'');
+  if(session)await sb.auth.signOut();
+  let feito=false;
+  sb.auth.onAuthStateChange(async(ev,s)=>{if(feito||!s)return;if(await ok()){feito=true;g.remove();await fim(s)}else{await sb.auth.signOut();modo='link';draw('Este email não faz parte da equipa.')}});
 });
 })();
