@@ -415,7 +415,7 @@ function aiErr(e){
 }
 async function aiJSON(prompt,opts){
  const r=await S.ai.json(prompt,{modelTier:'default',...(opts||{})});
- if(typeof r==='string'){try{return JSON.parse(r.replace(/^```json|```$/g,'').trim())}catch(e){throw {message:'resposta inválida'}}}
+ if(typeof r==='string'){const t=r.replace(/```json|```/g,'');const i=t.indexOf('{'),j=t.lastIndexOf('}');try{return JSON.parse(i>=0&&j>i?t.slice(i,j+1):t.trim())}catch(e){throw {message:'resposta inválida'}}}
  return r;
 }
 async function aiText(prompt){const r=await S.ai(prompt,{modelTier:'default'});return (r&&r.text)||''}
@@ -509,7 +509,7 @@ async function aiCompras(b){
   packs_abertos:S.caixas.filter(x=>x.tipo==='Pack temático'&&x.estado==='Proposta').map(x=>({titulo:x.titulo,tema:x.tema,pecas:(x.pecas||[]).map(pecaById).filter(Boolean).map(p=>p.tipo)})),
   clientes:S.clientes.map(c=>({tamanho:c.tamanho,estilo:c.estilo,orcamento:c.orcamento}))};
  try{
-  const r=await aiJSON('És a compradora da Outra Dona, pequena loja de moda feminina pré-amada em Portugal que vende na Vinted, por Instagram e em packs temáticos. Com os dados abaixo, sugere 6 a 8 compras concretas para fazer agora: peças que faltam no stock ou nos packs, que vendem bem nesta altura do ano e que dão boa margem. Para cada uma indica a pesquisa a fazer (marca + tipo de peça, curta, como se escreve na Vinted), o tamanho, o preço máximo a pagar (respeita o «pagar_ate» do radar quando a marca lá está; caso contrário usa cerca de 1/4 da revenda provável) e porquê. Evita marcas de luxo com muitas contrafações. Responde só com JSON: {"sugestoes":[{"pesquisa":"","tamanho":"","max":0,"revenda":0,"porque":""}],"conselho":"1 frase"}. Dados: '+JSON.stringify(dados));
+  const r=await aiJSON('És a compradora da Outra Dona, pequena loja de moda feminina pré-amada em Portugal que vende na Vinted, por Instagram e em packs temáticos. Com os dados abaixo, sugere 6 a 8 compras concretas para fazer agora: peças que faltam no stock ou nos packs, que vendem bem nesta altura do ano e que dão boa margem. Para cada uma indica a pesquisa a fazer (marca + tipo de peça, curta, como se escreve na Vinted), o tamanho, o preço máximo a pagar (respeita o «pagar_ate» do radar quando a marca lá está; caso contrário usa cerca de 1/4 da revenda provável) e porquê (máximo 15 palavras). Evita marcas de luxo com muitas contrafações. Responde só com JSON: {"sugestoes":[{"pesquisa":"","tamanho":"","max":0,"revenda":0,"porque":""}],"conselho":"1 frase"}. Dados: '+JSON.stringify(dados));
   const L=(r&&r.sugestoes)||[];
   $('#cpOut').innerHTML=(r.conselho?'<p class="note just">'+esc(r.conselho)+'</p>':'')+'<div class="rows">'+L.map(x=>'<div class="row" style="cursor:default;display:block"><b>'+esc(x.pesquisa)+'</b> <span class="s">'+esc([x.tamanho,'pagar até '+eur(x.max),x.revenda?'revenda ~'+eur0(x.revenda):''].filter(Boolean).join(' · '))+'</span><p class="hint just" style="margin:4px 0 6px">'+esc(x.porque||'')+'</p><div class="tools" style="margin:0">'+linksCompra(x.pesquisa,x.max)+'</div></div>').join('')+'</div><p class="hint just" style="margin-top:12px">Quando encontrar uma peça, avalie-a em «+ Avaliar um achado» antes de comprar.</p>';
  }catch(e){$('#cpOut').innerHTML='<p class="warnc">'+esc(aiErr(e))+'</p>'}
