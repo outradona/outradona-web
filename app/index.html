@@ -328,7 +328,7 @@ async function fundoLimpo(){
  }catch(e){msg.textContent='Não foi possível limpar o fundo: '+(e.message||e)}
 }
 async function imagemPack(id){
- const b=S.caixas.find(x=>x.id===id);if(!b)return;const ps=(b.pecas||[]).map(pecaById).filter(Boolean);const out=$('#legOut');
+ const b=S.caixas.find(x=>x.id===id);if(!b)return;const ps=(b.pecas||[]).map(pecaById).filter(Boolean);const out=$('#legOut')||{innerHTML:''};
  out.innerHTML='<p class="hint">A montar a imagem do pack…</p>';
  const imgs=[];for(const p of ps.slice(0,6)){const bl=await fotoBlob(p);if(bl){try{imgs.push(await imgDe(bl))}catch(e){}}}
  if(!imgs.length){out.innerHTML='<p class="warnc">As peças deste pack não têm fotos que eu consiga abrir.</p>';return}
@@ -342,7 +342,7 @@ async function imagemPack(id){
  imgs.forEach((im,i)=>{const [X,Y,w,h]=cells[i];x.save();x.shadowColor='rgba(60,30,40,.15)';x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle='#fff';rr(x,X,Y,w,h,22);x.fill();x.restore();x.save();rr(x,X,Y,w,h,22);x.clip();const kc=Math.max(w/im.width,h/im.height);try{x.filter='blur(22px)'}catch(e){}x.drawImage(im,X+(w-im.width*kc)/2,Y+(h-im.height*kc)/2,im.width*kc,im.height*kc);x.filter='none';x.fillStyle='rgba(255,255,255,.35)';x.fillRect(X,Y,w,h);x.shadowColor='rgba(0,0,0,.18)';x.shadowBlur=16;caber(x,im,X+14,Y+14,w-28,h-28);x.restore()});
  x.fillStyle='#3a2229';x.font='40px "DM Serif Display", Georgia, serif';x.fillText('Outra Dona',W/2,H-58);x.font='24px system-ui, sans-serif';x.fillStyle='#7a5a63';x.fillText('outradona.pt · @outradona.pt',W/2,H-24);
  const bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));const up=await subirFoto(bl);
- if(up.foto){await guardar('caixas',{...b,capa:up.foto});out.innerHTML='<p class="hint">Imagem do pack guardada. Vai ser a primeira foto quando publicar nas redes.</p><img src="'+esc(up.foto)+'" alt="" style="width:100%;border-radius:14px">'}
+ if(up.foto){const b2=S.caixas.find(x=>x.id===id)||b;await guardar('caixas',{...b2,capa:up.foto});out.innerHTML='<p class="hint">Imagem do pack guardada. Vai ser a primeira foto quando publicar nas redes.</p><img src="'+esc(up.foto)+'" alt="" style="width:100%;border-radius:14px">'}
  else out.innerHTML='<p class="warnc">A imagem foi montada mas não ficou guardada.</p><img src="'+up.fotoLocal+'" alt="" style="width:100%;border-radius:14px">';
 }
 async function subirFoto(blob){
@@ -971,6 +971,25 @@ function sheetCaixa(id){
 let _tLimpa=null;
 function agendarLimpeza(){clearTimeout(_tLimpa);_tLimpa=setTimeout(()=>limparPacks(true),900)}
 const indisponivel=(p,b)=>!p||p.stock==='Vendida'||(p.stock==='Reservada'&&p.caixaId&&p.caixaId!==b.id);
+async function substitutos(b,fora,resto){
+ const usados=new Set([...resto,...fora]);const tam=x=>String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,' ').split(' ').filter(Boolean);
+ const tRest=resto.map(pecaById).filter(Boolean);
+ const cand=S.pecas.filter(p=>p.stock==='Em stock'&&!usados.has(p.id));
+ const out=[];
+ for(const id of fora){
+  const v=pecaById(id);if(!v)continue;
+  let L=cand.filter(p=>p.tipo===v.tipo&&!out.includes(p.id)&&(!v.publico||!p.publico||p.publico===v.publico));
+  const tv=tam(v.tamanho);const mesmoTam=L.filter(p=>tam(p.tamanho).some(x=>tv.includes(x)));if(mesmoTam.length)L=mesmoTam;
+  if(!L.length)continue;
+  let esc=L[0].id;
+  if(S.ai&&L.length>1){
+   try{const r=await aiJSON('És a stylist da Outra Dona. O pack «'+(b.titulo||'')+'» ('+(b.tema||'')+') perdeu esta peça, que foi vendida: '+JSON.stringify({tipo:v.tipo,marca:v.marca,cor:v.cor,estilo:v.estilo,tamanho:v.tamanho})+'. Ficaram estas peças no pack: '+JSON.stringify(tRest.map(p=>({tipo:p.tipo,marca:p.marca,cor:p.cor,estilo:p.estilo})))+'. Escolhe da lista abaixo UMA peça que substitua a vendida e combine com as que ficaram. Responde apenas com JSON {"id":"..."}. Lista: '+JSON.stringify(L.slice(0,25).map(p=>({id:p.id,tipo:p.tipo,marca:p.marca,cor:p.cor,estilo:p.estilo,tamanho:p.tamanho,preco:p.preco}))),{modelTier:'fast'});
+    if(r&&L.some(p=>p.id===r.id))esc=r.id}catch(e){}
+  }
+  out.push(esc);
+ }
+ return out;
+}
 async function limparPacks(avisar){
  if(S._limpando)return 0;S._limpando=true;let n=0;
  try{
@@ -978,8 +997,15 @@ async function limparPacks(avisar){
    const ids=b.pecas||[];const fora=ids.filter(id=>indisponivel(pecaById(id),b));if(!fora.length)continue;
    const resto=ids.filter(id=>!fora.includes(id));const nomes=fora.map(id=>{const p=pecaById(id);return p?[p.marca,p.tipo].filter(Boolean).join(' '):'peça apagada'});
    const pk=b.tipo==='Pack temático';const o={...b,pecas:resto,revisto:'Tirámos '+nomes.join(', ')+' (já não está disponível) a '+dataPT(hoje())+'.'};
-   if(pk){delete o.capa;o.preco=Math.round(resto.reduce((s,id)=>s+num((pecaById(id)||{}).preco),0)*0.85);if(resto.length<2){o.estado='Cancelada';o.revisto+=' O pack ficou com menos de 2 peças e foi cancelado.'}}
+   if(pk){
+    const subs=await substitutos(b,fora,resto);
+    if(subs.length){o.pecas=[...resto,...subs];o.revisto+=' Entrou em substituição: '+subs.map(id=>{const p=pecaById(id);return [p.marca,p.tipo].filter(Boolean).join(' ')}).join(', ')+'.'}
+    delete o.capa;if(o.modelo){delete o.modelo;delete o.modeloIA;o.modeloPorRefazer=true;o.revisto+=' A imagem com modelo ficou desatualizada: peça ao Claude para a refazer.'}
+    o.preco=Math.round(o.pecas.reduce((s,id)=>s+num((pecaById(id)||{}).preco),0)*0.85);
+    if(o.pecas.length<2){o.estado='Cancelada';o.revisto+=' O pack ficou com menos de 2 peças e foi cancelado.'}
+   }
    await guardar('caixas',o);n++;
+   if(pk&&o.estado!=='Cancelada'&&window.__sb){try{await imagemPack(o.id)}catch(e){}}
   }
  }finally{S._limpando=false}
  if(n&&avisar)toast(n+' pack(s)/caixa(s) atualizados: tirei peças que já não estão disponíveis.');
