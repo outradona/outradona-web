@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outra Dona · Peças com história, escolhidas a dedo</title>
+<meta name="description" content="Caixas de moda pré-amada escolhidas a dedo pelas tuas medidas e pelo teu estilo. Peças de marca com história, verificadas uma a uma, com envio para todo o país.">
+<meta property="og:title" content="Outra Dona · Peças com história, escolhidas a dedo">
+<meta property="og:description" content="Caixas de moda pré-amada escolhidas pelas tuas medidas e pelo teu estilo.">
+<meta property="og:image" content="https://outradona.pt/img/partilha.png">
+<meta property="og:url" content="https://outradona.pt/">
+<meta property="og:locale" content="pt_PT">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-1080.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, boutique warmth, quiet confidence
+   IDEA the inside of a gift box from a small atelier: tissue paper, a kraft tag, a handwritten card
+   PICTURE an open box with folded pieces, tissue and a hanging price tag
+   COLOUR blush ground, amora #8c1d40 fields, kraft #d4a86a tags
+   TYPE DM Serif Display + Figtree
+   LAYOUT nav, hero with box, steps, offers, why, measures, form, shipping, FAQ, footer */
+:root{--bg:#fffafa;--blush:#f8dbe3;--blush2:#fcecf0;--ink:#1d1418;--mute:#6b5d63;--line:#efe2e6;--amora:#8c1d40;--amora2:#6e1733;--kraft:#d4a86a;--kraft-ink:#3a2a14;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1.05;text-wrap:balance}
+h3{font-size:24px;line-height:1.15}
+p{margin:0 0 14px}
+.just,.band p{text-align:justify;hyphens:auto}
+a{color:var(--amora)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,104px) 0}
+.kicker{font-weight:600;color:var(--amora);margin-bottom:10px;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:17px;border:1.5px solid var(--amora);transition:transform .15s,background .15s;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--amora);color:#fff}
+.btn.pri:hover{background:var(--amora2)}
+.btn.sec{background:transparent;color:var(--amora)}
+.btn.sec:hover{background:var(--blush2)}
+:focus-visible{outline:3px solid #e0245e;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:rgb(255 250 250 / .92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.nav img{height:44px;width:auto;display:block}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:500}
+.nav ul a{color:var(--ink);text-decoration:none}
+.nav ul a:hover{color:var(--amora)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+.nav .btn{white-space:nowrap}.navcta .sh{display:none}
+@media(max-width:860px){.nav ul{display:none}.nav img{height:38px}}
+@media(max-width:480px){.navcta .lg{display:none}.navcta .sh{display:inline}.nav img{height:34px}}
+</style>
+<header class="nav"><div class="wrap">
+ <a href="#topo" aria-label="Outra Dona, início"><img src="img/logo.svg" alt="Outra Dona" width="595" height="132"></a>
+ <ul><li><a href="#como">Como funciona</a></li><li><a href="#caixas">Caixas e packs</a></li><li><a href="#medidas">Medidas</a></li><li><a href="#perguntas">Perguntas</a></li></ul>
+ <a class="btn pri navcta" href="#questionario"><span class="lg">Pedir a minha caixa</span><span class="sh">Pedir caixa</span></a>
+</div></header>
+
+<style>
+.hero{background:linear-gradient(180deg,var(--blush2),var(--bg));padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(42px,6.2vw,74px);line-height:1.02;text-wrap:balance;color:var(--ink)}
+.hero h1 em{color:var(--amora)}
+.hero .lead{font-size:clamp(18px,1.6vw,20px);color:var(--mute);margin:22px 0 30px;max-width:34em;text-align:justify;hyphens:auto}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;font-size:15px;color:var(--mute)}
+.hero .facts b{color:var(--ink)}
+.boxart svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.boxart{order:-1;max-width:460px;margin:0 auto}}
+</style>
+<section class="hero" id="topo"><div class="wrap">
+ <div>
+  <h1>A tua próxima peça preferida <em>já teve outra dona.</em></h1>
+  <p class="lead">Caixas de moda pré-amada escolhidas a dedo pelas tuas medidas e pelo teu estilo. Peças de marca, verificadas uma a uma, prontas para começar outra história contigo.</p>
+  <div class="ctas"><a class="btn pri" href="#questionario">Pedir a minha caixa</a><a class="btn sec" href="#caixas">Ver caixas e packs</a></div>
+  <div class="facts"><span><b>5 a 6 peças</b> por caixa</span><span><b>Escolhidas</b> pelas tuas medidas</span><span><b>Aprovas</b> antes do envio</span></div>
+ </div>
+ <div class="boxart" aria-hidden="true">
+  <svg viewBox="0 0 520 460">
+   <ellipse cx="262" cy="430" rx="210" ry="18" fill="#8c1d40" opacity=".10"/>
+   <path d="M70 200 L262 150 L454 200 L262 250 Z" fill="#e6c08a"/>
+   <path d="M262 250 L262 430 L454 370 L454 200 Z" fill="#c99a5b"/>
+   <path d="M70 200 L262 250 L262 430 L70 370 Z" fill="#dcae6f"/>
+   <path d="M120 190 Q150 110 210 150 Q240 90 290 140 Q330 92 372 150 Q420 120 420 196 L262 240 Z" fill="#fff" stroke="#f1d5dd" stroke-width="2"/>
+   <path d="M150 198 Q170 150 214 170 L262 236 Z" fill="#f8dbe3"/>
+   <path d="M300 170 Q350 140 392 188 L262 236 Z" fill="#fbe9ee"/>
+   <path d="M196 214 L210 120 Q262 100 316 118 L330 214 Z" fill="#8c1d40"/>
+   <path d="M232 112 Q262 134 292 112" fill="none" stroke="#6e1733" stroke-width="3"/>
+   <path d="M210 120 L180 160 L196 214" fill="#7a1a39"/>
+   <path d="M316 118 L346 160 L330 214" fill="#7a1a39"/>
+   <path d="M130 250 L238 280 L238 332 L130 302 Z" fill="#fff" transform="rotate(-6 184 290)"/>
+   <path d="M146 268 L222 288 M146 282 L210 299 M146 296 L216 315" stroke="#c9b3bb" stroke-width="3" stroke-linecap="round" transform="rotate(-6 184 290)"/>
+   <text x="152" y="324" font-family="'DM Serif Display',Georgia,serif" font-style="italic" font-size="17" fill="#8c1d40" transform="rotate(-6 184 290)">para ti</text>
+   <path d="M362 214 Q388 236 398 262" fill="none" stroke="#3a2a14" stroke-width="2" opacity=".5"/>
+   <g transform="translate(400 262) rotate(-14)"><path d="M-26 14 L-11 0 H11 L26 14 V74 Q26 82 18 82 H-18 Q-26 82 -26 74 Z" fill="#f8dbe3"/><circle cx="0" cy="15" r="5" fill="#fffafa"/><text x="0" y="55" text-anchor="middle" font-family="'DM Serif Display',Georgia,serif" font-size="20" fill="#8c1d40">OD</text></g>
+  </svg>
+ </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:40px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 22px}
+.step .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--blush);color:var(--amora);font:400 22px 'DM Serif Display',serif;margin-bottom:16px}
+.step h3{margin-bottom:8px}
+.step p{color:var(--mute);font-size:16px;margin:0;text-align:justify;hyphens:auto}
+.intro{max-width:720px}
+.intro p{color:var(--mute);margin-top:14px}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="como"><div class="wrap">
+ <div class="intro"><p class="kicker">Como funciona</p><h2>Uma caixa feita para ti, não para toda a gente</h2><p class="just">Não vendemos peças ao acaso. Primeiro conhecemos as tuas medidas e o teu estilo, depois procuramos peças que te sirvam e combinem entre si.</p></div>
+ <div class="steps">
+  <div class="step"><span class="n">1</span><h3>Contas-nos como és</h3><p>Preenches o questionário em três minutos: medidas, estilo, cores de que gostas e o que nunca vestirias.</p></div>
+  <div class="step"><span class="n">2</span><h3>Escolhemos a dedo</h3><p>Selecionamos 5 a 6 peças de marca que servem às tuas medidas e combinam entre si.</p></div>
+  <div class="step"><span class="n">3</span><h3>Aprovas antes do envio</h3><p>Recebes as fotos e as medidas de cada peça por mensagem. Podes trocar até duas antes de pagares.</p></div>
+  <div class="step"><span class="n">4</span><h3>Recebes em casa</h3><p>Enviamos em 48 horas, numa caixa bonita, com uma nota escrita à mão.</p></div>
+ </div>
+</div></section>
+
+<style>
+.offers{background:var(--amora);color:#fff}
+.offers h2,.offers .kicker{color:#fff}
+.offers .kicker{opacity:.8}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.offer{background:#fff;color:var(--ink);border-radius:24px;padding:30px 26px 28px;display:flex;flex-direction:column;position:relative}
+.offer.main{outline:3px solid var(--kraft)}
+.offer .tagp{align-self:flex-start;background:var(--kraft);color:var(--kraft-ink);font:400 26px/1 'DM Serif Display',serif;padding:9px 16px 9px 28px;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 50%);position:relative;margin-bottom:20px;white-space:nowrap}
+.offer .tagp::before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff}
+.offer .tagp small{font:500 14px Figtree,sans-serif}
+.offer h3{margin-bottom:10px}
+.offer p{color:var(--mute);font-size:16px;text-align:justify;hyphens:auto}
+.offer ul{margin:4px 0 22px;padding-left:20px;font-size:16px}
+.offer li{margin:4px 0}
+.offer .btn{margin-top:auto}
+.offer .flag{position:absolute;top:-14px;right:22px;background:var(--kraft);color:var(--kraft-ink);font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px}
+.offers .note{margin-top:22px;opacity:.85;font-size:15px}
+@media(max-width:960px){.cards{grid-template-columns:minmax(0,1fr);max-width:560px}}
+</style>
+<section class="band offers" id="caixas"><div class="wrap">
+ <div class="intro"><p class="kicker">Caixas e packs</p><h2>Escolhe como queres receber as tuas peças</h2></div>
+ <div class="cards">
+  <article class="offer main"><span class="flag">A mais pedida</span><span class="tagp">79 €</span><h3>Caixa personalizada</h3><p>5 a 6 peças escolhidas só para ti, pelas tuas medidas e pelo teu estilo.</p><ul><li>Fotos e medidas antes do envio</li><li>Até 2 trocas antes de pagares</li><li>Nota escrita à mão</li></ul><a class="btn pri" href="#questionario">Pedir a minha caixa</a></article>
+  <article class="offer"><span class="tagp">71 € <small>/ estação</small></span><h3>Caixa da estação</h3><p>A tua caixa personalizada a cada mudança de estação, com 10 % de desconto.</p><ul><li>Quatro vezes por ano</li><li>Cada caixa aprende com a anterior</li><li>Podes saltar uma estação</li></ul><a class="btn sec" href="#questionario">Quero a da estação</a></article>
+  <article class="offer"><span class="tagp"><small>desde</small> 39 €</span><h3>Packs temáticos</h3><p>Conjuntos já combinados, de 4 a 6 peças: um look completo de outono, peças de criança por idade e muito mais.</p><ul><li>Novos packs ao domingo às 21h</li><li>Reserva por mensagem</li><li>Peças únicas: quem chega primeiro leva</li></ul><a class="btn sec" href="https://www.instagram.com/outradona.pt/" rel="noopener">Ver os packs no Instagram</a></article>
+ </div>
+ <p class="note">Portes de envio à parte. Todas as peças são únicas.</p>
+</div></section>
+
+<style>
+.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.why li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.why li svg{width:52px;height:52px}
+.why li b{display:block;font:400 22px/1.2 'DM Serif Display',serif;margin-bottom:4px}
+.why li span{color:var(--mute);font-size:16px;display:block;text-align:justify;hyphens:auto}
+@media(max-width:820px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band why"><div class="wrap">
+ <div class="intro"><p class="kicker">Porquê pré-amada</p><h2>Marcas de que gostas, peças que duram, menos desperdício</h2><p class="just">Cada peça foi escolhida porque ainda tem muito para dar. Nós tratamos da parte difícil: procurar, verificar e combinar.</p></div>
+ <ul>
+  <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#f8dbe3"/><path d="M16 27l7 7 13-15" fill="none" stroke="#8c1d40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Verificada uma a uma</b><span>Lavamos ou vaporizamos cada peça, confirmamos o estado e descrevemos qualquer sinal de uso antes de a enviarmos.</span></div></li>
+  <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#f8dbe3"/><path d="M14 30h24M18 24h16M22 18h8" stroke="#8c1d40" stroke-width="3" stroke-linecap="round"/><path d="M14 36h24" stroke="#d4a86a" stroke-width="3" stroke-linecap="round"/></svg><div><b>Escolhida pelas tuas medidas</b><span>Medimos cada peça deitada e comparamos com as tuas medidas. Assim, o tamanho da etiqueta deixa de ser uma aposta.</span></div></li>
+  <li><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#f8dbe3"/><path d="M26 15c-6 7-9 11-9 15a9 9 0 0018 0c0-4-3-8-9-15z" fill="none" stroke="#8c1d40" stroke-width="3" stroke-linejoin="round"/></svg><div><b>Mais estilo, menos desperdício</b><span>Uma peça pré-amada não precisa de ser fabricada outra vez. Vestes melhor e com mais calma.</span></div></li>
+ </ul>
+</div></section>
+
+<style>
+.measures{background:var(--blush2)}
+.measures .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.figure svg{width:100%;max-width:380px;height:auto;display:block;margin:0 auto}
+.mlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.mlist div{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+.mlist b{display:block;color:var(--amora);font-weight:700;margin-bottom:4px}
+.mlist span{font-size:15px;color:var(--mute);display:block;text-align:justify;hyphens:auto}
+@media(max-width:820px){.measures .wrap{grid-template-columns:minmax(0,1fr)}.mlist{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band measures" id="medidas"><div class="wrap">
+ <div class="figure" aria-hidden="true">
+  <svg viewBox="0 0 300 420">
+   <circle cx="150" cy="52" r="30" fill="#e8c9b6"/>
+   <path d="M108 104 Q150 88 192 104 L204 196 Q196 214 200 240 L214 330 H86 L100 240 Q104 214 96 196 Z" fill="#8c1d40"/>
+   <path d="M100 330 L112 404 H140 L150 336 L160 404 H188 L200 330 Z" fill="#6e1733"/>
+   <path d="M108 104 L80 190 L92 196 L114 124" fill="#8c1d40"/><path d="M192 104 L220 190 L208 196 L186 124" fill="#8c1d40"/>
+   <g fill="none" stroke="#d4a86a" stroke-width="5" stroke-dasharray="7 6" stroke-linecap="round"><path d="M96 142 Q150 158 204 142"/><path d="M100 204 Q150 216 200 204"/><path d="M98 252 Q150 266 202 252"/></g>
+   <path d="M232 334 V404" stroke="#d4a86a" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 6"/>
+   <g font-family="Figtree,sans-serif" font-size="16" font-weight="700" fill="#8c1d40"><text x="214" y="148">Peito</text><text x="210" y="208">Cintura</text><text x="212" y="258">Anca</text><text x="240" y="374">Perna</text></g>
+  </svg>
+ </div>
+ <div>
+  <p class="kicker">Medidas</p><h2>Dois minutos com uma fita métrica poupam-te uma devolução</h2>
+  <p class="just" style="margin-top:14px;color:var(--mute)">Mede por cima da roupa interior, com a fita justa mas sem apertar. Se não tiveres fita métrica, diz-nos o tamanho que usas em duas ou três marcas.</p>
+  <div class="mlist">
+   <div><b>Peito</b><span>À volta da parte mais cheia do peito, com a fita na horizontal.</span></div>
+   <div><b>Cintura</b><span>À volta da parte mais estreita do tronco, acima do umbigo.</span></div>
+   <div><b>Anca</b><span>À volta da parte mais larga, com os pés juntos.</span></div>
+   <div><b>Entrepernas</b><span>Do cimo da perna, por dentro, até ao tornozelo.</span></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.quiz .wrap{max-width:860px}
+form{margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,40px)}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font:400 24px 'DM Serif Display',serif;margin-bottom:14px;padding:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.g5{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:14px}
+label.f{display:grid;gap:5px;font-size:15px;color:var(--mute);font-weight:500}
+.f input,.f select,.f textarea{font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;background:#fff;min-height:48px;width:100%}
+.f textarea{min-height:90px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--amora);outline:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;font-weight:600;color:var(--ink);background:#fff}
+.chips input:checked+span{background:var(--amora);border-color:var(--amora);color:#fff}
+.chips input:focus-visible+span{outline:3px solid #e0245e;outline-offset:2px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--mute);margin:6px 0 22px}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--amora)}
+.result{margin-top:22px;background:var(--blush2);border-radius:18px;padding:20px}
+.result[hidden]{display:none}
+.result pre{white-space:pre-wrap;font:15px/1.5 Figtree,sans-serif;background:#fff;border-radius:12px;padding:14px;margin:12px 0;max-height:260px;overflow:auto}
+.result .row{display:flex;flex-wrap:wrap;gap:10px}
+.err{color:#b3263a;font-weight:600;margin:0 0 12px}
+@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band quiz" id="questionario"><div class="wrap">
+ <div class="intro"><p class="kicker">Questionário</p><h2>Conta-nos como és</h2><p class="just" style="color:var(--mute);margin-top:14px">Demora três minutos. No fim, enviamos as respostas por mensagem no Instagram, onde combinamos tudo contigo. Nada fica guardado neste site.</p></div>
+ <form id="quiz" novalidate>
+  <fieldset><legend>Sobre ti</legend><div class="g2">
+   <label class="f">Nome<input id="q-nome" name="nome" autocomplete="given-name" required></label>
+   <label class="f">Instagram (opcional)<input id="q-insta" name="instagram" placeholder="@o.teu.nome"></label>
+   <label class="f">A caixa é para<select id="q-para" name="para"><option>Mim</option><option>Oferecer a alguém</option><option>Uma criança</option></select></label>
+   <label class="f">Tamanho que costumas usar<input id="q-tam" name="tamanho" placeholder="M na Zara, 38 na Mango"></label>
+  </div></fieldset>
+  <fieldset><legend>Medidas em centímetros</legend><div class="g5">
+   <label class="f">Peito<input id="q-peito" name="peito" inputmode="decimal"></label>
+   <label class="f">Cintura<input id="q-cintura" name="cintura" inputmode="decimal"></label>
+   <label class="f">Anca<input id="q-anca" name="anca" inputmode="decimal"></label>
+   <label class="f">Entrepernas<input id="q-entre" name="entrepernas" inputmode="decimal"></label>
+   <label class="f">Altura<input id="q-altura" name="altura" inputmode="decimal"></label>
+  </div></fieldset>
+  <fieldset><legend>O teu estilo</legend><div class="chips" id="q-estilo">
+   <label><input type="checkbox" value="clássico"><span>Clássico</span></label><label><input type="checkbox" value="casual"><span>Casual</span></label><label><input type="checkbox" value="minimal"><span>Minimal</span></label><label><input type="checkbox" value="romântico"><span>Romântico</span></label><label><input type="checkbox" value="escritório"><span>Escritório</span></label><label><input type="checkbox" value="boémio"><span>Boémio</span></label><label><input type="checkbox" value="desportivo"><span>Desportivo</span></label><label><input type="checkbox" value="ganga"><span>Ganga</span></label><label><input type="checkbox" value="festa"><span>Festa</span></label>
+  </div>
+  <div class="g2" style="margin-top:16px">
+   <label class="f">Cores de que gostas<input id="q-gosta" name="gosta" placeholder="bege, azul, preto"></label>
+   <label class="f">Cores que evitas<input id="q-evita" name="evita" placeholder="amarelo, laranja"></label>
+   <label class="f">O que nunca vestirias<input id="q-nao" name="nao" placeholder="saias curtas, decotes"></label>
+   <label class="f">Orçamento por caixa<select id="q-orc" name="orcamento"><option>79 € (caixa personalizada)</option><option>Até 60 €</option><option>Até 100 €</option><option>Quero um pack temático</option></select></label>
+  </div>
+  <label class="f" style="margin-top:14px">Mais alguma coisa que devamos saber?<textarea id="q-notas" name="notas" placeholder="Para que ocasiões, marcas preferidas, peças que procuras…"></textarea></label>
+  </fieldset>
+  <label class="consent"><input type="checkbox" id="q-ok" required><span>Aceito que a Outra Dona use estes dados apenas para escolher as minhas peças, nos termos da <a href="privacidade.html">política de privacidade</a>.</span></label>
+  <p class="err" id="q-err" hidden></p>
+  <button class="btn pri" type="submit">Preparar a minha mensagem</button>
+  <div class="result" id="q-res" hidden>
+   <b>Está quase.</b> Copiámos as tuas respostas. Abre a nossa conversa no Instagram e cola a mensagem.
+   <pre id="q-txt"></pre>
+   <div class="row"><a class="btn pri" id="q-ig" href="https://ig.me/m/outradona.pt" target="_blank" rel="noopener">Abrir o Instagram</a><button class="btn sec" type="button" id="q-copy">Copiar outra vez</button></div>
+  </div>
+ </form>
+</div></section>
+
+<style>
+.ship{background:var(--blush2)}
+.ship .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ship .intro{grid-column:1/-1;margin-bottom:12px}
+.ship article{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px}
+.ship h3{margin-bottom:8px}
+.ship article p{color:var(--mute);font-size:16px;margin:0;text-align:justify;hyphens:auto}
+@media(max-width:860px){.ship .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ship"><div class="wrap">
+ <div class="intro"><p class="kicker">Envios e devoluções</p><h2>Simples, como deve ser</h2></div>
+ <article><h3>Envio em 48 horas</h3><p>Depois de aprovares as peças e pagares por MB WAY ou transferência, enviamos em 48 horas úteis, por CTT ou para um ponto de recolha, para todo o país.</p></article>
+ <article><h3>14 dias para decidir</h3><p>Tens 14 dias para devolver o que não quiseres, como em qualquer compra à distância. Os portes de devolução ficam por tua conta, e dizemos-te sempre isso antes de pagares.</p></article>
+ <article><h3>Ficas com tudo? Ganhas</h3><p>Se ficares com a caixa inteira, tens 10 % de desconto na seguinte. É a nossa forma de agradecer por confiares no nosso olho.</p></article>
+</div></section>
+
+<style>
+.faq .wrap{max-width:860px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font:400 22px/1.25 'DM Serif Display',serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 30px Figtree,sans-serif;color:var(--amora);flex:none}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin:0 0 18px;text-align:justify;hyphens:auto}
+</style>
+<section class="band faq" id="perguntas"><div class="wrap">
+ <p class="kicker">Perguntas</p><h2>O que nos perguntam mais</h2>
+ <div style="margin-top:26px">
+  <details><summary>As peças são novas?</summary><p>São peças pré-amadas: já tiveram outra dona. Algumas ainda trazem a etiqueta original. Indicamos sempre o estado de cada peça e qualquer sinal de uso, com fotos, antes de pagares.</p></details>
+  <details><summary>E se uma peça não me servir?</summary><p>É para isso que pedimos as tuas medidas e medimos cada peça. Se mesmo assim algo não servir, podes devolvê-lo em 14 dias, e a tua ficha fica afinada para a próxima caixa.</p></details>
+  <details><summary>Posso escolher as marcas?</summary><p>Podes dizer-nos as marcas de que gostas e as que dispensas. Damos prioridade às tuas preferências dentro do que temos em stock nesse momento.</p></details>
+  <details><summary>Quanto tempo demora uma caixa?</summary><p>Normalmente enviamos a proposta com fotos em poucos dias. Depois de aprovares e pagares, a caixa sai em 48 horas úteis.</p></details>
+  <details><summary>Também têm roupa de criança?</summary><p>Sim. Fazemos packs por idade, que são ótimos para quem tem crianças a crescer depressa. Escolhe «Uma criança» no questionário.</p></details>
+  <details><summary>Posso oferecer uma caixa?</summary><p>Claro. Escolhe «Oferecer a alguém» no questionário e diz-nos o que sabes sobre a pessoa. Montamos a caixa com uma nota à tua maneira.</p></details>
+ </div>
+</div></section>
+
+<style>
+.cta{background:var(--amora);color:#fff;text-align:center}
+.cta h2{color:#fff;max-width:760px;margin:0 auto 26px}
+.cta .btn.pri{background:#fff;color:var(--amora);border-color:#fff}
+.cta .btn.sec{color:#fff;border-color:rgb(255 255 255 / .6)}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer{background:#1d1418;color:#e9dfe2;padding:48px 0 36px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:28px}
+footer img{height:46px;width:auto}
+footer a{color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer b{display:block;color:#fff;margin-bottom:10px}
+footer .legal{grid-column:1/-1;border-top:1px solid #3a2e33;padding-top:20px;color:#b8a9af;font-size:14px;text-align:justify;hyphens:auto}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cta"><div class="wrap">
+ <h2>A peça certa existe. Nós encontramo-la por ti.</h2>
+ <div class="row"><a class="btn pri" href="#questionario">Pedir a minha caixa</a><a class="btn sec" href="https://www.instagram.com/outradona.pt/" rel="noopener">Seguir no Instagram</a></div>
+</div></section>
+
+<footer><div class="wrap">
+ <div><img src="img/logo-branco.svg" alt="Outra Dona" width="595" height="132"><p style="margin-top:14px">Peças com história, escolhidas a dedo. Envio para todo o país.</p></div>
+ <div><b>Contacto</b><ul><li><a href="https://www.instagram.com/outradona.pt/" rel="noopener">Instagram @outradona.pt</a></li><li><a href="mailto:info@outradona.pt">info@outradona.pt</a></li><li><a href="#questionario">Questionário</a></li></ul></div>
+ <div><b>Informação</b><ul><li><a href="privacidade.html">Política de privacidade</a></li><li><a href="https://www.livroreclamacoes.pt/" rel="noopener">Livro de Reclamações</a></li><li><a href="#perguntas">Perguntas frequentes</a></li></ul></div>
+ <p class="legal">Em caso de litígio de consumo, o consumidor pode recorrer a uma entidade de resolução alternativa de litígios. A lista completa está disponível no Portal do Consumidor em <a href="https://www.consumidor.gov.pt/" rel="noopener">www.consumidor.gov.pt</a>. © 2026 Outra Dona · Equipa Outra Dona.</p>
+</div></footer>
+
+<script>
+{
+const f=document.getElementById('quiz');const $=id=>document.getElementById(id);
+const v=id=>($(id).value||'').trim();
+function texto(){
+ const est=[...document.querySelectorAll('#q-estilo input:checked')].map(i=>i.value).join(', ');
+ const L=['Olá! Quero uma caixa da Outra Dona.','','Nome: '+v('q-nome')];
+ if(v('q-insta'))L.push('Instagram: '+v('q-insta'));
+ L.push('Para: '+v('q-para'));
+ if(v('q-tam'))L.push('Tamanho habitual: '+v('q-tam'));
+ const m=[['Peito','q-peito'],['Cintura','q-cintura'],['Anca','q-anca'],['Entrepernas','q-entre'],['Altura','q-altura']].filter(([,i])=>v(i)).map(([l,i])=>l+' '+v(i)+' cm');
+ if(m.length)L.push('Medidas: '+m.join(', '));
+ if(est)L.push('Estilo: '+est);
+ if(v('q-gosta'))L.push('Cores de que gosto: '+v('q-gosta'));
+ if(v('q-evita'))L.push('Cores que evito: '+v('q-evita'));
+ if(v('q-nao'))L.push('Nunca visto: '+v('q-nao'));
+ L.push('Orçamento: '+v('q-orc'));
+ if(v('q-notas'))L.push('Notas: '+v('q-notas'));
+ L.push('','Autorizo o uso destes dados para escolherem as minhas peças.');
+ return L.join('\n');
+}
+async function copiar(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+f.addEventListener('submit',async e=>{
+ e.preventDefault();const err=$('q-err');
+ if(!v('q-nome')){err.textContent='Escreve o teu nome, por favor.';err.hidden=false;$('q-nome').focus();return}
+ if(!$('q-ok').checked){err.textContent='Precisamos da tua autorização para usar estes dados.';err.hidden=false;return}
+ err.hidden=true;const t=texto();$('q-txt').textContent=t;$('q-res').hidden=false;
+ const ok=await copiar(t);if(!ok){const r=document.createRange();r.selectNodeContents($('q-txt'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
+ $('q-res').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('q-copy').addEventListener('click',async()=>{const ok=await copiar($('q-txt').textContent);$('q-copy').textContent=ok?'Copiado':'Selecione e copie o texto'});
+}
+</script>
+</body>
+</html>

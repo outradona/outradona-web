@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Outra Dona</title>
+<meta name="claude:search" content="App de gestão de uma loja de moda pré-amada, com peças com história escolhidas a dedo: catálogo de peças com foto e medidas, fichas de clientes, caixas personalizadas e packs temáticos sugeridos com IA, radar de marcas com avisos de bons achados, fotos em lote, medidas ditadas, respostas a mensagens, plano semanal de Instagram, pedido de verificação de achados e resumo de lucro. Parece um mural de etiquetas de preço de cartão numa boutique, com uma faixa cor de amora e um logótipo de cabide com etiqueta no topo.">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIHNjYWxlKDEpIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjEwMCIgZmlsbD0iIzhjMWQ0MCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTQpIj4KPHBhdGggZD0iTTEwMCA3NiBWNjYgQzEwMCA1OCAxMTMgNTcgMTEzIDQ2IEMxMTMgMzYgMTA1IDMxIDk3IDMyIEM4OSAzMyA4NSAzOSA4NiA0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTljNDhlIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTAwIDc2IEw0NSAxMTMgQzM4IDExOCA0MSAxMjQgNTAgMTI0IEgxNTAgQzE1OSAxMjQgMTYyIDExOCAxNTUgMTEzIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U5YzQ4ZSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0xMTggMTI0IFExMjQgMTI5IDEyOSAxMzkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y4ZGJlMyIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAgMTMxKSByb3RhdGUoLTEwKSBzY2FsZSguODgpIj48cGF0aCBkPSJNLTE1IDkgTC02IDAgSDYgTDE1IDkgVjQyIFExNSA0NyAxMCA0NyBILTEwIFEtMTUgNDcgLTE1IDQyIFoiIGZpbGw9IiNmOGRiZTMiLz48Y2lyY2xlIGN4PSIwIiBjeT0iOSIgcj0iMy40IiBmaWxsPSIjOGMxZDQwIi8+PHBhdGggZD0iTS04IDMwIEg4IE0tOCAzNyBIMyIgc3Ryb2tlPSIjOGMxZDQwIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNTUiLz48L2c+PC9nPjwvZz48L3N2Zz4=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool with boutique warmth
+   IDEA the kraft swing tags and the ledger of a small second-hand boutique
+   PICTURE the stock as a wall of photos, each with a kraft price tag hanging on it
+   COLOUR white ground, amora band #8c1d40, kraft #d4a86a tags, pink #e0245e for good deals
+   TYPE DM Serif Display for names and figures + Figtree for everything else
+   LAYOUT amora band with name and tabs; content below; side sheet for forms; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#fffafa,#151113);--card:light-dark(#ffffff,#1d171a);--ink:light-dark(#1d1418,#f3ecee);--mute:light-dark(#6b5d63,#b5a7ac);--line:light-dark(#efe2e6,#352a2f);--panel:light-dark(#fbf0f3,#211a1d);--blush:light-dark(#f8dbe3,#3a2029);--shadow:light-dark(rgb(140 29 64 / .10),rgb(0 0 0 / .4));--amora:light-dark(#8c1d40,#6e1733);--kraft:light-dark(#d4a86a,#8f6c3d);--kraft-ink:light-dark(#3a2a14,#fff4e2);--deal:light-dark(#d81e5b,#ff6f96);--ok:light-dark(#1d7a4c,#62d49c);--warn:light-dark(#a85800,#ffb35c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+.serif{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+p.txt,.just{text-align:justify;hyphens:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--amora);color:#fff;padding:18px max(4vw,16px) 0;position:relative}
+.top-in{max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding-bottom:16px;border-bottom:2px dashed rgb(255 255 255 / .28)}
+.logo{margin:0;line-height:0}
+.logo svg{height:clamp(46px,6vw,62px);width:auto;display:block}
+.brand p{margin:8px 0 0;font-size:15px;opacity:.85;letter-spacing:.01em}
+.hb{display:flex;gap:8px;flex-wrap:wrap}
+.btn.verif{background:rgb(255 255 255 / .12);border-color:rgb(255 255 255 / .35);color:#fff}
+.btn.verif:hover{background:rgb(255 255 255 / .2);border-color:#fff}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tabs{display:flex;gap:4px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:#fff;opacity:.8;padding:12px 16px;border-radius:14px 14px 0 0;font-weight:600;cursor:pointer;min-height:48px}
+.tabs button:hover{opacity:1;background:rgb(255 255 255 / .08)}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--amora);opacity:1}
+:root[data-theme=dark] .tabs button[aria-selected=true]{color:#fff}
+.tabs .sh{display:none}
+.pill{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--deal);color:#fff;font-size:12px;margin-left:2px;font-weight:700}
+@media(max-width:700px){
+ body{padding-bottom:84px}
+ .tabs{position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px var(--shadow);justify-content:space-around;padding:4px 4px max(6px,env(safe-area-inset-bottom))}
+ .tabs button{flex:1 1 0;flex-direction:column;gap:2px;color:var(--mute);opacity:1;border-radius:12px;padding:6px 2px;font-size:13px;min-height:56px;position:relative}
+ .tabs button[aria-selected=true]{color:var(--amora);background:var(--panel)}
+ .tabs .lg{display:none}.tabs .sh{display:inline}
+ .tabs .pill{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;font-size:11px}
+ .brand{border-bottom:0;padding-bottom:18px}
+ .hb{width:100%}.hb .btn{flex:1}
+}
+.strip{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0 0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--deal) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--deal) 35%,var(--line))}
+.note{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:var(--panel);font-size:15px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+main{max-width:1240px;margin:0 auto;padding:22px max(4vw,16px) 80px}
+.wrapn{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:var(--mute)}
+.btn:active{transform:scale(.98)}
+.btn.pri:hover{background:color-mix(in srgb,var(--amora) 85%,#000)}
+.btn.pri{background:var(--amora);border-color:var(--amora);color:#fff}
+.btn.kraft{background:var(--kraft);border-color:var(--kraft);color:var(--kraft-ink)}
+.btn.ai{background:color-mix(in srgb,var(--deal) 10%,var(--bg));border-color:color-mix(in srgb,var(--deal) 45%,var(--line))}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--deal) 60%,transparent);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.tools input,.tools select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+.tools input{flex:1 1 220px}
+.count{font-size:15px;color:var(--mute);margin:0 0 14px}
+h2{font:400 clamp(28px,3.4vw,36px)/1.08 'DM Serif Display',Georgia,serif;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:17px;margin:24px 0 10px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+</style>
+<header class="top">
+ <div class="top-in">
+  <div class="brand">
+   <div><h1 class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 132" role="img" aria-label="Outra Dona"><g transform="translate(0 1) scale(0.65)"><circle cx="100" cy="100" r="100" fill="#ffffff"/><g transform="translate(0 -4)">
+<path d="M100 76 V66 C100 58 113 57 113 46 C113 36 105 31 97 32 C89 33 85 39 86 46" fill="none" stroke="#8c1d40" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 76 L45 113 C38 118 41 124 50 124 H150 C159 124 162 118 155 113 Z" fill="none" stroke="#8c1d40" stroke-width="7" stroke-linejoin="round"/>
+<path d="M118 124 Q124 129 129 139" fill="none" stroke="#e9c48e" stroke-width="2.5" stroke-linecap="round"/>
+<g transform="translate(130 131) rotate(-10) scale(.88)"><path d="M-15 9 L-6 0 H6 L15 9 V42 Q15 47 10 47 H-10 Q-15 47 -15 42 Z" fill="#e9c48e"/><circle cx="0" cy="9" r="3.4" fill="#ffffff"/><path d="M-8 30 H8 M-8 37 H3" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/></g></g></g><path d="M175.78125 92.9765625Q168.9453125 92.9765625 163.671875 89.607421875Q158.3984375 86.23828125 155.46875 80.28125Q152.5390625 74.32421875 152.5390625 66.8046875Q152.5390625 59.578125 155.419921875 52.498046875Q158.30078125 45.41796875 163.330078125 39.607421875Q168.359375 33.796875 174.951171875 30.330078125Q181.54296875 26.86328125 188.8671875 26.86328125Q195.703125 26.86328125 200.9765625 30.232421875Q206.25 33.6015625 209.27734375 39.412109375Q212.3046875 45.22265625 212.3046875 52.546875Q212.3046875 59.87109375 209.47265625 67.048828125Q206.640625 74.2265625 201.66015625 80.0859375Q196.6796875 85.9453125 190.0390625 89.4609375Q183.3984375 92.9765625 175.78125 92.9765625ZM178.3203125 88.09375Q182.51953125 88.09375 186.03515625 85.798828125Q189.55078125 83.50390625 192.28515625 79.59765625Q195.01953125 75.69140625 196.923828125 70.90625Q198.828125 66.12109375 199.8046875 61.04296875Q200.78125 55.96484375 200.78125 51.47265625Q200.78125 42.78125 197.216796875 37.21484375Q193.65234375 31.6484375 186.5234375 31.6484375Q181.93359375 31.6484375 177.880859375 34.48046875Q173.828125 37.3125 170.703125 42.29296875Q167.578125 47.2734375 165.8203125 53.71875Q164.0625 60.1640625 164.0625 67.390625Q164.0625 76.375 167.67578125 82.234375Q171.2890625 88.09375 178.3203125 88.09375Z M229.00390625 92.68359375Q222.36328125 92.68359375 222.36328125 84.1875Q222.36328125 82.33203125 222.75390625 79.6953125Q223.14453125 77.05859375 223.828125 73.640625L226.171875 61.7265625Q226.3671875 60.84765625 226.46484375 60.06640625Q226.5625 59.28515625 226.5625 58.6015625Q226.5625 56.2578125 225.5859375 56.2578125Q224.8046875 56.2578125 223.583984375 57.13671875Q222.36328125 58.015625 221.19140625 59.1875Q220.01953125 60.359375 219.3359375 61.140625Q219.140625 61.140625 218.45703125 60.1640625Q217.7734375 59.1875 217.7734375 58.796875Q218.359375 57.625 219.970703125 55.96484375Q221.58203125 54.3046875 223.73046875 52.693359375Q225.87890625 51.08203125 228.076171875 49.958984375Q230.2734375 48.8359375 231.93359375 48.8359375Q233.7890625 48.8359375 234.9609375 50.251953125Q236.1328125 51.66796875 236.1328125 54.109375Q236.1328125 56.74609375 235.3515625 60.359375L232.51953125 74.2265625Q232.12890625 76.375 231.93359375 77.693359375Q231.73828125 79.01171875 231.73828125 79.6953125Q231.73828125 83.796875 234.08203125 83.796875Q235.546875 83.796875 237.646484375 81.404296875Q239.74609375 79.01171875 242.041015625 75.203125Q244.3359375 71.39453125 246.142578125 66.951171875Q247.94921875 62.5078125 248.828125 58.40625L250.68359375 49.51953125Q252.44140625 49.03125 254.98046875 49.03125Q257.32421875 49.03125 259.47265625 49.51953125L253.515625 80.57421875Q253.41796875 81.0625 253.369140625 81.6484375Q253.3203125 82.234375 253.3203125 82.91796875Q253.3203125 85.359375 254.296875 85.359375Q255.76171875 85.359375 257.6171875 83.50390625Q259.47265625 81.6484375 261.03515625 80.0859375Q261.23046875 80.0859375 261.9140625 81.013671875Q262.59765625 81.94140625 262.59765625 82.33203125Q262.01171875 83.50390625 260.3515625 85.26171875Q258.69140625 87.01953125 256.494140625 88.6796875Q254.296875 90.33984375 252.001953125 91.51171875Q249.70703125 92.68359375 247.94921875 92.68359375Q246.09375 92.68359375 244.921875 91.267578125Q243.75 89.8515625 243.75 87.3125Q243.75 86.53125 243.896484375 85.115234375Q244.04296875 83.69921875 244.43359375 81.6484375Q245.21484375 78.81640625 245.361328125 77.3515625Q245.5078125 75.88671875 245.5078125 75.88671875Q244.43359375 78.03515625 242.431640625 80.916015625Q240.4296875 83.796875 237.98828125 86.482421875Q235.546875 89.16796875 233.203125 90.92578125Q230.859375 92.68359375 229.00390625 92.68359375Z M272.4609375 92.68359375Q270.60546875 92.68359375 269.384765625 91.267578125Q268.1640625 89.8515625 268.1640625 87.3125Q268.1640625 86.23828125 268.408203125 84.67578125Q268.65234375 83.11328125 269.04296875 81.16015625L274.0234375 55.4765625H267.7734375Q267.48046875 55.4765625 267.48046875 54.3046875Q267.48046875 53.328125 267.919921875 52.15625Q268.359375 50.984375 268.75 50.59375H275.0L277.1484375 39.8515625Q277.44140625 38.6796875 283.7890625 38.6796875Q284.5703125 38.6796875 285.15625 38.728515625Q285.7421875 38.77734375 286.23046875 38.875L283.7890625 50.59375H292.578125Q293.26171875 50.59375 293.26171875 51.9609375Q293.26171875 53.81640625 292.1875 55.4765625H282.91015625L278.02734375 80.57421875Q277.734375 81.453125 277.734375 82.91796875Q277.734375 85.359375 278.7109375 85.359375Q280.2734375 85.359375 282.12890625 83.50390625Q283.984375 81.6484375 285.546875 80.0859375Q285.7421875 80.0859375 286.42578125 81.013671875Q287.109375 81.94140625 287.109375 82.33203125Q286.5234375 83.50390625 284.86328125 85.26171875Q283.203125 87.01953125 281.005859375 88.6796875Q278.80859375 90.33984375 276.513671875 91.51171875Q274.21875 92.68359375 272.4609375 92.68359375Z M300.9765625 92.390625Q299.8046875 92.390625 298.6328125 92.29296875Q297.4609375 92.1953125 296.38671875 92.0L302.24609375 61.7265625Q302.83203125 58.89453125 302.587890625 57.576171875Q302.34375 56.2578125 301.5625 56.2578125Q300.78125 56.2578125 299.560546875 57.13671875Q298.33984375 58.015625 297.16796875 59.1875Q295.99609375 60.359375 295.3125 61.140625Q295.1171875 61.140625 294.43359375 60.1640625Q293.75 59.1875 293.75 58.796875Q294.3359375 57.625 295.947265625 55.96484375Q297.55859375 54.3046875 299.70703125 52.693359375Q301.85546875 51.08203125 304.052734375 49.958984375Q306.25 48.8359375 307.91015625 48.8359375Q309.765625 48.8359375 310.9375 50.251953125Q312.109375 51.66796875 312.109375 54.109375Q312.109375 55.37890625 311.962890625 56.697265625Q311.81640625 58.015625 311.62109375 59.3828125Q311.1328125 62.1171875 310.791015625 63.6796875Q310.44921875 65.2421875 310.3515625 65.53515625Q312.20703125 61.43359375 314.794921875 57.576171875Q317.3828125 53.71875 320.3125 51.27734375Q323.2421875 48.8359375 325.87890625 48.8359375Q329.39453125 48.8359375 331.8359375 52.3515625Q331.8359375 60.45703125 327.05078125 60.45703125Q325.87890625 60.45703125 324.4140625 58.69921875Q322.94921875 57.0390625 321.58203125 57.0390625Q320.3125 57.0390625 318.1640625 59.431640625Q316.015625 61.82421875 313.76953125 65.681640625Q311.5234375 69.5390625 309.716796875 73.982421875Q307.91015625 78.42578125 307.12890625 82.52734375L305.37109375 92.0Q304.296875 92.1953125 303.173828125 92.29296875Q302.05078125 92.390625 300.9765625 92.390625Z M358.3984375 92.68359375Q356.54296875 92.68359375 355.322265625 91.267578125Q354.1015625 89.8515625 354.1015625 87.5078125Q354.1015625 86.7265625 354.443359375 84.822265625Q354.78515625 82.91796875 354.8828125 82.234375Q353.61328125 84.28515625 351.85546875 86.7265625Q350.09765625 89.16796875 347.8515625 90.876953125Q345.60546875 92.5859375 342.578125 92.5859375Q337.79296875 92.5859375 335.009765625 88.6796875Q332.2265625 84.7734375 332.2265625 78.81640625Q332.2265625 73.34765625 334.716796875 68.025390625Q337.20703125 62.703125 341.40625 58.357421875Q345.60546875 54.01171875 350.830078125 51.423828125Q356.0546875 48.8359375 361.62109375 48.8359375Q366.40625 48.8359375 369.7265625 50.59375L364.453125 78.1328125Q364.0625 80.37890625 363.8671875 81.35546875Q363.671875 82.33203125 363.671875 83.50390625Q363.671875 85.359375 364.6484375 85.359375Q366.2109375 85.359375 368.06640625 83.50390625Q369.921875 81.6484375 371.484375 80.0859375Q371.6796875 80.0859375 372.36328125 81.013671875Q373.046875 81.94140625 373.046875 82.33203125Q372.4609375 83.50390625 370.80078125 85.26171875Q369.140625 87.01953125 366.943359375 88.6796875Q364.74609375 90.33984375 362.451171875 91.51171875Q360.15625 92.68359375 358.3984375 92.68359375ZM345.8984375 86.140625Q347.55859375 86.140625 349.4140625 84.236328125Q351.26953125 82.33203125 352.978515625 79.158203125Q354.6875 75.984375 356.103515625 72.17578125Q357.51953125 68.3671875 358.203125 64.55859375L360.05859375 55.18359375Q359.1796875 54.20703125 356.73828125 54.20703125Q354.00390625 54.20703125 351.318359375 56.55078125Q348.6328125 58.89453125 346.533203125 62.654296875Q344.43359375 66.4140625 343.1640625 70.61328125Q341.89453125 74.8125 341.89453125 78.5234375Q341.89453125 86.140625 345.8984375 86.140625Z  M387.3046875 92.29296875Q387.109375 92.09765625 387.109375 91.4140625Q387.109375 89.36328125 387.79296875 89.36328125Q388.4765625 89.36328125 389.84375 88.97265625Q391.2109375 88.58203125 392.48046875 87.99609375Q393.75 87.41015625 393.9453125 86.921875Q395.21484375 83.9921875 396.2890625 78.5234375L403.515625 41.4140625Q404.6875 35.65234375 404.4921875 33.11328125Q404.4921875 32.52734375 403.41796875 31.892578125Q402.34375 31.2578125 401.123046875 30.76953125Q399.90234375 30.28125 399.21875 30.28125Q399.12109375 30.28125 399.12109375 29.890625Q399.12109375 27.9375 399.70703125 27.3515625Q402.5390625 27.546875 405.419921875 27.64453125Q408.30078125 27.7421875 411.328125 27.7421875H427.24609375Q435.83984375 27.7421875 441.552734375 30.96484375Q447.265625 34.1875 450.1953125 39.75390625Q453.125 45.3203125 453.125 52.546875Q453.125 57.8203125 451.513671875 63.38671875Q449.90234375 68.953125 446.6796875 74.080078125Q443.45703125 79.20703125 438.76953125 83.357421875Q434.08203125 87.5078125 428.02734375 89.900390625Q421.97265625 92.29296875 414.55078125 92.29296875Q413.671875 92.29296875 411.9140625 92.244140625Q410.15625 92.1953125 407.6171875 92.09765625Q405.078125 91.90234375 402.9296875 91.8046875Q400.78125 91.70703125 399.12109375 91.8046875ZM416.9921875 87.3125Q422.65625 87.3125 427.24609375 84.333984375Q431.8359375 81.35546875 435.05859375 76.130859375Q438.28125 70.90625 439.990234375 64.16796875Q441.69921875 57.4296875 441.69921875 49.91015625Q441.69921875 45.90625 440.33203125 41.951171875Q438.96484375 37.99609375 435.7421875 35.310546875Q432.51953125 32.625 426.85546875 32.625Q422.0703125 32.625 419.53125 32.91796875Q416.9921875 33.2109375 415.869140625 34.919921875Q414.74609375 36.62890625 413.8671875 41.0234375L406.640625 78.5234375Q405.46875 84.96875 406.25 85.75Q407.51953125 87.3125 416.9921875 87.3125Z M472.265625 92.5859375Q465.52734375 92.5859375 462.255859375 88.484375Q458.984375 84.3828125 458.984375 77.3515625Q458.984375 72.76171875 460.7421875 67.78125Q462.5 62.80078125 465.576171875 58.50390625Q468.65234375 54.20703125 472.75390625 51.521484375Q476.85546875 48.8359375 481.54296875 48.8359375Q488.18359375 48.8359375 491.455078125 52.986328125Q494.7265625 57.13671875 494.7265625 64.265625Q494.7265625 68.953125 493.017578125 73.93359375Q491.30859375 78.9140625 488.232421875 83.11328125Q485.15625 87.3125 481.103515625 89.94921875Q477.05078125 92.5859375 472.265625 92.5859375ZM473.6328125 87.8984375Q476.3671875 87.8984375 478.466796875 85.1640625Q480.56640625 82.4296875 482.080078125 78.328125Q483.59375 74.2265625 484.326171875 69.9296875Q485.05859375 65.6328125 484.9609375 62.5078125Q484.9609375 58.2109375 483.7890625 55.818359375Q482.6171875 53.42578125 480.46875 53.42578125Q478.22265625 53.42578125 476.123046875 55.623046875Q474.0234375 57.8203125 472.36328125 61.53125Q470.703125 65.2421875 469.7265625 69.783203125Q468.75 74.32421875 468.75 78.9140625Q468.84765625 83.11328125 470.1171875 85.505859375Q471.38671875 87.8984375 473.6328125 87.8984375Z M528.90625 92.68359375Q527.1484375 92.68359375 525.927734375 91.267578125Q524.70703125 89.8515625 524.70703125 87.3125Q524.70703125 85.359375 525.5859375 81.16015625L528.41796875 67.29296875Q528.90625 65.33984375 529.052734375 63.923828125Q529.19921875 62.5078125 529.19921875 61.82421875Q529.19921875 57.72265625 526.85546875 57.72265625Q525.29296875 57.72265625 523.095703125 60.115234375Q520.8984375 62.5078125 518.603515625 66.31640625Q516.30859375 70.125 514.453125 74.51953125Q512.59765625 78.9140625 511.71875 83.015625L509.765625 92.0Q508.984375 92.1953125 507.958984375 92.341796875Q506.93359375 92.48828125 505.56640625 92.48828125Q503.125 92.48828125 500.9765625 92.0L506.8359375 61.7265625Q507.03125 60.9453125 507.177734375 59.67578125Q507.32421875 58.40625 507.177734375 57.33203125Q507.03125 56.2578125 506.25 56.2578125Q505.46875 56.2578125 504.19921875 57.13671875Q502.9296875 58.015625 501.7578125 59.1875Q500.5859375 60.359375 500.0 61.140625Q499.70703125 61.140625 499.072265625 60.1640625Q498.4375 59.1875 498.4375 58.796875Q499.0234375 57.625 500.634765625 55.96484375Q502.24609375 54.3046875 504.39453125 52.693359375Q506.54296875 51.08203125 508.69140625 49.958984375Q510.83984375 48.8359375 512.5 48.8359375Q514.35546875 48.8359375 515.576171875 50.251953125Q516.796875 51.66796875 516.796875 54.109375Q516.796875 55.0859375 516.650390625 56.501953125Q516.50390625 57.91796875 516.11328125 59.87109375Q515.52734375 62.703125 515.283203125 64.16796875Q515.0390625 65.6328125 515.0390625 65.6328125Q516.11328125 63.38671875 518.115234375 60.5546875Q520.1171875 57.72265625 522.607421875 55.037109375Q525.09765625 52.3515625 527.587890625 50.59375Q530.078125 48.8359375 531.93359375 48.8359375Q538.57421875 48.8359375 538.57421875 57.4296875Q538.57421875 60.9453125 537.109375 67.9765625L534.5703125 80.57421875Q534.47265625 81.2578125 534.326171875 82.380859375Q534.1796875 83.50390625 534.375 84.431640625Q534.5703125 85.359375 535.25390625 85.359375Q536.62109375 85.359375 538.57421875 83.552734375Q540.52734375 81.74609375 541.9921875 80.0859375Q542.28515625 80.0859375 542.919921875 81.013671875Q543.5546875 81.94140625 543.5546875 82.33203125Q542.96875 83.50390625 541.30859375 85.26171875Q539.6484375 87.01953125 537.451171875 88.6796875Q535.25390625 90.33984375 532.958984375 91.51171875Q530.6640625 92.68359375 528.90625 92.68359375Z M572.8515625 92.68359375Q570.99609375 92.68359375 569.775390625 91.267578125Q568.5546875 89.8515625 568.5546875 87.5078125Q568.5546875 86.7265625 568.896484375 84.822265625Q569.23828125 82.91796875 569.3359375 82.234375Q568.06640625 84.28515625 566.30859375 86.7265625Q564.55078125 89.16796875 562.3046875 90.876953125Q560.05859375 92.5859375 557.03125 92.5859375Q552.24609375 92.5859375 549.462890625 88.6796875Q546.6796875 84.7734375 546.6796875 78.81640625Q546.6796875 73.34765625 549.169921875 68.025390625Q551.66015625 62.703125 555.859375 58.357421875Q560.05859375 54.01171875 565.283203125 51.423828125Q570.5078125 48.8359375 576.07421875 48.8359375Q580.859375 48.8359375 584.1796875 50.59375L578.90625 78.1328125Q578.515625 80.37890625 578.3203125 81.35546875Q578.125 82.33203125 578.125 83.50390625Q578.125 85.359375 579.1015625 85.359375Q580.6640625 85.359375 582.51953125 83.50390625Q584.375 81.6484375 585.9375 80.0859375Q586.1328125 80.0859375 586.81640625 81.013671875Q587.5 81.94140625 587.5 82.33203125Q586.9140625 83.50390625 585.25390625 85.26171875Q583.59375 87.01953125 581.396484375 88.6796875Q579.19921875 90.33984375 576.904296875 91.51171875Q574.609375 92.68359375 572.8515625 92.68359375ZM560.3515625 86.140625Q562.01171875 86.140625 563.8671875 84.236328125Q565.72265625 82.33203125 567.431640625 79.158203125Q569.140625 75.984375 570.556640625 72.17578125Q571.97265625 68.3671875 572.65625 64.55859375L574.51171875 55.18359375Q573.6328125 54.20703125 571.19140625 54.20703125Q568.45703125 54.20703125 565.771484375 56.55078125Q563.0859375 58.89453125 560.986328125 62.654296875Q558.88671875 66.4140625 557.6171875 70.61328125Q556.34765625 74.8125 556.34765625 78.5234375Q556.34765625 86.140625 560.3515625 86.140625Z" fill="#ffffff"/></svg></h1><p>Peças com história, escolhidas a dedo</p></div>
+   <div class="hb"><button class="btn verif" data-act="verificar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg>Verificar achados</button><a class="btn" href="https://www.vinted.pt/member/71606937" target="_blank" rel="noopener">Vinted</a><a class="btn" href="https://www.micolet.pt/account/orders" target="_blank" rel="noopener">Micolet</a><button class="btn kraft" data-act="novaPeca">+ Nova peça</button></div>
+  </div>
+  <nav class="tabs" role="tablist" id="tabs">
+   <button role="tab" data-tab="pecas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5V5.4c0-.8 1.6-.9 1.6-2.2A1.6 1.6 0 0 0 10.4 3"/><path d="M12 6.5 3.6 12.3c-.9.6-.5 1.7.6 1.7h15.6c1.1 0 1.5-1.1.6-1.7Z"/></svg><span class="lg">Peças</span><span class="sh">Peças</span></button>
+   <button role="tab" data-tab="clientes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/></svg><span class="lg">Clientes</span><span class="sh">Clientes</span></button>
+   <button role="tab" data-tab="caixas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5 12 4l8.5 4.5v8L12 21l-8.5-4.5Z"/><path d="M3.5 8.5 12 13l8.5-4.5M12 13v8"/></svg><span class="lg">Caixas e packs</span><span class="sh">Caixas</span></button>
+   <button role="tab" data-tab="radar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg><span class="lg">Radar</span><span class="sh">Radar</span> <span id="radarPill"></span></button>
+   <button role="tab" data-tab="insta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg><span class="lg">Instagram</span><span class="sh">Insta</span></button>
+   <button role="tab" data-tab="resumo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lg">Resumo</span><span class="sh">Resumo</span></button>
+  </nav>
+ </div>
+</header>
+<div class="wrapn"><div id="banners"></div></div>
+
+<style>
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:22px 18px}
+.tag{cursor:pointer;border-radius:18px;background:var(--card);overflow:hidden;transition:transform .18s,box-shadow .18s;border:1px solid var(--line);padding:0;text-align:left;width:100%}
+.tag:hover{transform:translateY(-4px);box-shadow:0 14px 30px var(--shadow)}
+.ph{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,var(--blush),color-mix(in srgb,var(--kraft) 22%,var(--panel)));display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph svg{width:62%;height:62%;filter:drop-shadow(0 8px 10px rgb(0 0 0 / .12))}
+.pt{position:absolute;right:12px;top:18px}
+.pt i{position:absolute;left:12px;top:-22px;width:1.5px;height:26px;background:var(--kraft-ink);opacity:.4;transform:rotate(-14deg);transform-origin:bottom}
+.price{position:relative;display:block;background:var(--kraft);color:var(--kraft-ink);padding:6px 11px 6px 22px;font:400 18px/1 'DM Serif Display',Georgia,serif;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);white-space:nowrap;box-shadow:0 2px 0 rgb(0 0 0 / .08)}
+.price::before{content:"";position:absolute;left:10px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--card)}
+.st{position:absolute;left:12px;top:14px;font-size:13px;padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600}
+.age{position:absolute;left:12px;bottom:12px;background:var(--card);font-size:13px;padding:3px 9px;border-radius:999px;font-weight:600}
+.age.old{background:var(--deal);color:#fff}
+.tb{padding:12px 14px 16px;display:grid;gap:2px}
+.br{font:400 21px/1.15 'DM Serif Display',Georgia,serif}
+.tb span{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.br{font-size:18px}.tb{padding:10px 10px 12px}.price{font-size:16px}}
+.empty{padding:40px 24px 44px;text-align:center;border:2px dashed var(--line);border-radius:20px;color:var(--mute);background:var(--card)}
+.empty::before{content:"";display:block;width:84px;height:84px;margin:0 auto 14px;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIHNjYWxlKDEpIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjEwMCIgZmlsbD0iIzhjMWQ0MCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTQpIj4KPHBhdGggZD0iTTEwMCA3NiBWNjYgQzEwMCA1OCAxMTMgNTcgMTEzIDQ2IEMxMTMgMzYgMTA1IDMxIDk3IDMyIEM4OSAzMyA4NSAzOSA4NiA0NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTljNDhlIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTAwIDc2IEw0NSAxMTMgQzM4IDExOCA0MSAxMjQgNTAgMTI0IEgxNTAgQzE1OSAxMjQgMTYyIDExOCAxNTUgMTEzIFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U5YzQ4ZSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0xMTggMTI0IFExMjQgMTI5IDEyOSAxMzkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y4ZGJlMyIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzAgMTMxKSByb3RhdGUoLTEwKSBzY2FsZSguODgpIj48cGF0aCBkPSJNLTE1IDkgTC02IDAgSDYgTDE1IDkgVjQyIFExNSA0NyAxMCA0NyBILTEwIFEtMTUgNDcgLTE1IDQyIFoiIGZpbGw9IiNmOGRiZTMiLz48Y2lyY2xlIGN4PSIwIiBjeT0iOSIgcj0iMy40IiBmaWxsPSIjOGMxZDQwIi8+PHBhdGggZD0iTS04IDMwIEg4IE0tOCAzNyBIMyIgc3Ryb2tlPSIjOGMxZDQwIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIuNTUiLz48L2c+PC9nPjwvZz48L3N2Zz4=") center/contain no-repeat;opacity:.9}
+.empty b{display:block;color:var(--ink);font:400 24px/1.2 'DM Serif Display',serif;margin-bottom:6px}
+</style>
+<main id="main" aria-live="polite"></main>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgb(25 8 15 / .45);display:flex;justify-content:flex-end;z-index:20}
+.sheet[hidden]{display:none}
+.sheet-in{width:min(660px,100%);height:100%;overflow:auto;background:var(--bg);padding:30px 24px 0;position:relative;box-shadow:-8px 0 30px rgb(0 0 0 / .15);border-top:6px solid var(--amora)}
+.x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:22px;border:0;background:var(--panel);font-size:24px;line-height:1;cursor:pointer}
+.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.f input,.f select,.f textarea{font-size:16px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);min-height:44px;width:100%}
+.f textarea{min-height:90px;resize:vertical;line-height:1.45}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px}
+.chk input{width:20px;height:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;position:sticky;bottom:0;background:var(--bg);padding:14px 0 18px;margin-top:20px;border-top:1px solid var(--line)}
+.hint{font-size:14px;color:var(--mute);margin:6px 0}
+.okc{color:var(--ok)}.warnc{color:var(--warn)}.dealc{color:var(--deal)}
+.photo-row{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;margin-bottom:8px}
+.ph-big{aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--kraft) 20%,var(--panel));display:grid;place-items:center}
+.ph-big img{width:100%;height:100%;object-fit:cover}
+.ph-big svg{width:64%;height:64%}
+.ph-actions{display:grid;gap:8px;align-content:start}
+.out{white-space:pre-wrap;background:var(--panel);border-radius:10px;padding:12px;font-size:15px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:40;font-size:15px;max-width:calc(100% - 32px)}
+.toast[hidden]{display:none}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.photo-row{grid-template-columns:110px 1fr}.sheet-in{padding:22px 16px 0}}
+</style>
+<div id="sheet" class="sheet" hidden><div class="sheet-in" role="dialog" aria-modal="true" aria-label="Formulário"><button class="x" data-act="fechar" aria-label="Fechar">×</button><div id="sheetBody"></div></div></div>
+<div id="toast" class="toast" hidden></div>
+
+<style>
+.rows{display:grid}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;text-align:left;width:100%}
+.row:hover{background:var(--panel)}
+.row .t{font-weight:600}
+.row .s{font-size:14px;color:var(--mute)}
+.av{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:var(--kraft);color:var(--kraft-ink);font:400 20px 'DM Serif Display',serif}
+.thumbs{display:flex;gap:4px}
+.thumbs span{width:38px;height:46px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--kraft) 20%,var(--panel));display:grid;place-items:center}
+.thumbs img{width:100%;height:100%;object-fit:cover}.thumbs svg{width:70%;height:70%}
+.chip{display:inline-block;padding:2px 10px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
+.chip.comprar{background:var(--deal);color:#fff}
+.chip.talvez{background:color-mix(in srgb,var(--warn) 22%,var(--bg))}
+.chip.nao{background:var(--panel);color:var(--mute)}
+.chip.estado{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.achado{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:14px;border-radius:14px;background:var(--panel);margin-bottom:10px}
+.achado.hot{background:color-mix(in srgb,var(--deal) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--deal) 40%,var(--line))}
+.achado .ph{aspect-ratio:4/5;border-radius:8px}
+.achado .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 4px}}
+</style>
+
+<style>
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;border-top:2px solid var(--ink)}
+.ledger div{padding:14px 12px 16px 0;border-bottom:1px solid var(--line)}
+.ledger b{display:block;font:400 clamp(28px,3vw,36px)/1.1 'DM Serif Display',serif;white-space:nowrap}
+.ledger span{font-size:14px;color:var(--mute)}
+.meter{height:10px;border-radius:5px;background:var(--panel);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--amora);border-radius:5px}
+.meter.ok i{background:var(--ok)}
+.gate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.gate .v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:8px}
+.bars .b{display:grid;grid-template-columns:64px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:14px}
+.bars .b i{display:block;height:22px;border-radius:4px;background:var(--amora)}
+.bars .b i.neg{background:var(--deal)}
+.bars .b span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--bg);padding:0 14px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rv{position:absolute;right:10px;bottom:10px;background:var(--amora);color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:8px}
+.prog{display:grid;gap:6px;margin-top:12px}
+.prog div{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:6px;border-radius:10px;background:var(--panel)}
+.prog img{width:44px;height:54px;object-fit:cover;border-radius:6px}
+.voz{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end;margin-bottom:12px}
+.voz input{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;background:var(--bg)}
+.mic.on{background:var(--deal);border-color:var(--deal);color:#fff}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:grid;gap:8px;align-content:start}
+.post .dia{font:400 24px/1.1 'DM Serif Display',serif}
+.post .hk{font-weight:600}
+.post ol{margin:0;padding-left:20px;font-size:15px}
+.post .out{margin-top:0}
+.post.feito{opacity:.6}
+@media(max-width:600px){.voz{grid-template-columns:minmax(0,1fr) auto}.voz .apl{grid-column:1/-1}}
+</style>
+
+<style>#entrada{position:fixed;inset:0;z-index:999;background:#8c1d40;display:grid;place-items:center;padding:24px;font-family:Figtree,system-ui,sans-serif}
+#entrada .ent-in{background:#fff;color:#2a1a20;border-radius:18px;padding:32px 28px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#entrada h1{font-family:"DM Serif Display",Georgia,serif;font-size:34px;margin:10px 0 6px;color:#8c1d40}#entrada p{margin:0 0 16px;text-align:justify}
+#entrada form{display:grid;gap:10px}#entrada input{font:16px Figtree,system-ui;background:#fff;color:#2a1a20;padding:12px 14px;border:1px solid #d9c6cc;border-radius:10px}
+#entrada button{font:600 16px Figtree,system-ui;padding:12px;border:0;border-radius:10px;background:#d81e5b;color:#fff;cursor:pointer}#entrada .msg{margin:14px 0 0;font-size:14px;text-align:center}</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/app/supa.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=v=>(Number(v)||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:2});
+const eur0=v=>(Number(v)||0).toLocaleString('pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const n1=v=>(Math.round((Number(v)||0)*10)/10).toLocaleString('pt-PT');
+const num=v=>{const x=typeof v==='string'?Number(v.replace(',','.')):v;return typeof x==='number'&&isFinite(x)?x:0};
+const has=v=>typeof v==='number'&&isFinite(v)&&v>0;
+const r2=v=>Math.round(v*100)/100;
+const uid=()=>{try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2,9)}};
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const parseD=s=>{if(!s||typeof s!=='string')return null;const [y,m,d]=s.split('-').map(Number);if(!y)return null;return new Date(y,(m||1)-1,d||1)};
+const dias=s=>{const d=parseD(s);return d?Math.max(0,Math.round((parseD(hoje())-d)/864e5)):0};
+const dataPT=s=>{const d=parseD(s);return d?d.toLocaleDateString('pt-PT',{day:'numeric',month:'short'}):''};
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+const TIPOS=['Casaco','Blazer','Camisola','Camisa/Blusa','T-shirt/Top','Vestido','Saia','Calças','Calções','Calçado','Mala/Acessório'];
+const TOPS=['Casaco','Blazer','Camisola','Camisa/Blusa','T-shirt/Top','Vestido'];
+const BOTTOMS=['Saia','Calças','Calções'];
+const PUBLICO=['Mulher','Homem','Criança'];
+const ESTADO=['Novo com etiqueta','Muito bom','Bom','Com defeito'];
+const STOCK=['Em stock','Reservada','Vendida'];
+const ORIGEM=['Micolet','Vinted','Lote ao quilo','Feira','Consignação','Outro'];
+const ESTACAO=['Todo o ano','Outono/Inverno','Primavera/Verão'];
+const CANAL=['Vinted','Instagram/direto','Caixa','Pack','Outro'];
+const MED=['axila','cintura','anca','comprimento','entrepernas'];const ORIGMED=['Medida à mão','Do anúncio','Estimada pela IA'];const isEst=p=>p&&p.medOrigem==='Estimada pela IA';
+const COLS=['pecas','clientes','caixas','marcas','avisos','semanas','config','fila'];
+
+const S={pecas:[],clientes:[],caixas:[],marcas:[],avisos:[],semanas:[],config:[],fila:[],dict:null,ouvindo:false,tab:'pecas',f:{q:'',stock:'Em stock',tipo:''},cq:'',per:'mes',verTratados:false,db:null,assets:null,ai:null,aiImg:false,modo:'a ligar',erro:'',loaded:{}};
+
+/* ---------- ligação ---------- */
+const use=n=>{try{return window.claude&&window.claude.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+async function ligar(){
+ const t=setTimeout(()=>{if(S.modo==='a ligar'){S.modo='local';render()}},10000);
+ use('sample').then(async s=>{S.ai=s||null;if(s){try{const l=s.limits?await s.limits():null;S.aiImg=!!(l&&l.images)}catch(e){S.aiImg=false}}render()});
+ use('assets').then(a=>{S.assets=a||null});
+ use('dictation').then(d=>{S.dict=d||null;if(d&&$('#micBtn'))$('#micBtn').hidden=false});
+ const db=await use('db');
+ if(!db){clearTimeout(t);S.modo='local';render();return}
+ S.db=db;S.modo='db';
+ for(const c of COLS){
+  try{db.collection(c).onSnapshot(snap=>{clearTimeout(t);S[c]=snap.docs.map(d=>({...d.data(),id:d.id}));S.loaded[c]=true;render();importar()},err=>{S.erro='Não foi possível ler os dados ('+((err&&err.message)||err)+').';render()})}
+  catch(e){S.erro='Erro ao ligar aos dados: '+e.message;render()}
+ }
+ render();
+}
+async function guardar(c,obj){
+ const o={...obj};if(!o.id)o.id=uid();const id=o.id;delete o.id;
+ for(const k of Object.keys(o)){if(o[k]===undefined)delete o[k]}
+ const full={...o,id};const i=S[c].findIndex(x=>x.id===id);if(i>=0)S[c][i]=full;else S[c].push(full);
+ if(S.db){try{await S.db.collection(c).doc(id).set(o)}catch(e){toast('Não foi possível guardar: '+(e.message||e))}}
+ render();return full;
+}
+async function apagar(c,id){
+ S[c]=S[c].filter(x=>x.id!==id);
+ if(S.db){try{await S.db.collection(c).doc(id).delete()}catch(e){toast('Não foi possível apagar: '+(e.message||e))}}
+ render();
+}
+let tt;function toast(m){const el=$('#toast');el.textContent=m;el.hidden=false;clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,4200)}
+
+/* ---------- imagens ---------- */
+async function shrink(file,max,q){
+ const url=URL.createObjectURL(file);
+ try{const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  const k=Math.min(1,max/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+  return await new Promise(r=>cv.toBlob(b=>r(b||file),'image/jpeg',q));
+ }finally{URL.revokeObjectURL(url)}
+}
+const fotoSrc=o=>o&&o.foto?(/^https:\/\//.test(o.foto)?o.foto:'/_blob/'+encodeURIComponent(o.foto)):(o&&o.fotoLocal&&(window.__sb||!/^https?:/.test(o.fotoLocal))?o.fotoLocal:'');
+async function fotoBlob(o){if(o._blob)return o._blob;const s=fotoSrc(o);if(!s)return null;try{const r=await fetch(s);return r.ok?await r.blob():null}catch(e){return null}}
+async function subirFoto(blob){
+ if(S.assets){try{const r=await S.assets.upload(blob);return {foto:r.id}}catch(e){toast('A foto não foi guardada: '+(e.message||e))}}
+ return {fotoLocal:URL.createObjectURL(blob)};
+}
+
+/* ---------- silhuetas ---------- */
+const COR={preto:'#232023',preta:'#232023',branco:'#f3efe9',branca:'#f3efe9',marinho:'#1f2f52',azul:'#3d63a4',ganga:'#4a6a95',denim:'#4a6a95',bege:'#d8c09b',camel:'#c19461',castanho:'#7a5236',verde:'#4f7a4a',vermelh:'#b3263a',bordeaux:'#6d1f33','bordô':'#6d1f33',rosa:'#e59bb0',cinz:'#8b8b8b',amarel:'#e6c34a',laranja:'#e07b39',roxo:'#6d4a8c',lilás:'#a993c9',estamp:'#b08a9a',padr:'#b08a9a'};
+function corHex(c){c=(c||'').toLowerCase();for(const k in COR){if(c.includes(k))return COR[k]}return '#c9b39a'}
+const PATH={
+ top:'M32 16 L44 12 Q50 18 56 12 L68 16 L84 32 L74 40 L68 34 L68 88 L32 88 L32 34 L26 40 L16 32Z',
+ manga:'M34 14 L44 12 Q50 17 56 12 L66 14 L82 30 L86 80 L76 82 L70 40 L70 88 L30 88 L30 40 L24 82 L14 80 L18 30Z',
+ casaco:'M34 12 L46 10 L50 30 L54 10 L66 12 L80 26 L84 90 L72 90 L70 42 L68 92 L32 92 L30 42 L28 90 L16 90 L20 26Z',
+ vestido:'M40 10 L46 10 Q50 16 54 10 L60 10 L62 30 Q58 36 60 42 L78 90 L22 90 L40 42 Q42 36 38 30Z',
+ saia:'M34 22 L66 22 L66 28 L80 84 L20 84 L34 28Z',
+ calcas:'M32 10 L68 10 L72 92 L56 92 L50 34 L44 92 L28 92Z',
+ calcoes:'M30 26 L70 26 L76 70 L56 72 L50 46 L44 72 L24 70Z',
+ sapato:'M16 62 Q18 44 34 46 L50 52 Q66 56 80 60 Q88 64 86 74 L16 74Z',
+ mala:'M22 42 L78 42 L82 88 L18 88Z'
+};
+function silh(tipo,cor){
+ const f=corHex(cor);const k={Casaco:'casaco',Blazer:'casaco',Camisola:'manga','Camisa/Blusa':'manga','T-shirt/Top':'top',Vestido:'vestido',Saia:'saia','Calças':'calcas','Calções':'calcoes','Calçado':'sapato','Mala/Acessório':'mala'}[tipo]||'top';
+ const extra=k==='casaco'?'<path d="M50 30 L50 92" stroke="rgb(0 0 0 / .25)" stroke-width="1.5" fill="none"/>':k==='mala'?'<path d="M36 42 Q36 22 50 22 Q64 22 64 42" stroke="'+f+'" stroke-width="4" fill="none"/>':'';
+ return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+PATH[k]+'" fill="'+f+'" stroke="rgb(0 0 0 / .22)" stroke-width="1.2" stroke-linejoin="round"/>'+extra+'</svg>';
+}
+const imgOr=o=>{const s=fotoSrc(o);return s?'<img src="'+esc(s)+'" alt="" loading="lazy">':silh(o.tipo,o.cor)};
+
+/* ---------- ajuste de medidas ---------- */
+function fit(p,c){
+ if(!c)return {ok:null,t:''};
+ const r=[];let bad=false,known=false;const cas=['Casaco','Blazer'].includes(p.tipo);const tol=isEst(p)?4:0;
+ if(TOPS.includes(p.tipo)&&has(p.axila)&&has(c.peito)){known=true;const e=p.axila*2-c.peito,lo=cas?6:2,hi=cas?24:18;
+  if(e<lo-tol){bad=true;r.push('peito apertado ('+n1(e)+' cm)')}else if(e>hi+tol){bad=true;r.push('peito largo (+'+n1(e)+' cm)')}else r.push('peito +'+n1(e)+' cm')}
+ if((BOTTOMS.includes(p.tipo)||p.tipo==='Vestido')&&has(p.cintura)&&has(c.cintura)){known=true;const e=p.cintura*2-c.cintura;
+  if(e<-2){bad=true;r.push('cintura apertada')}else if(e>(p.tipo==='Vestido'?14:6)){bad=true;r.push('cintura larga (+'+n1(e)+' cm)')}else r.push('cintura '+(e>=0?'+':'')+n1(e)+' cm')}
+ if(BOTTOMS.includes(p.tipo)&&has(p.anca)&&has(c.anca)){known=true;const e=p.anca*2-c.anca;
+  if(e<0){bad=true;r.push('anca apertada')}else if(e>14){bad=true;r.push('anca larga')}else r.push('anca +'+n1(e)+' cm')}
+ if(p.tipo==='Calças'&&has(p.entrepernas)&&has(c.entrepernas)){known=true;const e=p.entrepernas-c.entrepernas;
+  if(Math.abs(e)>4){bad=true;r.push('comprimento '+(e>0?'+':'')+n1(e)+' cm')}else r.push('comprimento certo')}
+ return {ok:known?!bad:null,t:known?r.join(' · ')+(isEst(p)?' (medidas estimadas: medir antes de enviar)':''):'medidas por confirmar',est:isEst(p)};
+}
+function candidatos(cli,publico){
+ return S.pecas.filter(p=>p.stock==='Em stock'&&(!publico||!p.publico||p.publico===publico))
+  .map(p=>({p,f:fit(p,cli)})).filter(x=>x.f.ok!==false)
+  .sort((a,b)=>((b.f.ok===true)-(a.f.ok===true))||(dias(b.p.entrada)-dias(a.p.entrada)));
+}
+const medidasTxt=p=>{const m=[];if(has(p.axila))m.push('axila '+n1(p.axila));if(has(p.cintura))m.push('cint. '+n1(p.cintura));if(has(p.anca))m.push('anca '+n1(p.anca));if(has(p.comprimento))m.push('comp. '+n1(p.comprimento));if(has(p.entrepernas))m.push('entrep. '+n1(p.entrepernas));return m.length?(isEst(p)?'≈ ':'')+m.join(' · ')+' cm'+(isEst(p)?' (estimadas)':''):'sem medidas'};
+
+/* ---------- regras de compra e radar ---------- */
+const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+const marcaRadar=m=>{const k=norm(m);return k?S.marcas.find(x=>norm(x.marca)===k):null};
+const maxCompra=b=>has(b.maxCompra)?b.maxCompra:r2(num(b.revenda)/4);
+function realMarca(m){const k=norm(m);const v=S.pecas.filter(p=>p.stock==='Vendida'&&norm(p.marca)===k&&has(p.precoVendido));return v.length?{n:v.length,m:v.reduce((s,p)=>s+p.precoVendido,0)/v.length}:null}
+function veredicto(revenda,custo){
+ if(!has(revenda)||!has(custo))return {v:'Sem dados',c:'nao',mult:0};
+ const mult=revenda/custo;
+ if(mult>=4&&revenda>=12)return {v:'Comprar',c:'comprar',mult};
+ if(mult>=3&&revenda>=10)return {v:'Talvez',c:'talvez',mult};
+ return {v:'Não compensa',c:'nao',mult};
+}
+const lucroPeca=p=>p.origem==='Consignação'?num(p.precoVendido)*num(p.comissao??40)/100:num(p.precoVendido)-num(p.custo)-num(p.portes);
+
+/* ---------- IA ---------- */
+function aiErr(e){
+ const c=e&&e.code;
+ if(c==='not_granted'){S.ai=null;render();return 'A IA não foi autorizada nesta página.'}
+ if(c==='rate_limited')return 'Muitos pedidos seguidos. Tente daqui a um minuto.';
+ return 'A IA não respondeu'+(e&&e.message?': '+e.message:'.');
+}
+async function aiJSON(prompt,opts){
+ const r=await S.ai.json(prompt,{modelTier:'default',...(opts||{})});
+ if(typeof r==='string'){try{return JSON.parse(r.replace(/^```json|```$/g,'').trim())}catch(e){throw {message:'resposta inválida'}}}
+ return r;
+}
+async function aiText(prompt){const r=await S.ai(prompt,{modelTier:'default'});return (r&&r.text)||''}
+function busy(b,on,txt){if(!b)return;if(on){b.dataset.t=b.textContent;b.textContent=txt||'A pensar…';b.disabled=true}else{b.textContent=b.dataset.t||b.textContent;b.disabled=false}}
+
+/* ---------- render ---------- */
+function render(){
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===S.tab?'true':'false'));
+ const por=S.avisos.filter(a=>a.status==='Por avaliar');const bons=por.filter(a=>a.veredicto==='Comprar');
+ $('#radarPill').innerHTML=por.length?'<span class="pill">'+por.length+'</span>':'';
+ let b='';
+ if(bons.length&&S.tab!=='radar')b+='<div class="strip"><span><b>'+bons.length+(bons.length>1?' achados com margem':' achado com margem')+'</b> à espera de avaliação no radar.</span><button class="btn sm pri" data-act="tab" data-id="radar">Avaliar agora</button></div>';
+ if(S.modo==='local')b+='<div class="note"><span>Sem ligação à base de dados: o que fizer agora fica só nesta janela. Abra a app no Claude com sessão iniciada para guardar.</span></div>';
+ if(S.erro)b+='<div class="note warnc">'+esc(S.erro)+'</div>';
+ const ex=COLS.some(c=>S[c].some(x=>x.ex));
+ if(ex)b+='<div class="note"><span>Está a ver <b>dados de exemplo</b> para perceber como a app funciona.</span><button class="btn sm" data-act="limparEx">Apagar exemplos</button></div>';
+ $('#banners').innerHTML=b;
+ const m=$('#main');
+ if(S.tab==='pecas')m.innerHTML=vPecas();
+ else if(S.tab==='clientes')m.innerHTML=vClientes();
+ else if(S.tab==='caixas')m.innerHTML=vCaixas();
+ else if(S.tab==='radar')m.innerHTML=vRadar();
+ else if(S.tab==='insta')m.innerHTML=vInsta();
+ else m.innerHTML=vResumo();
+}
+
+/* ---- peças ---- */
+function filtraPecas(){
+ const f=S.f,q=f.q.toLowerCase();
+ return S.pecas.filter(p=>(f.stock==='Todas'||(f.stock==='Por rever'?p.rever:p.stock===f.stock))&&(!f.tipo||p.tipo===f.tipo)&&(!q||[p.marca,p.tipo,p.cor,p.tamanho,p.estilo,p.publico].join(' ').toLowerCase().includes(q)))
+  .sort((a,b)=>(b.entrada||'').localeCompare(a.entrada||''));
+}
+function tagHTML(p){
+ const d=dias(p.entrada),old=p.stock==='Em stock'&&d>60;
+ return '<button class="tag" data-act="peca" data-id="'+esc(p.id)+'"><div class="ph">'+imgOr(p)+(has(p.preco)?'<span class="pt"><i></i><span class="price">'+eur0(p.preco)+'</span></span>':'')+(p.stock!=='Em stock'?'<span class="st">'+esc(p.stock)+'</span>':'')+(p.stock==='Em stock'&&p.entrada?'<span class="age'+(old?' old':'')+'">'+d+' dias</span>':'')+(p.rever?'<span class="rv">por rever</span>':'')+'</div><div class="tb"><b class="br">'+esc(p.marca||'Sem marca')+'</b><span>'+esc([p.tipo,p.tamanho].filter(Boolean).join(' · '))+'</span><span>'+esc(medidasTxt(p))+'</span></div></button>';
+}
+function wallHTML(){
+ const L=filtraPecas();
+ if(!S.pecas.length)return '<div class="empty"><b>O mural está vazio</b>Comece por fotografar uma peça: a IA preenche a marca, o tipo e o preço provável.<br><br><button class="btn pri" data-act="novaPeca">+ Nova peça</button></div>';
+ if(!L.length)return '<div class="empty"><b>Nada com estes filtros</b>Experimente outra pesquisa ou mostre todas as peças.</div>';
+ return '<div class="wall">'+L.map(tagHTML).join('')+'</div>';
+}
+function vPecas(){
+ const st=S.pecas.filter(p=>p.stock==='Em stock'),old=st.filter(p=>dias(p.entrada)>60).length,inv=st.reduce((s,p)=>s+num(p.custo)+num(p.portes),0);
+ const par=st.filter(p=>dias(p.entrada)>45).length,rv=S.pecas.filter(p=>p.rever).length;
+ return '<h2>Mural de peças</h2><p class="sub">'+st.length+' em stock, '+eur0(inv)+' investidos'+(old?' · <span class="dealc">'+old+(old===1?' parada':' paradas')+' há mais de 60 dias</span>':'')+(rv?' · '+rv+' por rever':'')+'</p>'+
+ '<div class="tools"><button class="btn" data-act="lote">Fotos em lote</button><label class="btn">Importar fotos (ficheiro do Claude)<input type="file" id="impFotos" accept=".json,application/json" hidden></label><button class="btn" data-act="paradas">Rever paradas'+(par?' <span class="pill">'+par+'</span>':'')+'</button></div>'+
+ '<div class="tools"><input id="q" type="search" placeholder="Procurar marca, cor, estilo…" value="'+esc(S.f.q)+'" aria-label="Procurar">'+
+ '<select id="fStock" aria-label="Estado">'+['Em stock','Reservada','Vendida','Por rever','Todas'].map(o=>'<option'+(o===S.f.stock?' selected':'')+'>'+o+'</option>').join('')+'</select>'+
+ '<select id="fTipo" aria-label="Tipo"><option value="">Todos os tipos</option>'+TIPOS.map(o=>'<option'+(o===S.f.tipo?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></div><div id="wall">'+wallHTML()+'</div>';
+}
+
+/* ---- clientes ---- */
+function vClientes(){
+ const q=S.cq.toLowerCase();const L=S.clientes.filter(c=>!q||[c.nome,c.instagram,c.estilo].join(' ').toLowerCase().includes(q)).sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));
+ let h='<h2>Clientes</h2><p class="sub">Medidas e gostos de cada cliente. É isto que faz as caixas acertarem.</p><div class="tools"><input id="cq" type="search" placeholder="Procurar cliente…" value="'+esc(S.cq)+'" aria-label="Procurar cliente"><button class="btn pri" data-act="novaCliente">+ Nova cliente</button>'+(S.ai?'<button class="btn ai" data-act="fichaMsg">Ficha a partir de mensagens</button><button class="btn ai" data-act="responder">Responder a mensagem</button>':'')+'<button class="btn ghost" data-act="config">Dados para mensagens</button></div>';
+ if(!S.clientes.length)return h+'<div class="empty"><b>Ainda sem clientes</b>Crie a ficha a partir do questionário de medidas e estilo.</div>';
+ return h+'<div class="rows" id="clist">'+L.map(c=>{const cx=S.caixas.filter(b=>b.clienteId===c.id);const fe=cx.filter(b=>b.estado==='Fechada').length;
+  return '<button class="row" data-act="cliente" data-id="'+esc(c.id)+'"><span class="av">'+esc((c.nome||'?').trim().charAt(0).toUpperCase())+'</span><span><span class="t">'+esc(c.nome||'Sem nome')+'</span><br><span class="s">'+esc([c.tamanho,c.estilo].filter(Boolean).join(' · ')||'sem perfil')+'</span></span><span class="s">'+(fe?fe+(fe>1?' caixas':' caixa'):'nova')+(fe>=2?' · repete':'')+'</span></button>'}).join('')+'</div>';
+}
+
+/* ---- caixas ---- */
+const pecaById=id=>S.pecas.find(p=>p.id===id);
+function vCaixas(){
+ const ord=['Proposta','Enviada','Fechada','Cancelada'];
+ const L=[...S.caixas].sort((a,b)=>(ord.indexOf(a.estado)-ord.indexOf(b.estado))||(b.data||'').localeCompare(a.data||''));
+ let h='<h2>Caixas e packs</h2><p class="sub">Caixas personalizadas para uma cliente, ou packs temáticos para o drop de domingo.</p><div class="tools"><button class="btn pri" data-act="novaCaixa">+ Caixa personalizada</button><button class="btn" data-act="novoPack">+ Pack temático</button></div>';
+ if(!L.length)return h+'<div class="empty"><b>Sem caixas ainda</b>A app escolhe as peças do stock que servem à cliente; a IA monta o conjunto e escreve a nota.</div>';
+ return h+'<div class="rows">'+L.map(b=>{const cli=S.clientes.find(c=>c.id===b.clienteId);const ps=(b.pecas||[]).map(pecaById).filter(Boolean);
+  return '<button class="row" data-act="caixa" data-id="'+esc(b.id)+'"><span class="thumbs">'+ps.slice(0,4).map(p=>'<span>'+imgOr(p)+'</span>').join('')+'</span><span><span class="t">'+esc(b.titulo||'Sem título')+'</span><br><span class="s">'+esc(b.tipo==='Pack temático'?'Pack · '+(b.tema||''):'Para '+(cli?cli.nome:'cliente apagada'))+' · '+ps.length+' peças · '+dataPT(b.data)+'</span></span><span><span class="chip estado">'+esc(b.estado)+'</span><br><span class="s">'+eur0(b.estado==='Fechada'?b.recebido:b.preco)+'</span></span></button>'}).join('')+'</div>';
+}
+
+/* ---- radar ---- */
+function achadoHTML(a){
+ const hot=a.status==='Por avaliar'&&a.veredicto==='Comprar';const cls={Comprar:'comprar',Talvez:'talvez'}[a.veredicto]||'nao';
+ const link=a.link&&/^https:\/\//.test(a.link)?' · <a href="'+esc(a.link)+'" target="_blank" rel="noopener">ver anúncio</a>':'';
+ return '<div class="achado'+(hot?' hot':'')+'"><div class="ph">'+imgOr({...a,tipo:a.tipo||'Camisola'})+'</div><div><span class="chip '+cls+'">'+esc(a.veredicto||'Sem dados')+'</span> <span class="s hint">'+esc(a.status)+' · '+dataPT(a.data)+'</span><br><b>'+esc(a.marca||'Marca por identificar')+'</b> '+esc(a.peca||'')+(a.tamanho?' · '+esc(a.tamanho):'')+'<br><span class="hint">Custa '+eur(num(a.preco)+num(a.portes))+' com portes · revende por ~'+eur0(a.revenda)+(has(a.mult)?' · <b>'+n1(a.mult)+'×</b>':'')+' · '+esc(a.origem||'')+link+'</span>'+(a.razao?'<p class="hint just" style="margin:4px 0 0">'+esc(a.razao)+(a.riscos?' Atenção: '+esc(a.riscos):'')+'</p>':'')+
+ (a.status==='Por avaliar'?'<div class="acts"><button class="btn sm pri" data-act="comprei" data-id="'+esc(a.id)+'">Comprei</button><button class="btn sm" data-act="descartar" data-id="'+esc(a.id)+'">Descartar</button></div>':'<div class="acts"><button class="btn sm ghost" data-act="apagarAviso" data-id="'+esc(a.id)+'">Apagar</button></div>')+'</div></div>';
+}
+function vRadar(){
+ const av=S.avisos.filter(a=>S.verTratados||a.status==='Por avaliar').sort((a,b)=>((b.veredicto==='Comprar')-(a.veredicto==='Comprar'))||(b.data||'').localeCompare(a.data||''));
+ const M=[...S.marcas].sort((a,b)=>num(b.revenda)-num(a.revenda));
+ const left='<h3 style="margin-top:0">Achados para avaliar</h3><p class="hint just">Quando um alerta da Vinted ou da Micolet tocar, avalie aqui em segundos: tire um print do anúncio ou escreva a marca e o preço.</p><div class="tools"><button class="btn pri" data-act="avaliar">+ Avaliar um achado</button><label class="chk"><input type="checkbox" id="verT"'+(S.verTratados?' checked':'')+'> Mostrar comprados e descartados</label></div>'+
+  (av.length?av.map(achadoHTML).join(''):'<div class="empty"><b>Nada à espera</b>Os achados avaliados aparecem aqui, os melhores primeiro.</div>');
+ const right='<h3 style="margin-top:0">Radar de marcas</h3><p class="hint just">Marcas que se vendem caro e o preço máximo a pagar (revenda ÷ 4). A coluna «Real» usa as suas próprias vendas.</p><div class="tools"><button class="btn" data-act="novaMarca">+ Marca</button>'+(S.ai?'<button class="btn ai" data-act="aiMarcas">Sugerir marcas com IA</button>':'')+'</div>'+
+  (M.length?'<div class="scroll"><table><thead><tr><th>Marca</th><th class="n">Revenda</th><th class="n">Real</th><th class="n">Pagar até</th></tr></thead><tbody>'+M.map(b=>{const r=realMarca(b.marca);return '<tr data-act="marca" data-id="'+esc(b.id)+'" style="cursor:pointer"><td><b>'+esc(b.marca)+'</b><br><span class="hint">'+esc(b.publico||'')+(b.estimativa?' · estimativa':'')+'</span></td><td class="n">'+eur0(b.revenda)+'</td><td class="n">'+(r?eur0(r.m)+' <span class="hint">('+r.n+')</span>':'—')+'</td><td class="n"><b>'+eur(maxCompra(b))+'</b></td></tr>'}).join('')+'</tbody></table></div>'+
+  '<h3>Alertas a criar nas apps</h3><p class="hint just">Crie estas pesquisas guardadas na Vinted e na Micolet, com notificações ligadas e ordenadas por «mais recentes». São as próprias apps que avisam no telemóvel, sem risco de bloqueio.</p><div class="out" id="alertas">'+esc(M.map(b=>'• '+b.marca+(b.publico?' · '+b.publico:'')+' · preço até '+eur(maxCompra(b))).join('\n'))+'</div><div class="tools" style="margin-top:8px"><button class="btn sm" data-act="copiar" data-id="alertas">Copiar lista</button></div>'
+  :'<div class="empty"><b>Radar vazio</b>Junte as marcas que conhece ou peça sugestões à IA.</div>');
+ return '<h2>Radar de achados</h2><p class="sub">Avisa quando aparece uma marca boa abaixo do preço máximo, para decidirem antes de comprar.</p><div class="two"><section>'+left+'</section><section class="card">'+right+'</section></div>';
+}
+
+/* ---- resumo ---- */
+function noPer(s){if(S.per==='tudo')return true;const d=parseD(s);if(!d)return false;const t=new Date();if(S.per==='mes')return d.getFullYear()===t.getFullYear()&&d.getMonth()===t.getMonth();return d.getFullYear()===t.getFullYear()}
+function vResumo(){
+ const vend=S.pecas.filter(p=>p.stock==='Vendida'&&noPer(p.dataVenda));
+ const fech=S.caixas.filter(b=>b.estado==='Fechada'&&noPer(b.fechada));
+ const receita=vend.reduce((s,p)=>s+num(p.precoVendido),0);
+ const emb=fech.reduce((s,b)=>s+num(b.embalagem??(b.tipo==='Pack temático'?1.5:2.5)),0);
+ const lucro=vend.reduce((s,p)=>s+lucroPeca(p),0)-emb;
+ const margem=receita?lucro/receita:0;
+ const ticket=fech.length?fech.reduce((s,b)=>s+num(b.recebido),0)/fech.length:0;
+ const st=S.pecas.filter(p=>p.stock==='Em stock');
+ // portas (todo o histórico)
+ const allF=S.caixas.filter(b=>b.estado==='Fechada');
+ const packs=allF.filter(b=>b.tipo==='Pack temático').length,cx=allF.filter(b=>b.tipo!=='Pack temático');
+ const allV=S.pecas.filter(p=>p.stock==='Vendida'&&p.caixaId);const recC=allV.reduce((s,p)=>s+num(p.precoVendido),0);
+ const lucC=allV.reduce((s,p)=>s+lucroPeca(p),0)-allF.reduce((s,b)=>s+num(b.embalagem??(b.tipo==='Pack temático'?1.5:2.5)),0);
+ const mC=recC?lucC/recC:0;
+ const env=cx.reduce((s,b)=>s+(b.pecas||[]).length,0),dev=cx.reduce((s,b)=>s+num(b.devolvidas),0),tx=env?dev/env:0;
+ const rep=S.clientes.filter(c=>S.caixas.filter(b=>b.clienteId===c.id&&b.estado==='Fechada').length>=2).length;
+ // DAC7
+ const y=new Date().getFullYear();const vin=S.pecas.filter(p=>p.stock==='Vendida'&&p.canal==='Vinted'&&parseD(p.dataVenda)&&parseD(p.dataVenda).getFullYear()===y);
+ const vinV=vin.reduce((s,p)=>s+num(p.precoVendido),0);
+ // meses
+ const t=new Date();const ms=[];for(let i=5;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth()-i,1);ms.push({k:d.getFullYear()+'-'+d.getMonth(),l:MESES[d.getMonth()],v:0})}
+ S.pecas.filter(p=>p.stock==='Vendida').forEach(p=>{const d=parseD(p.dataVenda);if(!d)return;const m=ms.find(x=>x.k===d.getFullYear()+'-'+d.getMonth());if(m)m.v+=lucroPeca(p)});
+ S.caixas.filter(b=>b.estado==='Fechada').forEach(b=>{const d=parseD(b.fechada);if(!d)return;const m=ms.find(x=>x.k===d.getFullYear()+'-'+d.getMonth());if(m)m.v-=num(b.embalagem??(b.tipo==='Pack temático'?1.5:2.5))});
+ const mx=Math.max(1,...ms.map(m=>Math.abs(m.v)));
+ const gate=(l,v,meta,ok,pct)=>'<div class="gate"><span>'+l+'</span><span class="v '+(ok?'okc':'')+'">'+v+' <span class="hint">/ '+meta+'</span></span><div class="meter'+(ok?' ok':'')+'" style="grid-column:1/-1"><i style="width:'+Math.max(2,Math.min(100,pct*100))+'%"></i></div></div>';
+ const per={mes:'Este mês',ano:'Este ano',tudo:'Desde o início'};
+ return '<h2>Resumo</h2><p class="sub">'+(lucro>0?'Lucro de '+eur0(lucro)+' '+per[S.per].toLowerCase()+', com '+Math.round(margem*100)+' % de margem.':'Ainda sem vendas neste período.')+'</p>'+
+ '<div class="tools"><div class="seg" role="group" aria-label="Período">'+Object.entries(per).map(([k,l])=>'<button data-act="per" data-id="'+k+'" aria-pressed="'+(S.per===k)+'">'+l+'</button>').join('')+'</div></div>'+
+ '<div class="ledger"><div><b>'+eur0(lucro)+'</b><span>lucro (depois de peças, portes e embalagem)</span></div><div><b>'+eur0(receita)+'</b><span>vendas de '+vend.length+(vend.length===1?' peça':' peças')+'</span></div><div><b>'+(receita?Math.round(margem*100)+' %':'—')+'</b><span>margem</span></div><div><b>'+(ticket?eur0(ticket):'—')+'</b><span>valor médio por caixa ou pack</span></div><div><b>'+st.length+'</b><span>peças em stock ('+eur0(st.reduce((s,p)=>s+num(p.custo)+num(p.portes),0))+')</span></div><div><b>'+st.filter(p=>dias(p.entrada)>60).length+'</b><span>paradas há mais de 60 dias</span></div></div>'+
+ '<div class="two" style="margin-top:28px"><section><h3 style="margin-top:0">Portas de decisão do plano</h3><p class="hint">Porta 1 (fim da semana 6)</p>'+
+ gate('Packs vendidos',packs,'10',packs>=10,packs/10)+gate('Margem em caixas e packs',recC?Math.round(mC*100)+' %':'—','50 %',recC&&mC>=.5,mC/.5)+
+ '<p class="hint" style="margin-top:16px">Porta 2 (fim da semana 12)</p>'+gate('Caixas personalizadas vendidas',cx.length,'8',cx.length>=8,cx.length/8)+gate('Peças devolvidas',env?Math.round(tx*100)+' %':'—','menos de 25 %',env&&tx<.25,env?Math.max(0,1-tx/.5):0)+gate('Clientes que repetem',rep,'3',rep>=3,rep/3)+
+ '</section><section><h3 style="margin-top:0">Lucro dos últimos 6 meses</h3><div class="bars">'+ms.map(m=>'<div class="b"><span>'+m.l+'</span><span><i class="'+(m.v<0?'neg':'')+'" style="width:'+Math.max(1,Math.abs(m.v)/mx*100)+'%"></i></span><span>'+eur0(m.v)+'</span></div>').join('')+'</div>'+
+ '<h3>Limite das Finanças na Vinted ('+y+')</h3><p class="hint just">A partir de 30 vendas ou 2.000 € num ano, a Vinted comunica às Finanças e obriga a passar à conta profissional.</p>'+
+ gate('Vendas na Vinted',vin.length,'30',false,vin.length/30)+gate('Valor vendido na Vinted',eur0(vinV),'2.000 €',false,vinV/2000)+
+ (vin.length>=25||vinV>=1700?'<p class="dealc"><b>Perto do limite.</b> Decidam já se abrem atividade.</p>':'')+'</section></div>';
+}
+
+/* ---------- formulários ---------- */
+const fld=(l,n,v,t,x)=>'<label class="f"><span>'+l+'</span><input name="'+n+'" type="'+(t||'text')+'"'+(t==='number'?' step="any" inputmode="decimal"':'')+' value="'+esc(v??'')+'"'+(x||'')+'></label>';
+const sel=(l,n,v,o)=>'<label class="f"><span>'+l+'</span><select name="'+n+'">'+o.map(x=>'<option'+(x===v?' selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>';
+const area=(l,n,v)=>'<label class="f"><span>'+l+'</span><textarea name="'+n+'">'+esc(v??'')+'</textarea></label>';
+function ler(root){const o={};root.querySelectorAll('[name]').forEach(el=>{if(el.type==='checkbox'&&el.name!=='ficou')o[el.name]=el.checked;else if(el.type==='number')o[el.name]=el.value===''?null:num(el.value);else if(el.name!=='ficou')o[el.name]=el.value.trim()});return o}
+function abrir(h){$('#sheetBody').innerHTML=h;$('#sheet').hidden=false;$('.sheet-in').scrollTop=0}
+function fechar(){$('#sheet').hidden=true;$('#sheetBody').innerHTML='';S.ed=null}
+const setF=(n,v)=>{const el=$('#sheetBody [name="'+n+'"]');if(el&&v!==undefined&&v!==null&&v!==''){el.value=v}};
+
+/* ---- peça ---- */
+function sheetPeca(id,pre){
+ const p=id?{...pecaById(id)}:{stock:'Em stock',entrada:hoje(),origem:'Micolet',publico:'Mulher',tipo:'Camisola',estado:'Muito bom',estacao:'Todo o ano',...(pre||{})};
+ S.ed={c:'pecas',o:p,blob:null};
+ abrir('<h2>'+(id?esc(p.marca||'Peça'):'Nova peça')+'</h2><p class="sub">'+(id?'Entrou a '+dataPT(p.entrada)+' · '+dias(p.entrada)+' dias':'Fotografe a peça inteira; se der, com a etiqueta visível.')+'</p>'+
+ '<div class="photo-row"><div class="ph-big" id="phPrev">'+imgOr(p)+'</div><div class="ph-actions"><label class="btn"><input type="file" accept="image/*" id="fotoIn" hidden>'+(fotoSrc(p)?'Trocar foto':'Escolher foto')+'</label>'+(S.ai&&S.aiImg?'<button class="btn ai" data-act="aiFoto">Analisar foto com IA</button>':'')+'<p class="hint just" id="aiMsg">A IA identifica marca, tipo, cor, estado e o preço provável de revenda.</p></div></div>'+
+ '<div class="grid">'+fld('Marca','marca',p.marca)+sel('Tipo','tipo',p.tipo,TIPOS)+sel('Público','publico',p.publico,PUBLICO)+fld('Tamanho da etiqueta','tamanho',p.tamanho)+fld('Cor','cor',p.cor)+fld('Estilo','estilo',p.estilo,'text',' placeholder="clássico, escritório"')+sel('Estação','estacao',p.estacao,ESTACAO)+sel('Estado','estado',p.estado,ESTADO)+'</div>'+
+ '<div style="margin-top:12px">'+fld('Defeitos','defeitos',p.defeitos)+'</div>'+
+ '<h3>Medidas em cm (peça deitada)</h3><div class="voz"><label class="f"><span>Dite ou escreva as medidas</span><input id="medTxt" placeholder="axila 47, cintura 40, comprimento 70"></label><button class="btn mic" id="micBtn" data-act="mic"'+(S.dict?'':' hidden')+'>Ditar</button><button class="btn apl" data-act="aplMed">Aplicar</button></div><p class="hint" id="medMsg"></p>'+
+ '<div class="tools">'+(S.ai?'<button class="btn ai" data-act="aiMed">Medidas com IA</button>':'')+'<div style="min-width:220px">'+sel('Origem das medidas','medOrigem',p.medOrigem||'Medida à mão',ORIGMED)+'</div></div>'+
+ '<details style="margin:-6px 0 12px"><summary class="hint" style="cursor:pointer">Tem o texto do anúncio com medidas? Cole aqui</summary><label class="f"><span>Texto do anúncio (Micolet ou Vinted)</span><textarea id="anuncioTxt" placeholder="Largura: 48 cm · Comprimento: 66 cm"></textarea></label></details><div class="grid4">'+fld('Axila a axila','axila',p.axila,'number')+fld('Cintura','cintura',p.cintura,'number')+fld('Anca','anca',p.anca,'number')+fld('Comprimento','comprimento',p.comprimento,'number')+fld('Entrepernas','entrepernas',p.entrepernas,'number')+'</div>'+
+ '<h3>Dinheiro</h3><div class="grid4">'+fld('Custo (€)','custo',p.custo,'number')+fld('Portes (€)','portes',p.portes,'number')+fld('Preparação (€)','prep',p.prep??prepBase(),'number')+fld('Vendidos na Vinted (€)','refVinted',p.refVinted,'number')+'</div><div class="grid4" style="margin-top:10px">'+fld('Preço de venda (€)','preco',p.preco,'number')+'<div class="f" style="align-self:end"><button class="btn" data-act="calcPreco">Calcular preço</button></div></div><p class="hint" id="regra"></p>'+
+ '<div class="grid" style="margin-top:12px">'+sel('Origem','origem',p.origem,ORIGEM)+fld('Data de entrada','entrada',p.entrada,'date')+fld('Consignante (se consignação)','consignante',p.consignante)+fld('Comissão da loja (%)','comissao',p.comissao??40,'number')+'</div>'+
+ '<h3>Estado no stock</h3><div class="grid">'+sel('Estado','stock',p.stock,STOCK)+sel('Canal da venda','canal',p.canal||'Vinted',CANAL)+fld('Preço vendido (€)','precoVendido',p.precoVendido,'number')+fld('Data da venda','dataVenda',p.dataVenda||'','date')+'</div>'+
+ '<div style="margin-top:12px">'+area('Notas','notas',p.notas)+'</div><div id="descOut"></div>'+
+ '<div class="bar"><button class="btn pri" data-act="guardarPeca">Guardar</button>'+(S.ai?'<button class="btn ai" data-act="aiDesc">Anúncio para a Vinted</button>':'')+(id&&p.stock==='Em stock'?'<button class="btn" data-act="pubPeca" data-id="'+esc(id)+'">Publicar nas redes</button>':'')+(p.vinted?'<a class="btn" target="_blank" rel="noopener" href="https://www.vinted.pt/items/'+esc(p.vinted)+'">Ver na Vinted</a>':(id?'<a class="btn" target="_blank" rel="noopener" href="'+LOJAS.vintedNovo+'">Pôr na Vinted</a>':''))+(id?'<button class="btn ghost dealc" data-act="apagarPeca" data-id="'+esc(id)+'">Apagar</button>':'')+'</div>');
+ regra();
+}
+const prepBase=()=>{const v=num(cfg().prep);return v>0?v:1.5};const multBase=()=>{const v=num(cfg().mult);return v>0?v:4};
+const custoTotal=o=>num(o.custo)+num(o.portes)+(o.prep===''||o.prep==null?prepBase():num(o.prep));
+const precoAlvo=o=>Math.ceil(custoTotal(o)*multBase());
+function regra(){
+ const el=$('#regra');if(!el)return;const o=ler($('#sheetBody'));const c=custoTotal(o),p=num(o.preco),M=multBase();
+ if(!num(o.custo)){el.textContent='Preço = (custo + portes + preparação) × '+M+'. Escreva o custo e carregue em «Calcular preço».';el.className='hint';return}
+ const alvo=precoAlvo(o);if(!p){el.textContent='Custo total '+eur(c)+' · preço para manter a rentabilidade: '+eur0(alvo)+'.';el.className='hint';return}
+ const m=p/c,ok=p>=alvo;el.textContent='Custo total '+eur(c)+' (com preparação) · '+n1(m)+'× · lucro '+eur(p-c)+(ok?' · rentável':' · abaixo do alvo de '+eur0(alvo)+(num(o.refVinted)&&num(o.refVinted)<alvo?': o mercado não paga este custo, não voltar a comprar assim':''));el.className='hint '+(ok?'okc':'warnc');
+}
+async function guardarPeca(){
+ if(S.ouvindo&&S.dict){try{await S.dict.stop()}catch(e){}}
+ const o={...S.ed.o,...ler($('#sheetBody'))};o.rever=false;
+ if(o.stock==='Vendida'){if(!o.dataVenda)o.dataVenda=hoje();if(!has(o.precoVendido))o.precoVendido=num(o.preco)}
+ if(S.ed.blob){Object.assign(o,await subirFoto(S.ed.blob))}
+ delete o._blob;await guardar('pecas',o);fechar();toast('Peça guardada');
+}
+async function aiFoto(b){
+ const o=S.ed.o;const blob=S.ed.blob||await fotoBlob(o);const msg=$('#aiMsg');
+ if(!blob){msg.textContent='Escolha primeiro uma foto.';return}
+ busy(b,true,'A analisar…');
+ try{
+  const r=await analisarFoto(blob);
+  const tipo=TIPOS.includes(r.tipo)?r.tipo:null;
+  setF('marca',r.marca);setF('tipo',tipo);setF('publico',PUBLICO.includes(r.publico)?r.publico:null);setF('tamanho',r.tamanho);setF('cor',r.cor);setF('estilo',r.estilo);setF('estacao',ESTACAO.includes(r.estacao)?r.estacao:null);setF('estado',ESTADO.includes(r.estado)?r.estado:null);setF('defeitos',r.defeitos);{let n=0;for(const k of MED){const el=$('#sheetBody [name="'+k+'"]');const v=num(r[k]);if(el&&!el.value&&v>0&&v<200){el.value=v;n++}}if(n)setF('medOrigem','Estimada pela IA')}
+  const mn=num(r.preco_min),mx=num(r.preco_max);
+  if(mn||mx){const pr=$('#sheetBody [name=preco]');if(pr&&!pr.value)pr.value=Math.round(((mn||mx)+(mx||mn))/2);
+   const br=marcaRadar(r.marca);msg.innerHTML='Preço provável: <b>'+eur0(mn)+'–'+eur0(mx)+'</b> (confiança '+esc(r.confianca||'média')+'). Confirme nos artigos vendidos da Vinted.'+(br?' No radar, '+esc(br.marca)+' revende por ~'+eur0(br.revenda)+'.':'')}
+  else msg.textContent='Campos preenchidos. Reveja antes de guardar.';
+  regra();
+ }catch(e){msg.textContent=aiErr(e)}finally{busy(b,false)}
+}
+async function analisarFoto(blob){
+ const small=await shrink(blob,1024,.8);
+ return await aiJSON('És especialista em revenda de roupa em segunda mão em Portugal. Analisa a foto desta peça (pode incluir a etiqueta). Responde apenas com JSON válido, sem texto à volta, neste formato: {"marca":"(vazio se não for visível)","tipo":"um de: '+TIPOS.join(', ')+'","publico":"Mulher, Homem ou Criança","tamanho":"","cor":"cor principal em português","estilo":"2 a 4 palavras separadas por vírgulas","estacao":"Todo o ano, Outono/Inverno ou Primavera/Verão","estado":"Novo com etiqueta, Muito bom, Bom ou Com defeito","defeitos":"defeitos visíveis ou vazio","preco_min":0,"preco_max":0,"confianca":"baixa, média ou alta","axila":0,"cintura":0,"anca":0,"comprimento":0,"entrepernas":0}. axila, cintura, anca, comprimento e entrepernas são medidas da peça deitada em cm (axila a axila, cintura e anca de lado a lado), estimadas pela tabela de tamanhos habitual da marca para esse tipo e tamanho; usa 0 quando não fizer sentido ou não souberes. preco_min e preco_max são o preço provável de venda desta peça em segunda mão em Portugal (artigos vendidos na Vinted), em euros.',{images:[small]});
+}
+const VOC='Vocabulário da marca: nos textos para clientes nunca escrevas «segunda mão», «usado» nem «barato»; diz «peças com história», «moda pré-amada» ou «achado». Sê sempre honesta sobre o estado e os defeitos das peças.';
+const pick=(v,L)=>L.includes(v)?v:undefined;
+function camposFoto(r){
+ const mn=num(r.preco_min),mx=num(r.preco_max);const md={};for(const k of MED){const v=num(r[k]);if(v>0&&v<200)md[k]=v}
+ return {...md,...(Object.keys(md).length?{medOrigem:'Estimada pela IA'}:{}),marca:r.marca||'',tipo:pick(r.tipo,TIPOS)||'Camisola',publico:pick(r.publico,PUBLICO)||'Mulher',tamanho:r.tamanho||'',cor:r.cor||'',estilo:r.estilo||'',estacao:pick(r.estacao,ESTACAO)||'Todo o ano',estado:pick(r.estado,ESTADO)||'Muito bom',defeitos:r.defeitos||'',preco:(mn||mx)?Math.round(((mn||mx)+(mx||mn))/2):null,notas:(mn||mx)?'IA: revenda provável '+eur0(mn)+'–'+eur0(mx)+' (confiança '+(r.confianca||'média')+')':''};
+}
+
+async function aiMedidas(b){
+ const o={...S.ed.o,...ler($('#sheetBody'))};const txt=(($('#anuncioTxt')||{}).value||'').trim();const msg=$('#medMsg');
+ if(!txt&&!(o.marca&&o.tipo&&o.tamanho)){msg.textContent='Preencha marca, tipo e tamanho (ou cole o texto do anúncio) para a IA estimar.';msg.className='hint warnc';return}
+ busy(b,true,txt?'A ler o anúncio…':'A estimar…');
+ try{
+  const r=await aiJSON((txt?'Extrai as medidas desta peça de roupa a partir do texto do anúncio: «'+txt+'». Se o anúncio der medidas de circunferência, divide por 2 para obter a medida deitada. ':'Estima as medidas desta peça deitada a partir da tabela de tamanhos habitual da marca: '+JSON.stringify({marca:o.marca,tipo:o.tipo,tamanho:o.tamanho,publico:o.publico})+'. ')+'Medidas em cm da peça deitada: axila (de axila a axila), cintura e anca (de lado a lado), comprimento total, entrepernas (só calças). Responde apenas com JSON válido: {"axila":null,"cintura":null,"anca":null,"comprimento":null,"entrepernas":null,"confianca":"baixa, média ou alta","nota":"curta"}, com números ou null.');
+  let n=0;for(const k of MED){const v=num(r[k]);if(v>0&&v<200){setF(k,v);n++}}
+  if(n){setF('medOrigem',txt?'Do anúncio':'Estimada pela IA');msg.textContent=(txt?'Medidas lidas do anúncio.':'Medidas estimadas pela marca e tamanho (confiança '+(r.confianca||'média')+'). Antes de enviar numa caixa, confirme com a fita.')+(r.nota?' '+r.nota:'');msg.className='hint '+(txt?'okc':'warnc')}
+  else{msg.textContent='Não foi possível obter medidas. Meça à mão ou cole o anúncio.';msg.className='hint warnc'}
+ }catch(e){msg.textContent=aiErr(e);msg.className='hint warnc'}finally{busy(b,false)}
+}
+
+/* ---- medidas ditadas ---- */
+function parseMedidas(t){
+ t=(t||'').toLowerCase().replace(/(\d),(\d)/g,'$1.$2');
+ const M=[['axila',/(axilas?|peito|largura)\D{0,14}?(\d+(?:\.\d+)?)/],['cintura',/(cintura)\D{0,14}?(\d+(?:\.\d+)?)/],['anca',/(anca|quadril)\D{0,14}?(\d+(?:\.\d+)?)/],['comprimento',/(comprimento|comp\b|altura)\D{0,14}?(\d+(?:\.\d+)?)/],['entrepernas',/(entre ?pernas?|perna)\D{0,14}?(\d+(?:\.\d+)?)/]];
+ const o={};for(const [k,re] of M){const m=t.match(re);if(m)o[k]=Number(m[2])}return o;
+}
+async function aplicarMedidas(){
+ const txt=($('#medTxt')||{}).value||'';const msg=$('#medMsg');if(!txt.trim())return;
+ let o=parseMedidas(txt);
+ if(!Object.keys(o).length&&S.ai){try{const r=await aiJSON('Extrai medidas de roupa em centímetros deste texto ditado (os números podem vir por extenso): «'+txt+'». Responde apenas com JSON válido: {"axila":null,"cintura":null,"anca":null,"comprimento":null,"entrepernas":null}, com números ou null.');for(const k of ['axila','cintura','anca','comprimento','entrepernas'])if(has(num(r[k])))o[k]=num(r[k])}catch(e){}}
+ const ks=Object.keys(o);for(const k of ks)setF(k,o[k]);if(ks.length)setF('medOrigem','Medida à mão');
+ if(msg){msg.textContent=ks.length?'Preenchido: '+ks.map(k=>k+' '+n1(o[k])).join(', ')+'.':'Não percebi as medidas. Diga, por exemplo: «axila 47, comprimento 70».';msg.className='hint '+(ks.length?'okc':'warnc')}
+}
+function mic(){
+ const d=S.dict;if(!d)return;
+ if(S.ouvindo){d.stop().catch(()=>{});return}
+ if(!S.dictBound){S.dictBound=true;
+  d.onPartial(({text})=>{const el=$('#medMsg');if(el){el.textContent='A ouvir: '+text;el.className='hint'}});
+  d.onFinal(({text})=>{const el=$('#medTxt');if(el){el.value=(el.value+' '+text).trim();aplicarMedidas()}});
+  d.onState(({state})=>{S.ouvindo=state==='listening';const b=$('#micBtn');if(b){b.textContent=S.ouvindo?'Parar':'Ditar';b.classList.toggle('on',S.ouvindo)}});
+ }
+ d.start().catch(e=>{if(e&&e.code==='not_granted'){S.dict=null;const b=$('#micBtn');if(b)b.hidden=true;toast('Microfone não autorizado: escreva as medidas.')}});
+}
+
+/* ---- fotos em lote ---- */
+function sheetLote(){
+ S.lote={files:[],a:false};
+ abrir('<h2>Fotos em lote</h2><p class="sub just">Escolha até 30 fotos de uma vez, uma peça por foto. '+(S.ai&&S.aiImg?'A IA cria a ficha de cada uma (marca, tipo, cor, estado e preço provável).':'Cada foto passa a ser uma peça para completar.')+' As peças ficam marcadas «por rever» até as medir e confirmar.</p>'+
+ '<div class="grid">'+sel('Origem','origem','Micolet',ORIGEM)+fld('Custo total do lote (€)','custoT','','number')+fld('Portes totais (€)','portesT','','number')+fld('Data de entrada','entrada',hoje(),'date')+'</div><p class="hint">O custo e os portes são divididos por igual pelas peças.</p>'+
+ '<div class="tools" style="margin-top:12px"><label class="btn"><input type="file" accept="image/*" multiple id="loteIn" hidden>Escolher fotos</label><span class="hint" id="loteInfo">Nenhuma foto escolhida</span></div>'+
+ '<div class="prog" id="loteProg"></div><div class="bar"><button class="btn pri" data-act="correrLote">Criar peças</button></div>');
+}
+async function correrLote(btn){
+ const L=S.lote;if(!L||!L.files.length){toast('Escolha as fotos primeiro');return}if(L.a)return;L.a=true;
+ const f=ler($('#sheetBody'));const n=L.files.length;const cu=r2(num(f.custoT)/n),po=r2(num(f.portesT)/n);
+ busy(btn,true,'A criar…');const pg=$('#loteProg');let ok=0;
+ for(let i=0;i<n;i++){
+  const row=pg.children[i];const st=row&&row.querySelector('.s');const set=t=>{if(st)st.textContent=t};
+  try{
+   set('A preparar…');const blob=await shrink(L.files[i],1400,.84);
+   let c={tipo:'Camisola',publico:'Mulher',estado:'Muito bom',estacao:'Todo o ano'};
+   if(S.ai&&S.aiImg){set('A analisar…');let r;try{r=await analisarFoto(blob)}catch(e){if(e&&e.code==='rate_limited'){set('À espera…');await new Promise(z=>setTimeout(z,20000));r=await analisarFoto(blob)}else throw e}c=camposFoto(r)}
+   set('A guardar…');const ft=await subirFoto(blob);
+   await guardar('pecas',{...c,...ft,origem:f.origem,entrada:f.entrada||hoje(),custo:cu||null,portes:po||null,stock:'Em stock',comissao:40,rever:true});
+   ok++;set('Feita: '+(c.marca||'sem marca')+' · '+c.tipo);
+  }catch(e){set(e&&e.code?aiErr(e):'Falhou: '+((e&&e.message)||'erro'));if(e&&e.code==='not_granted')break}
+ }
+ busy(btn,false);L.a=false;toast(ok+' de '+n+' peças criadas. Estão no mural como «por rever».');S.f.stock='Por rever';render();
+}
+
+/* ---- peças paradas ---- */
+function sugestaoRegra(p){const d=dias(p.entrada),pr=num(p.preco);if(d>60)return {acao:'pack',novo:r2(pr*.75),txt:'Juntar num pack com desconto, ou baixar para '+eur0(pr*.75)};return {acao:'baixar',novo:r2(pr*.85),txt:'Baixar 15 % para '+eur0(pr*.85)}}
+function sheetParadas(){
+ const L=S.pecas.filter(p=>p.stock==='Em stock'&&dias(p.entrada)>45).sort((a,b)=>dias(b.entrada)-dias(a.entrada));
+ S.par={sug:{},pack:[]};
+ abrir('<h2>Peças paradas</h2><p class="sub just">Peças em stock há mais de 45 dias. Regra do plano: aos 45 dias baixa-se o preço, aos 60 entram num pack com desconto ou voltam à Vinted.</p>'+
+ (L.length?'<div class="tools">'+(S.ai?'<button class="btn ai" data-act="aiParadas">Pedir sugestões à IA</button>':'')+'<button class="btn" data-act="packParadas">Criar pack com as sugeridas</button><span class="hint" id="parMsg"></span></div><div class="rows" id="parList">'+parList(L)+'</div>'
+ :'<div class="empty"><b>Nada parado</b>Nenhuma peça em stock há mais de 45 dias.</div>'));
+}
+function parList(L){
+ return L.map(p=>{const s=S.par.sug[p.id]||sugestaoRegra(p);return '<div class="row" style="cursor:default"><span class="thumbs"><span>'+imgOr(p)+'</span></span><span><span class="t">'+esc(p.marca||'Sem marca')+'</span> <span class="s">'+esc([p.tipo,p.tamanho].filter(Boolean).join(' · '))+' · '+dias(p.entrada)+' dias · '+eur0(p.preco)+'</span><br><span class="s">'+esc(s.txt)+'</span></span><span>'+(has(s.novo)&&s.novo<num(p.preco)?'<button class="btn sm" data-act="baixar" data-id="'+esc(p.id)+'">Baixar para '+eur0(s.novo)+'</button>':'')+'</span></div>'}).join('');
+}
+async function aiParadas(btn){
+ const L=S.pecas.filter(p=>p.stock==='Em stock'&&dias(p.entrada)>45);busy(btn,true,'A pensar…');
+ try{const r=await aiJSON('És gestora de stock de uma loja de roupa em segunda mão em Portugal. Para cada peça parada, decide: "baixar" (com novo preço), "pack" (juntar num pack temático com outras peças paradas que combinem; indica o nome do pack) ou "vinted" (vender solta na Vinted com novo preço). Estamos em '+MESES[new Date().getMonth()]+'. Responde apenas com JSON válido: {"pecas":[{"id":"","acao":"baixar|pack|vinted","novo_preco":0,"pack":"nome do pack ou vazio","razao":"curta"}]}. Peças: '+JSON.stringify(L.map(p=>({id:p.id,marca:p.marca,tipo:p.tipo,tamanho:p.tamanho,cor:p.cor,estilo:p.estilo,estacao:p.estacao,preco:p.preco,custo:num(p.custo)+num(p.portes),dias:dias(p.entrada)}))));
+  for(const s of (r&&r.pecas)||[]){if(!L.some(p=>p.id===s.id))continue;S.par.sug[s.id]={acao:s.acao,novo:num(s.novo_preco),pack:s.pack||'',txt:({baixar:'Baixar para ',vinted:'Vinted a ',pack:'Pack «'+(s.pack||'')+'» a '}[s.acao]||'')+eur0(s.novo_preco)+(s.razao?' · '+s.razao:'')}}
+  $('#parList').innerHTML=parList(L.sort((a,b)=>dias(b.entrada)-dias(a.entrada)));$('#parMsg').textContent='Sugestões prontas.';
+ }catch(e){$('#parMsg').textContent=aiErr(e)}finally{busy(btn,false)}
+}
+function packParadas(){
+ const L=S.pecas.filter(p=>p.stock==='Em stock'&&dias(p.entrada)>45);
+ const ids=L.filter(p=>(S.par.sug[p.id]||sugestaoRegra(p)).acao==='pack').map(p=>p.id);
+ if(!ids.length){toast('Nenhuma peça sugerida para pack');return}
+ const nome=(S.par.sug[ids[0]]||{}).pack||'Achados com desconto';
+ sheetNova('Pack temático');Object.assign(S.nova,{sel:ids.slice(0,6),tema:nome,titulo:nome,preco:Math.round(ids.slice(0,6).reduce((s,id)=>s+num((pecaById(id)||{}).preco),0)*.7)});drawNova();
+}
+
+/* ---- dados para mensagens ---- */
+const cfg=()=>S.config.find(c=>c.id==='geral')||{id:'geral'};
+function sheetConfig(){
+ const c=cfg();S.ed={c:'config',o:c};
+ abrir('<h2>Dados para mensagens</h2><p class="sub just">A IA usa estes dados nas respostas às clientes e nas legendas, para não ter de os escrever de cada vez.</p>'+fld('Link do questionário de medidas e estilo','linkQuest',c.linkQuest,'url')+'<div style="height:12px"></div>'+fld('Como se paga','pagamento',c.pagamento,'text',' placeholder="MB WAY ou transferência"')+'<div style="height:12px"></div>'+fld('Envios','envio',c.envio,'text',' placeholder="Envio em 48 h, CTT ou ponto de recolha"')+'<div style="height:12px"></div>'+fld('Devoluções','devolucoes',c.devolucoes||'14 dias; portes de devolução pagos pela cliente','text')+'<div style="height:12px"></div>'+fld('Instagram da loja','insta',c.insta||'@outradona.pt')+'<h3>Preços</h3><div class="grid">'+fld('Preparação por peça (€): lavar, passar, embalagem, etiqueta','prep',c.prep??1.5,'number')+fld('Multiplicador sobre o custo total','mult',c.mult??4,'number')+'</div><p class="hint just">Preço de venda = (custo + portes + preparação) × multiplicador. Se o mercado pagar mais, venda ao preço de mercado; se pagar menos, a peça não devia ter sido comprada.</p>'+
+ '<div class="bar"><button class="btn pri" data-act="guardarConfig">Guardar</button></div>');
+}
+
+/* ---- ficha a partir de mensagens ---- */
+function sheetFichaMsg(id){
+ S.ed={c:'msg',o:{id},blob:null};
+ abrir('<h2>Ficha a partir de mensagens</h2><p class="sub just">Cole a conversa ou as respostas do questionário'+(S.aiImg?', ou junte um print':'')+'. A IA preenche a ficha e depois revê antes de guardar.</p>'+
+ '<label class="f"><span>Texto</span><textarea id="msgTxt" style="min-height:180px" placeholder="Olá! Visto o 38, tenho 1,65 m, peito 88…"></textarea></label>'+
+ (S.aiImg?'<div class="tools" style="margin-top:10px"><label class="btn"><input type="file" accept="image/*" id="fotoIn" hidden>Juntar print</label><span class="hint" id="phPrev"></span></div>':'')+
+ '<p class="hint" id="fmMsg"></p><div class="bar"><button class="btn pri" data-act="correrFicha">Preencher ficha</button></div>');
+}
+async function correrFicha(btn){
+ const txt=$('#msgTxt').value.trim();const blob=S.ed.blob;const out=$('#fmMsg');const id=S.ed.o.id;
+ if(!txt&&!blob){out.textContent='Cole o texto ou junte um print.';return}
+ busy(btn,true,'A ler…');
+ try{const opts=blob?{images:[await shrink(blob,1400,.85)]}:{};
+  const r=await aiJSON('Extrai o perfil de uma cliente de uma loja de roupa a partir desta conversa ou questionário'+(blob?' (e do print junto)':'')+'. Usa só o que está escrito; o que não estiver fica vazio ou null. Medidas do corpo em centímetros. Responde apenas com JSON válido: {"nome":"","instagram":"","publico":"Mulher, Homem ou Criança","tamanho":"","peito":null,"cintura":null,"anca":null,"entrepernas":null,"altura":null,"estilo":"","gosta":"","evita":"","naoUsa":"","orcamento":null,"notas":"outros detalhes úteis"}. Texto: «'+txt+'»',opts);
+  const pre={};for(const k of ['nome','instagram','tamanho','estilo','gosta','evita','naoUsa','notas'])if(r[k])pre[k]=String(r[k]);
+  if(PUBLICO.includes(r.publico))pre.publico=r.publico;
+  for(const k of ['peito','cintura','anca','entrepernas','altura','orcamento']){let v=num(r[k]);if(k==='altura'&&v>0&&v<3)v=Math.round(v*100);if(has(v))pre[k]=v}
+  if(id){const c=S.clientes.find(x=>x.id===id)||{};const m={...c};for(const k in pre){if(k==='notas'&&c.notas)m.notas=c.notas+'\n'+pre.notas;else m[k]=pre[k]}S.clientes=S.clientes.map(x=>x.id===id?m:x);sheetCliente(id,m)}
+  else sheetCliente(null,pre);
+  toast('Ficha preenchida. Reveja e carregue em Guardar.');
+ }catch(e){out.textContent=aiErr(e)}finally{busy(btn,false)}
+}
+
+/* ---- responder a mensagens ---- */
+const SIT=['Nova interessada (escreveu CAIXA)','Dúvida sobre tamanhos ou medidas','Proposta de caixa enviada','Seguimento 7 dias depois','Lembrete de pagamento','Reserva de pack no drop','Devolução ou reclamação','Outra'];
+function sheetResponder(clienteId,sit,caixaId){
+ S.ed={c:'resp',o:{clienteId:clienteId||'',caixaId:caixaId||''}};
+ abrir('<h2>Responder a mensagem</h2><p class="sub just">A IA escreve um rascunho no tom da loja. Leia sempre antes de enviar.</p>'+
+ '<div class="grid">'+sel('Situação','sit',sit||SIT[0],SIT)+'<label class="f"><span>Cliente</span><select name="cli"><option value="">Nova ou sem ficha</option>'+S.clientes.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===clienteId?' selected':'')+'>'+esc(c.nome)+'</option>').join('')+'</select></label></div>'+
+ '<div style="margin-top:12px"><label class="f"><span>Mensagem recebida (opcional)</span><textarea id="recTxt" placeholder="Olá! Vi o vosso post, como funcionam as caixas?"></textarea></label></div>'+
+ '<div id="respOut"></div><div class="bar"><button class="btn pri" data-act="correrResp">Escrever rascunho</button>'+(cfg().linkQuest?'':'<button class="btn ghost" data-act="config">Juntar link do questionário</button>')+'</div>');
+}
+async function correrResp(btn){
+ const f=ler($('#sheetBody'));const rec=$('#recTxt').value.trim();const c=S.clientes.find(x=>x.id===f.cli);const k=cfg();
+ const cx=S.ed.o.caixaId?S.caixas.find(x=>x.id===S.ed.o.caixaId):(c?S.caixas.filter(b=>b.clienteId===c.id).sort((a,b)=>(b.data||'').localeCompare(a.data||''))[0]:null);
+ const ps=cx?(cx.pecas||[]).map(pecaById).filter(Boolean).map(p=>({marca:p.marca,tipo:p.tipo,tamanho:p.tamanho})):[];
+ busy(btn,true,'A escrever…');
+ try{const t=await aiText('Escreve uma resposta por mensagem direta do Instagram da Outra Dona, uma pequena loja de moda pré-amada, com peças com história escolhidas a dedo, com caixas personalizadas (cerca de 79 €, 5 a 6 peças escolhidas pelas medidas) e packs temáticos. Situação: '+f.sit+'. '+(rec?'Mensagem recebida: «'+rec+'». ':'')+(c?'Cliente: '+(c.nome||'').split(' ')[0]+'. ':'')+(cx?'Caixa: «'+(cx.titulo||'')+'», '+eur0(cx.preco)+', estado '+cx.estado+', peças: '+JSON.stringify(ps)+'. ':'')+''+VOC+' Dados da loja: '+JSON.stringify({questionario:k.linkQuest||'',pagamento:k.pagamento||'MB WAY ou transferência',envio:k.envio||'envio em 48 h',devolucoes:k.devolucoes||'14 dias, portes de devolução pela cliente'})+'. Regras: português de Portugal, trata por tu, tom próximo e simples, 3 a 6 frases, no máximo um emoji, termina com «Equipa Outra Dona». Se faltar o link do questionário, escreve que o envias a seguir. Responde só com a mensagem.');
+  $('#respOut').innerHTML='<div class="out" id="respTxt" contenteditable="true">'+esc(t)+'</div><div class="tools" style="margin-top:8px"><button class="btn sm" data-act="copiar" data-id="respTxt">Copiar</button><button class="btn sm ghost" data-act="correrResp">Outra versão</button></div>';
+ }catch(e){toast(aiErr(e))}finally{busy(btn,false)}
+}
+
+
+
+/* ---- importação (lotes preparados pelo Claude a partir da Vinted/Micolet) ---- */
+let importando=false;
+async function importar(){
+ if(importando||!S.loaded.config||!S.loaded.pecas)return;const cf=S.config.find(x=>x.id==='import');const pend=(cf&&cf.pendentes)||[];if(!pend.length)return;
+ importando=true;let n=0;const ids=new Set(S.pecas.map(p=>p.id));
+ try{for(const a of pend){try{const r=await fetch('/_blob/'+encodeURIComponent(a));if(!r.ok)continue;const ops=await r.json();for(const op of ops){const [c,id]=String(op.path||'').split('/');if(!['pecas','avisos'].includes(c)||!id)continue;if(c==='pecas'&&ids.has(id))continue;await guardar(c,{...op.data,id});n++}}catch(e){}}
+  await guardar('config',{...cf,pendentes:[],feitos:[...(cf.feitos||[]),...pend],ultima:new Date().toISOString()});if(n)toast(n+' peças importadas. Estão marcadas para rever.');
+ }finally{importando=false}
+}
+const LOJAS={vinted:'https://www.vinted.pt/member/71606937',vintedNovo:'https://www.vinted.pt/items/new',micolet:'https://www.micolet.pt/account/orders',micoletFav:'https://www.micolet.pt/account/favorites'};
+
+async function importarFotos(file){
+ if(!S.assets){toast('Abra a app como editora para importar fotos.');return}
+ let m;try{m=JSON.parse(await file.text())}catch(e){toast('Ficheiro inválido');return}
+ const ids=Object.keys(m);let n=0,falta=0;toast('A importar '+ids.length+' fotos…');
+ for(const id of ids){const p=pecaById(id);if(!p){falta++;continue}if(p.foto)continue;
+  try{const bin=atob(m[id]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+   const type=bin.slice(0,4)==='RIFF'?'image/webp':'image/jpeg';const r=await S.assets.upload(new Blob([u],{type}));
+   await guardar('pecas',{...p,foto:r.id,fotoLocal:null});n++}catch(e){}}
+ toast(n+' fotos guardadas na app'+(falta?' · '+falta+' sem peça correspondente (abra a app outra vez e repita)':'')+'.');
+}
+/* ---- publicar nas redes (fila → Claude → Metricool → Instagram) ---- */
+const FILA_EST={'Na fila':'warnc','Agendado':'okc','Publicado':'okc','Erro':'dealc'};
+function proxHora(){const used=new Set(S.fila.filter(f=>f.estado!=='Erro').map(f=>(f.quando||'').slice(0,13)));const d=new Date();d.setMinutes(0,0,0);d.setDate(d.getDate()+1);
+ for(let i=0;i<60;i++){for(const h of [13,19]){d.setHours(h);const k=iso(d)+'T'+String(h).padStart(2,'0');if(!used.has(k))return k+':00'}d.setDate(d.getDate()+1)}return iso(d)+'T19:00'}
+function legendaBase(ps,pk){
+ const L=p=>{const m=[];if(has(p.axila))m.push('axila a axila '+p.axila+' cm');if(has(p.cintura))m.push('cintura '+p.cintura+' cm');if(has(p.anca))m.push('anca '+p.anca+' cm');if(has(p.comprimento))m.push('comprimento '+p.comprimento+' cm');if(has(p.entrepernas))m.push('entrepernas '+p.entrepernas+' cm');
+  return [ [p.marca,p.tipo,p.cor].filter(Boolean).join(' · '),p.tamanho?'Tamanho '+p.tamanho:'',m.length?'Medidas (peça deitada'+(isEst(p)?', aproximadas':'')+'): '+m.join(', '):'','Estado: '+(p.estado||'')+(p.defeitos?' ('+p.defeitos+')':'')].filter(Boolean).join('\n')};
+ if(!pk){const p=ps[0];return L(p)+'\n\n'+(has(p.preco)?eur0(p.preco)+' · ':'')+'peça única\n\nEscreve RESERVO por mensagem para ficares com ela, ou CAIXA para uma caixa feita às tuas medidas.\n\n#outradona #modapreamada #pecascomhistoria #'+String(p.marca||'achado').toLowerCase().replace(/[^a-z0-9]/g,'')+' #modasustentavel'}
+ return '«'+(pk.titulo||pk.tema||'Pack')+'» · '+ps.length+' peças por '+eur0(pk.preco)+'\n\n'+ps.map((p,i)=>(i+1)+'. '+L(p).replace(/\n/g,' · ')).join('\n')+'\n\nEscreve PACK por mensagem para o reservares.\n\n#outradona #modapreamada #pecascomhistoria #packderoupa #modasustentavel'}
+function sheetPublicar(kind,id){
+ const pk=kind==='caixa'?S.caixas.find(x=>x.id===id):null;const ps=pk?(pk.pecas||[]).map(pecaById).filter(Boolean):[pecaById(id)].filter(Boolean);
+ const fx=p=>p.foto||(/^https:\/\//.test(p.fotoLocal||'')?p.fotoLocal:'');const fotos=ps.map(fx).filter(Boolean).slice(0,10);const semFoto=ps.filter(p=>!fx(p)).length;
+ S.ed={c:'fila',o:{tipo:kind,ref:id,titulo:pk?(pk.titulo||'Pack'):[ps[0].marca,ps[0].tipo].filter(Boolean).join(' · '),fotos,pecas:ps.map(p=>p.id)}};
+ const ja=S.fila.find(f=>f.ref===id&&f.estado!=='Erro');
+ abrir('<h2>Publicar nas redes</h2><p class="sub just">A publicação entra na fila. O Claude trata da fila uma vez por dia: põe as fotos num endereço público e agenda-a na Metricool para o Instagram @outradona.pt.</p>'+
+ (ja?'<p class="warnc">Já há uma publicação desta '+(pk?'caixa':'peça')+' na fila ('+esc(ja.estado)+', '+esc(quandoPT(ja.quando))+').</p>':'')+
+ (fotos.length?'<span class="thumbs">'+ps.filter(fx).slice(0,10).map(p=>'<span>'+imgOr(p)+'</span>').join('')+'</span>'+(fotos.length>1?'<p class="hint">Carrossel de '+fotos.length+' fotos.</p>':''):'<p class="warnc"><b>Sem foto guardada.</b> O Instagram não aceita publicações sem imagem: junte uma foto à peça primeiro.</p>')+
+ (semFoto&&fotos.length?'<p class="hint">'+semFoto+' peça(s) sem foto ficam de fora do carrossel.</p>':'')+
+ (ps.some(isEst)?'<p class="warnc">Há medidas estimadas pela IA. A legenda diz «aproximadas»; se der, meça antes de publicar.</p>':'')+
+ '<label class="f" style="margin-top:12px"><span>Legenda</span><textarea name="legenda" id="pubLeg" style="min-height:220px">'+esc(legendaBase(ps,pk))+'</textarea></label>'+
+ '<div class="grid">'+fld('Publicar em','quando',proxHora(),'datetime-local')+'<label class="f"><span>Formato</span><select name="formato"><option>Publicação</option><option>Story</option></select></label></div>'+
+ '<label class="chk"><input type="checkbox" name="facebook"> Publicar também na página de Facebook (quando estiver ligada)</label><p class="hint" id="pubMsg"></p>'+
+ '<div class="bar">'+(fotos.length?'<button class="btn pri" data-act="porFila">Pôr na fila</button>':'')+(S.ai?'<button class="btn ai" data-act="aiPub">Melhorar legenda com IA</button>':'')+'<button class="btn" data-act="copiar" data-id="pubLeg">Copiar legenda</button></div>');
+}
+const quandoPT=q=>{if(!q)return '';const d=new Date(q);return isNaN(d)?q:d.toLocaleString('pt-PT',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+async function aiPub(b){
+ const o=S.ed.o;const ps=(o.pecas||[]).map(pecaById).filter(Boolean);const pk=o.tipo==='caixa'?S.caixas.find(x=>x.id===o.ref):null;busy(b,true,'A escrever…');
+ try{const t=await aiText('Reescreve esta legenda de Instagram da Outra Dona (loja de moda pré-amada, peças de marca escolhidas a dedo, caixas personalizadas por medidas), em português de Portugal. Primeira linha: gancho curto. Mantém TODOS os dados factuais exatamente como estão: marca, tipo, tamanho, todas as medidas em cm (e a palavra «aproximadas» se existir), estado, defeitos e preço. Tom próximo e elegante, sem exageros, sem emojis em excesso, no máximo 900 caracteres. Mantém a chamada final para mensagem e 5 hashtags na última linha. '+VOC+' Dados das peças: '+JSON.stringify(ps.map(p=>({marca:p.marca,tipo:p.tipo,tamanho:p.tamanho,cor:p.cor,estilo:p.estilo,estado:p.estado,defeitos:p.defeitos,preco:p.preco})))+(pk?' Pack: '+JSON.stringify({titulo:pk.titulo,preco:pk.preco,texto:pk.nota}):'')+'. Legenda atual:\n'+$('#pubLeg').value+'\n\nResponde só com a legenda.');
+  if(t)$('#pubLeg').value=t.trim();
+ }catch(e){toast(aiErr(e))}finally{busy(b,false)}
+}
+async function porFila(){
+ const v=ler($('#sheetBody'));if(!v.legenda){toast('Escreva a legenda');return}
+ if(!v.quando||new Date(v.quando)<new Date(Date.now()+30*6e4)){$('#pubMsg').textContent='Escolha uma data e hora com pelo menos 30 minutos de folga.';return}
+ await guardar('fila',{...S.ed.o,legenda:v.legenda,quando:v.quando,formato:v.formato,redes:v.facebook?['instagram','facebook']:['instagram'],estado:'Na fila',criado:new Date().toISOString()});
+ fechar();toast('Na fila. O Claude agenda-a na próxima ronda.');
+}
+function vFila(){
+ const F=[...S.fila].sort((a,b)=>(a.quando||'').localeCompare(b.quando||''));const ativos=F.filter(f=>f.estado!=='Publicado'||(Date.now()-new Date(f.quando))<7*864e5);
+ return '<h2 style="margin-top:28px">Fila de publicação</h2><p class="sub just">Peças e packs que mandou para as redes. «Na fila» espera pela ronda diária do Claude; «Agendado» já está na Metricool e sai sozinho à hora marcada.</p>'+
+ (ativos.length?'<div class="rows">'+ativos.map(f=>{const p=pecaById((f.pecas||[])[0]);return '<div class="row"><span class="thumbs"><span>'+(p?imgOr(p):'')+'</span></span><span><span class="t">'+esc(f.titulo||'')+'</span><br><span class="s">'+esc(quandoPT(f.quando))+' · '+esc((f.redes||['instagram']).join(' + '))+(f.formato==='Story'?' · story':'')+(f.nota?' · '+esc(f.nota):'')+'</span></span><span class="chip estado '+(FILA_EST[f.estado]||'')+'">'+esc(f.estado)+'</span>'+(f.estado==='Na fila'||f.estado==='Erro'?'<button class="btn sm ghost" data-act="tirarFila" data-id="'+esc(f.id)+'">Tirar</button>':'')+'</div>'}).join('')+'</div>':'<div class="empty"><b>Fila vazia</b>Abra uma peça em stock ou um pack e carregue em «Publicar nas redes».</div>');
+}
+
+/* ---- semana de Instagram ---- */
+function segunda(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);return x}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function vInsta(){return vInsta0()+vFila()}
+function vInsta0(){
+ const W=[...S.semanas].sort((a,b)=>(b.inicio||'').localeCompare(a.inicio||''));
+ if(!S.semSel||!W.some(w=>w.id===S.semSel))S.semSel=W[0]&&W[0].id;
+ const w=W.find(x=>x.id===S.semSel);
+ let h='<h2>Semana de Instagram</h2><p class="sub just">Cinco publicações por semana, a partir das peças novas e dos packs: segunda a ensinar, terça o achado, quinta um pack, sexta bastidores e domingo o drop.</p><div class="tools">'+(S.ai?'<button class="btn ai" data-act="planSemana">Planear a próxima semana</button>':'')+(W.length>1?'<select id="semSel" aria-label="Semana">'+W.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===S.semSel?' selected':'')+'>Semana de '+dataPT(x.inicio)+'</option>').join('')+'</select>':'')+'<span class="hint" id="semMsg"></span></div>';
+ if(!w)return h+'<div class="empty"><b>Ainda sem plano</b>A IA olha para o stock e para os packs e escreve os 5 posts da semana: gancho, guião do Reel, legenda e hashtags.</div>';
+ return h+'<div class="posts">'+(w.posts||[]).map((p,i)=>{const ps=(p.pecas||[]).map(pecaById).filter(Boolean);const lid='leg-'+i;
+  return '<article class="post'+(p.feito?' feito':'')+'"><span class="dia">'+esc(p.dia||'')+'</span><span class="hint">'+esc([p.formato,p.pilar].filter(Boolean).join(' · '))+'</span><span class="hk">'+esc(p.gancho||p.titulo||'')+'</span>'+(Array.isArray(p.roteiro)&&p.roteiro.length?'<ol>'+p.roteiro.map(r=>'<li>'+esc(r)+'</li>').join('')+'</ol>':'')+(ps.length?'<span class="thumbs">'+ps.slice(0,5).map(x=>'<span>'+imgOr(x)+'</span>').join('')+'</span>':'')+'<div class="out" id="'+lid+'">'+esc((p.legenda||'')+(p.hashtags?'\n\n'+p.hashtags:''))+'</div><div class="tools"><button class="btn sm" data-act="copiar" data-id="'+lid+'">Copiar legenda</button><label class="chk"><input type="checkbox" data-feito="'+i+'"'+(p.feito?' checked':'')+'> Publicado</label></div></article>'}).join('')+'</div><p class="hint just" style="margin-top:16px">As peças e os packs publicam-se a partir da própria ficha, com «Publicar nas redes». Para os posts desta semana que não são de uma peça (Reels, bastidores), peça ao Claude na conversa.</p>';
+}
+async function planSemana(btn){
+ const ini=segunda(new Date(Date.now()+7*864e5));const id='sem-'+iso(ini);const msg=$('#semMsg');
+ const st=S.pecas.filter(p=>p.stock==='Em stock').sort((a,b)=>(b.entrada||'').localeCompare(a.entrada||''));
+ const novas=st.slice(0,20),paradas=st.filter(p=>dias(p.entrada)>45).slice(0,8);
+ const packs=S.caixas.filter(b=>b.tipo==='Pack temático'&&b.estado==='Proposta').map(b=>({titulo:b.titulo,preco:b.preco,pecas:b.pecas}));
+ const lp=p=>({id:p.id,marca:p.marca,tipo:p.tipo,tamanho:p.tamanho,cor:p.cor,estilo:p.estilo,preco:p.preco,estado:p.estado});
+ if(!st.length){msg.textContent='Junte peças ao stock primeiro.';return}
+ busy(btn,true,'A planear…');
+ try{const r=await aiJSON('És a gestora de redes sociais da Outra Dona ('+(cfg().insta||'@outradona.pt')+'), loja de moda pré-amada com peças com história escolhidas a dedo, que vende caixas personalizadas por medidas e packs temáticos para mulheres dos 28 aos 50 anos em Portugal. Planeia 5 publicações para a semana que começa a '+iso(ini)+': Segunda (carrossel, pilar Ensinar), Terça (Reel, pilar Achados), Quinta (Reel, pilar Looks e packs), Sexta (Reel, pilar Bastidores), Domingo às 21h (drop dos packs, carrossel). Usa as peças reais abaixo (pelos ids). Cada post: gancho dos primeiros 2 segundos, roteiro em 3 a 5 passos curtos (o que filmar ou o que vai em cada slide), legenda em português de Portugal (tom próximo, 3 a 6 frases, termina com «Escreve CAIXA por mensagem»), 5 hashtags numa linha. Sem testemunhos inventados. '+VOC+' Responde apenas com JSON válido: {"posts":[{"dia":"Segunda","formato":"","pilar":"","gancho":"","roteiro":[""],"legenda":"","hashtags":"","pecas":["ids"]}]}. Peças novas: '+JSON.stringify(novas.map(lp))+'. Peças paradas (bom material para packs com desconto): '+JSON.stringify(paradas.map(lp))+'. Packs já montados: '+JSON.stringify(packs));
+  const ok=new Set(st.map(p=>p.id));const posts=((r&&r.posts)||[]).slice(0,7).map(p=>({...p,roteiro:Array.isArray(p.roteiro)?p.roteiro.map(String):[],pecas:(Array.isArray(p.pecas)?p.pecas:[]).filter(x=>ok.has(x)),feito:false}));
+  if(!posts.length)throw {message:'plano vazio'};
+  await guardar('semanas',{id,inicio:iso(ini),posts,criada:hoje()});S.semSel=id;render();toast('Semana planeada.');
+ }catch(e){const m=$('#semMsg');if(m)m.textContent=aiErr(e)}finally{busy(btn,false)}
+}
+
+async function aiDesc(b){
+ const o={...S.ed.o,...ler($('#sheetBody'))};busy(b,true,'A escrever…');
+ try{const t=await aiText('Escreve um anúncio para a Vinted, em português de Portugal, num tom elegante de peça com história, para esta peça: '+JSON.stringify({marca:o.marca,tipo:o.tipo,tamanho:o.tamanho,cor:o.cor,estilo:o.estilo,estado:o.estado,defeitos:o.defeitos,medidas_cm:{axila_a_axila:o.axila,cintura:o.cintura,anca:o.anca,comprimento:o.comprimento,entrepernas:o.entrepernas}})+'. Formato: uma linha de título (máximo 60 caracteres), uma linha em branco, uma descrição curta e honesta (estado e defeitos incluídos), as medidas em lista, e por fim 5 hashtags. Sem emojis. Responde só com o anúncio.');
+  $('#descOut').innerHTML='<div class="out" id="descTxt">'+esc(t)+'</div><div class="tools" style="margin-top:8px"><button class="btn sm" data-act="copiar" data-id="descTxt">Copiar anúncio</button></div>';
+ }catch(e){toast(aiErr(e))}finally{busy(b,false)}
+}
+
+/* ---- cliente ---- */
+function sheetCliente(id,pre){
+ const c=pre?{...pre,id:id||undefined}:id?{...S.clientes.find(x=>x.id===id)}:{publico:'Mulher',consent:false};if(!c.id)delete c.id;if(!c.publico)c.publico='Mulher';S.ed={c:'clientes',o:c};
+ const cx=id?S.caixas.filter(b=>b.clienteId===id):[];
+ abrir('<h2>'+(id?esc(c.nome||'Cliente'):'Nova cliente')+'</h2><p class="sub">Medidas do corpo em centímetros (circunferências), tal como no questionário.</p>'+
+ '<div class="grid">'+fld('Nome','nome',c.nome)+fld('Instagram ou contacto','instagram',c.instagram)+sel('Público','publico',c.publico,PUBLICO)+fld('Tamanho habitual','tamanho',c.tamanho,'text',' placeholder="M / 38 na Zara"')+'</div>'+
+ '<h3>Medidas (cm)</h3><div class="grid4">'+fld('Peito','peito',c.peito,'number')+fld('Cintura','cintura',c.cintura,'number')+fld('Anca','anca',c.anca,'number')+fld('Entrepernas','entrepernas',c.entrepernas,'number')+fld('Altura','altura',c.altura,'number')+'</div>'+
+ '<h3>Estilo</h3><div class="grid">'+fld('Estilo','estilo',c.estilo,'text',' placeholder="clássico, casual, romântico"')+fld('Cores de que gosta','gosta',c.gosta)+fld('Cores a evitar','evita',c.evita)+fld('Não usa','naoUsa',c.naoUsa,'text',' placeholder="saias curtas, decotes"')+fld('Orçamento por caixa (€)','orcamento',c.orcamento,'number')+'</div>'+
+ '<div style="margin-top:12px">'+area('Notas (o que serviu, o que voltou)','notas',c.notas)+'</div>'+
+ '<label class="chk"><input type="checkbox" name="consent"'+(c.consent?' checked':'')+'> Deu consentimento para guardar estes dados</label>'+
+ (cx.length?'<h3>Caixas</h3><div class="rows">'+cx.map(b=>'<button class="row" data-act="caixa" data-id="'+esc(b.id)+'"><span class="chip estado">'+esc(b.estado)+'</span><span>'+esc(b.titulo||'')+'<br><span class="s">'+dataPT(b.data)+(b.estado==='Fechada'?' · ficou com '+((b.pecas||[]).length-num(b.devolvidas))+' de '+(b.pecas||[]).length:'')+'</span></span><span class="s">'+eur0(b.recebido??b.preco)+'</span></button>').join('')+'</div>':'')+
+ '<div class="bar"><button class="btn pri" data-act="guardarCliente">Guardar</button>'+(id?'<button class="btn" data-act="caixaPara" data-id="'+esc(id)+'">Nova caixa para ela</button>'+(S.ai?'<button class="btn ai" data-act="respPara" data-id="'+esc(id)+'">Responder</button><button class="btn ai" data-act="fichaMsgPara" data-id="'+esc(id)+'">Atualizar com mensagem</button>':'')+'<button class="btn ghost dealc" data-act="apagarCliente" data-id="'+esc(id)+'">Apagar</button>':'')+'</div>');
+}
+
+/* ---- nova caixa / pack ---- */
+function sheetNova(tipo,clienteId){
+ S.nova={tipo,clienteId:clienteId||'',tema:'',publico:'Mulher',tamanho:'',n:5,preco:tipo==='Pack temático'?49:79,sel:[],titulo:'',nota:'',porque:{}};
+ drawNova();
+}
+function drawNova(){
+ const N=S.nova,pk=N.tipo==='Pack temático';const cli=S.clientes.find(c=>c.id===N.clienteId);
+ abrir('<h2>'+(pk?'Novo pack temático':'Nova caixa personalizada')+'</h2><p class="sub">'+(pk?'Um conjunto pronto para o drop de domingo.':'Só aparecem peças em stock cujas medidas servem à cliente.')+'</p>'+
+ '<div class="grid">'+(pk?'<label class="f"><span>Tema</span><input data-n="tema" value="'+esc(N.tema)+'" placeholder="Outono casual"></label><label class="f"><span>Público</span><select data-n="publico" data-redraw="1">'+PUBLICO.map(o=>'<option'+(o===N.publico?' selected':'')+'>'+o+'</option>').join('')+'</select></label><label class="f"><span>Tamanho alvo</span><input data-n="tamanho" value="'+esc(N.tamanho)+'" placeholder="M"></label>'
+  :'<label class="f"><span>Cliente</span><select data-n="clienteId" data-redraw="1"><option value="">Escolher…</option>'+S.clientes.map(c=>'<option value="'+esc(c.id)+'"'+(c.id===N.clienteId?' selected':'')+'>'+esc(c.nome)+'</option>').join('')+'</select></label>')+
+ '<label class="f"><span>Número de peças</span><input data-n="n" type="number" min="2" max="8" value="'+N.n+'"></label><label class="f"><span>Preço (€)</span><input data-n="preco" type="number" step="any" value="'+N.preco+'"></label></div>'+
+ (cli?'<p class="hint">'+esc([cli.tamanho,cli.estilo,cli.evita?'evita '+cli.evita:''].filter(Boolean).join(' · '))+'</p>':'')+
+ '<div class="tools" style="margin-top:14px">'+(S.ai?'<button class="btn ai" data-act="aiCaixa">Montar com IA</button>':'')+'<span class="hint" id="aiCx"></span></div>'+
+ '<label class="f"><span>Título</span><input data-n="titulo" value="'+esc(N.titulo)+'" placeholder="Outono de escritório"></label>'+
+ '<h3>Peças <span class="hint" id="selInfo"></span></h3><div id="cands"></div>'+
+ '<div style="margin-top:12px"><label class="f"><span>'+(pk?'Texto do pack para o Instagram':'Nota para a cliente (vai escrita à mão na caixa)')+'</span><textarea data-n="nota" id="notaTxt">'+esc(N.nota)+'</textarea></label></div>'+
+ '<div class="bar"><button class="btn pri" data-act="guardarNova">Guardar '+(pk?'pack':'caixa')+'</button><button class="btn" data-act="copiar" data-id="notaTxt">Copiar texto</button></div>');
+ drawCands();
+}
+function drawCands(){
+ const N=S.nova,pk=N.tipo==='Pack temático';const cli=pk?null:S.clientes.find(c=>c.id===N.clienteId);
+ const el=$('#cands');if(!el)return;
+ if(!pk&&!cli){el.innerHTML='<p class="hint">Escolha a cliente para ver as peças que lhe servem.</p>';return}
+ const L=candidatos(cli,pk?N.publico:(cli.publico||''));
+ N.sel=N.sel.filter(id=>L.some(x=>x.p.id===id));
+ const soma=N.sel.reduce((s,id)=>s+num((pecaById(id)||{}).preco),0);
+ $('#selInfo').textContent=N.sel.length+' escolhidas · valor em separado '+eur0(soma);
+ el.innerHTML=L.length?'<div class="rows">'+L.slice(0,40).map(({p,f})=>'<label class="row" style="cursor:pointer"><input type="checkbox" data-sel="'+esc(p.id)+'"'+(N.sel.includes(p.id)?' checked':'')+' style="width:20px;height:20px"><span><span class="t">'+esc(p.marca||'Sem marca')+'</span> <span class="s">'+esc([p.tipo,p.tamanho,p.cor].filter(Boolean).join(' · '))+'</span><br><span class="s '+(f.ok===true?'okc':'')+'">'+esc(f.t||medidasTxt(p))+'</span>'+(N.porque[p.id]?'<br><span class="s">'+esc(N.porque[p.id])+'</span>':'')+'</span><span class="thumbs"><span>'+imgOr(p)+'</span></span></label>').join('')+'</div>':'<div class="empty"><b>Sem peças compatíveis</b>Não há peças em stock que sirvam'+(cli?' a '+esc(cli.nome):'')+'. Meça as peças ou junte stock.</div>';
+}
+async function aiCaixa(b){
+ const N=S.nova,pk=N.tipo==='Pack temático';const cli=pk?null:S.clientes.find(c=>c.id===N.clienteId);const out=$('#aiCx');
+ if(!pk&&!cli){out.textContent='Escolha primeiro a cliente.';return}
+ const L=candidatos(cli,pk?N.publico:(cli.publico||'')).slice(0,30);
+ if(!L.length){out.textContent='Não há peças compatíveis em stock.';return}
+ const lista=L.map(({p,f})=>({id:p.id,marca:p.marca,tipo:p.tipo,tamanho:p.tamanho,cor:p.cor,estilo:p.estilo,estacao:p.estacao,estado:p.estado,preco:p.preco,ajuste:f.t}));
+ const alvo=pk?'Pack temático «'+(N.tema||'livre')+'», público '+N.publico+(N.tamanho?', tamanho '+N.tamanho:'')+'.':'Cliente: '+JSON.stringify({publico:cli.publico,tamanho:cli.tamanho,medidas:{peito:cli.peito,cintura:cli.cintura,anca:cli.anca,entrepernas:cli.entrepernas,altura:cli.altura},estilo:cli.estilo,gosta:cli.gosta,evita:cli.evita,nao_usa:cli.naoUsa,orcamento:cli.orcamento,notas:cli.notas,primeiro_nome:(cli.nome||'').split(' ')[0]});
+ busy(b,true,'A montar…');out.textContent='';
+ try{
+  const r=await aiJSON('És a stylist da Outra Dona, uma pequena loja de moda pré-amada com peças com história escolhidas a dedo. '+VOC+' '+alvo+' Escolhe até '+N.n+' peças da lista abaixo que formem um conjunto coerente, combinável entre si e adequado à estação atual (estamos em '+MESES[new Date().getMonth()]+'). Respeita as cores a evitar e o que a cliente não usa; prefere peças com ajuste confirmado. Responde apenas com JSON válido: {"titulo":"título curto e bonito","ids":["ids escolhidos"],"porque":{"id":"razão curta"},"nota":"'+(pk?'texto do pack para o Instagram: 3 frases, tom próximo, termina a convidar a escrever CAIXA por mensagem, sem hashtags':'nota curta e calorosa para a cliente, em português de Portugal, tratando-a por tu e pelo primeiro nome, 3 a 4 frases, assinada Equipa Outra Dona')+'"}. Peças: '+JSON.stringify(lista));
+  const ok=new Set(L.map(x=>x.p.id));const ids=(Array.isArray(r.ids)?r.ids:[]).filter(id=>ok.has(id)).slice(0,N.n);
+  if(!ids.length){out.textContent='A IA não encontrou um conjunto coerente. Escolha à mão.';return}
+  N.sel=ids;N.porque=r.porque||{};N.titulo=r.titulo||N.titulo;N.nota=r.nota||N.nota;
+  const t=$('#sheetBody [data-n=titulo]');if(t)t.value=N.titulo;const nt=$('#notaTxt');if(nt)nt.value=N.nota;
+  drawCands();out.textContent='Proposta pronta. Ajuste à vontade.';
+ }catch(e){out.textContent=aiErr(e)}finally{busy(b,false)}
+}
+async function guardarNova(){
+ const N=S.nova,pk=N.tipo==='Pack temático';
+ if(!pk&&!N.clienteId){toast('Escolha a cliente');return}
+ if(!N.sel.length){toast('Escolha pelo menos uma peça');return}
+ const cx=await guardar('caixas',{tipo:N.tipo,clienteId:pk?null:N.clienteId,tema:pk?N.tema:null,titulo:N.titulo||(pk?N.tema:'Caixa'),pecas:N.sel,preco:num(N.preco),nota:N.nota,estado:'Proposta',data:hoje(),embalagem:pk?1.5:2.5});
+ for(const id of N.sel){const p=pecaById(id);if(p)await guardar('pecas',{...p,stock:'Reservada',caixaId:cx.id})}
+ fechar();toast((pk?'Pack':'Caixa')+' guardado. As peças ficaram reservadas.');
+}
+
+/* ---- ver caixa ---- */
+function sheetCaixa(id){
+ const b=S.caixas.find(x=>x.id===id);if(!b)return;const cli=S.clientes.find(c=>c.id===b.clienteId);const ps=(b.pecas||[]).map(pecaById).filter(Boolean);
+ const fe=b.estado==='Fechada'||b.estado==='Cancelada';const ficou=b.ficou||ps.map(p=>p.id);const soma=ps.reduce((s,p)=>s+num(p.preco),0);
+ abrir('<h2>'+esc(b.titulo||'Caixa')+'</h2><p class="sub">'+esc(b.tipo==='Pack temático'?'Pack temático · '+(b.tema||''):'Para '+(cli?cli.nome:'cliente apagada'))+' · <span class="chip estado">'+esc(b.estado)+'</span> · criada a '+dataPT(b.data)+'</p>'+
+ '<p class="hint">Valor das peças em separado: '+eur0(soma)+' · preço da caixa: <b>'+eur0(b.preco)+'</b></p>'+
+ (!fe&&ps.some(isEst)?'<p class="warnc"><b>'+ps.filter(isEst).length+' peça(s) com medidas estimadas.</b> Meça-as com a fita antes de enviar a proposta à cliente.</p>':'')+'<h3>'+(fe?'Resultado':'Peças · marque as que a cliente ficou')+'</h3><div class="rows">'+ps.map(p=>'<label class="row"><input type="checkbox" name="ficou" value="'+esc(p.id)+'"'+(ficou.includes(p.id)?' checked':'')+(fe?' disabled':'')+' style="width:20px;height:20px"><span><span class="t">'+esc(p.marca||'Sem marca')+'</span> <span class="s">'+esc([p.tipo,p.tamanho].filter(Boolean).join(' · '))+'</span><br><span class="s">'+esc(medidasTxt(p))+(cli?' · '+esc(fit(p,cli).t):'')+'</span></span><span class="thumbs"><span>'+imgOr(p)+'</span></span></label>').join('')+'</div>'+
+ (fe?(b.estado==='Fechada'?'<p>Recebido: <b>'+eur(b.recebido)+'</b> · devolvidas: '+num(b.devolvidas)+'</p>':''):'<div class="grid" style="margin-top:12px">'+fld('Valor recebido (€)','recebido',b.recebido??b.preco,'number')+'</div>')+
+ '<div style="margin-top:12px"><label class="f"><span>'+(b.tipo==='Pack temático'?'Texto do pack':'Nota para a cliente')+'</span><textarea id="notaVer" name="nota">'+esc(b.nota||'')+'</textarea></label></div><div id="legOut"></div>'+
+ '<div class="bar">'+(b.estado==='Proposta'?'<button class="btn pri" data-act="enviada" data-id="'+esc(id)+'">Marcar como enviada</button>':'')+(b.estado==='Enviada'||b.estado==='Proposta'?'<button class="btn '+(b.estado==='Enviada'?'pri':'')+'" data-act="fecharCaixa" data-id="'+esc(id)+'">Fechar (pago)</button><button class="btn" data-act="cancelarCaixa" data-id="'+esc(id)+'">Cancelar</button>':'')+
+ '<button class="btn" data-act="copiar" data-id="notaVer">Copiar nota</button>'+(b.tipo==='Pack temático'&&!fe?'<button class="btn" data-act="pubCaixa" data-id="'+esc(id)+'">Publicar nas redes</button>':'')+(S.ai?'<button class="btn ai" data-act="aiLegenda" data-id="'+esc(id)+'">Legenda Instagram</button>'+(cli?'<button class="btn ai" data-act="respCaixa" data-id="'+esc(id)+'">Mensagem para a cliente</button>':''):'')+'<button class="btn ghost dealc" data-act="apagarCaixa" data-id="'+esc(id)+'">Apagar</button></div>');
+}
+async function fecharCaixa(id){
+ const b=S.caixas.find(x=>x.id===id);const ps=(b.pecas||[]).map(pecaById).filter(Boolean);
+ const ficou=[...document.querySelectorAll('#sheetBody input[name=ficou]:checked')].map(i=>i.value);
+ const rec=num(($('#sheetBody [name=recebido]')||{}).value);const nota=($('#notaVer')||{}).value;
+ const kept=ps.filter(p=>ficou.includes(p.id));const sum=kept.reduce((s,p)=>s+(num(p.preco)||1),0);
+ for(const p of ps){if(kept.includes(p))await guardar('pecas',{...p,stock:'Vendida',precoVendido:r2(rec*(num(p.preco)||1)/sum),dataVenda:hoje(),canal:b.tipo==='Pack temático'?'Pack':'Caixa',caixaId:b.id});else await guardar('pecas',{...p,stock:'Em stock',caixaId:null})}
+ await guardar('caixas',{...b,estado:kept.length?'Fechada':'Cancelada',recebido:kept.length?rec:0,ficou,devolvidas:ps.length-kept.length,fechada:hoje(),nota});
+ fechar();toast(kept.length?'Caixa fechada: '+kept.length+' peças vendidas, '+(ps.length-kept.length)+' voltaram ao stock.':'Caixa cancelada: as peças voltaram ao stock.');
+}
+async function cancelarCaixa(id){
+ const b=S.caixas.find(x=>x.id===id);for(const pid of b.pecas||[]){const p=pecaById(pid);if(p&&p.stock==='Reservada')await guardar('pecas',{...p,stock:'Em stock',caixaId:null})}
+ await guardar('caixas',{...b,estado:'Cancelada'});fechar();toast('Cancelada: as peças voltaram ao stock.');
+}
+async function aiLegenda(id,btn){
+ const b=S.caixas.find(x=>x.id===id);const ps=(b.pecas||[]).map(pecaById).filter(Boolean);busy(btn,true,'A escrever…');
+ try{const t=await aiText('Escreve a legenda de um post de Instagram da Outra Dona (moda pré-amada, peças com história escolhidas a dedo) a mostrar '+(b.tipo==='Pack temático'?'o pack «'+(b.titulo||b.tema)+'» por '+eur0(b.preco):'uma caixa personalizada montada para uma cliente (sem dizer o nome dela)')+'. Peças: '+JSON.stringify(ps.map(p=>({marca:p.marca,tipo:p.tipo,cor:p.cor,tamanho:p.tamanho})))+'. Português de Portugal, tom próximo, 4 a 6 frases curtas, gancho na primeira linha, termina com «Escreve CAIXA por mensagem». '+VOC+' Depois, numa linha à parte, 6 hashtags. Sem emojis em excesso. Responde só com a legenda.');
+  $('#legOut').innerHTML='<div class="out" id="legTxt">'+esc(t)+'</div><div class="tools" style="margin-top:8px"><button class="btn sm" data-act="copiar" data-id="legTxt">Copiar legenda</button></div>';
+ }catch(e){toast(aiErr(e))}finally{busy(btn,false)}
+}
+
+/* ---- marca ---- */
+function sheetMarca(id){
+ const b=id?{...S.marcas.find(x=>x.id===id)}:{publico:'Mulher'};S.ed={c:'marcas',o:b};const r=id?realMarca(b.marca):null;
+ abrir('<h2>'+(id?esc(b.marca):'Nova marca')+'</h2><p class="sub just">O preço de revenda deve vir de artigos <b>vendidos</b> na Vinted, não dos que estão à venda.</p><div class="grid">'+fld('Marca','marca',b.marca)+sel('Público','publico',b.publico,PUBLICO)+fld('Revenda média (€)','revenda',b.revenda,'number')+fld('Pagar até (€) · vazio = revenda ÷ 4','maxCompra',b.maxCompra,'number')+'</div>'+
+ (r?'<p class="hint">Nas suas vendas: '+r.n+' peças a '+eur0(r.m)+' em média.</p>':'')+'<div style="margin-top:12px">'+area('Notas (peças que mais vendem)','notas',b.notas)+'</div><label class="chk"><input type="checkbox" name="estimativa"'+(b.estimativa?' checked':'')+'> Valor estimado, ainda por confirmar</label>'+
+ '<div class="bar"><button class="btn pri" data-act="guardarMarca">Guardar</button>'+(id?'<button class="btn ghost dealc" data-act="apagarMarca" data-id="'+esc(id)+'">Apagar</button>':'')+'</div>');
+}
+async function aiMarcas(btn){
+ busy(btn,true,'A pensar…');
+ try{
+  const ja=S.marcas.map(m=>m.marca);
+  const r=await aiJSON('Lista 10 marcas de roupa (mulher e criança) que em Portugal se revendem bem em segunda mão na Vinted, com preço típico de venda acima de 12 € por peça em bom estado. Não incluas estas: '+JSON.stringify(ja)+'. Responde apenas com JSON válido: {"marcas":[{"marca":"","publico":"Mulher ou Criança","revenda_media":0,"notas":"peças que mais vendem"}]}. revenda_media é uma estimativa em euros.');
+  const L=(r&&Array.isArray(r.marcas)?r.marcas:[]).filter(m=>m&&m.marca&&!marcaRadar(m.marca)&&num(m.revenda_media)>0);
+  for(const m of L)await guardar('marcas',{marca:m.marca,publico:PUBLICO.includes(m.publico)?m.publico:'Mulher',revenda:num(m.revenda_media),notas:m.notas||'',estimativa:true});
+  toast(L.length?L.length+' marcas juntadas como estimativa. Confirme os valores nos artigos vendidos.':'Sem marcas novas.');
+ }catch(e){toast(aiErr(e))}finally{busy(btn,false)}
+}
+
+/* ---- avaliar achado ---- */
+function sheetAvaliar(){
+ S.ed={c:'avisos',o:{origem:'Vinted'},blob:null};
+ abrir('<h2>Avaliar um achado</h2><p class="sub just">Junte o print do anúncio e/ou escreva os dados. A decisão segue a regra do plano: comprar só se a revenda for pelo menos 4 vezes o custo com portes.</p>'+
+ '<div class="photo-row"><div class="ph-big" id="phPrev">'+silh('Camisola','')+'</div><div class="ph-actions"><label class="btn"><input type="file" accept="image/*" id="fotoIn" hidden>Print do anúncio</label><p class="hint">Opcional, mas ajuda a IA a ler a marca, o estado e o preço.</p></div></div>'+
+ '<div class="grid">'+fld('Marca','marca','')+fld('Peça','peca','','text',' placeholder="blazer, vestido…"')+fld('Tamanho','tamanho','')+fld('Estado','estado','')+fld('Preço pedido (€)','preco','','number')+fld('Portes (€)','portes','','number')+sel('Onde','origem','Vinted',['Vinted','Micolet','Outro'])+fld('Link do anúncio','link','','url')+'</div>'+
+ '<div id="avOut"></div><div class="bar"><button class="btn pri" data-act="correrAval">'+(S.ai?'Avaliar com IA':'Avaliar pelo radar')+'</button></div>');
+}
+async function correrAval(btn){
+ const f=ler($('#sheetBody'));const out=$('#avOut');const blob=S.ed.blob;
+ const radar=S.marcas.map(m=>{const r=realMarca(m.marca);return {marca:m.marca,revenda_media:r&&r.n>=3?r.m:m.revenda}});
+ let r={};busy(btn,true,'A avaliar…');
+ try{
+  if(S.ai){const opts=blob&&S.aiImg?{images:[await shrink(blob,1024,.8)]}:{};
+   r=await aiJSON('És compradora experiente de roupa em segunda mão para revenda em Portugal. Avalia este achado. Dados escritos: '+JSON.stringify({marca:f.marca,peca:f.peca,tamanho:f.tamanho,estado:f.estado,preco_pedido:f.preco,portes:f.portes,origem:f.origem})+'. Radar de marcas da loja (preço médio de revenda): '+JSON.stringify(radar)+'. '+(opts.images?'A imagem é um print do anúncio: lê marca, peça, tamanho, estado e preço se aparecerem. ':'')+'Estima o preço provável de venda desta peça em segunda mão em Portugal (artigos vendidos na Vinted), em euros; se a marca estiver no radar, usa esse valor como base. Responde apenas com JSON válido: {"marca":"","peca":"","tipo":"um de: '+TIPOS.join(', ')+'","tamanho":"","preco_pedido":0,"revenda_estimada":0,"razao":"1 a 2 frases","riscos":"curto ou vazio"}',opts)}
+  const marca=f.marca||r.marca||'';const br=marcaRadar(marca);const real=br?realMarca(br.marca):null;
+  const revenda=real&&real.n>=3?real.m:(br?num(br.revenda):num(r.revenda_estimada));
+  const preco=has(f.preco)?f.preco:num(r.preco_pedido);const portes=num(f.portes);
+  const v=veredicto(revenda,preco+portes);
+  if(!S.ai&&!br){out.innerHTML='<p class="warnc">Esta marca não está no radar. Junte-a ao radar ou use a IA.</p>';return}
+  const av={data:hoje(),marca,peca:f.peca||r.peca||'',tipo:TIPOS.includes(r.tipo)?r.tipo:'Camisola',tamanho:f.tamanho||r.tamanho||'',estado:f.estado,preco,portes,origem:f.origem,link:f.link,revenda:r2(revenda),mult:r2(v.mult),veredicto:v.v,razao:r.razao||(br?'Baseado no radar: '+br.marca+' revende por ~'+eur0(revenda)+'.':''),riscos:r.riscos||'',status:'Por avaliar'};
+  if(blob)Object.assign(av,await subirFoto(blob));
+  await guardar('avisos',av);fechar();S.tab='radar';render();
+  toast(v.v==='Comprar'?'Bom achado: '+n1(v.mult)+'× o custo. Ficou no radar para decidir.':'Avaliado: '+v.v.toLowerCase()+'.');
+ }catch(e){out.innerHTML='<p class="warnc">'+esc(aiErr(e))+'</p>'}finally{busy(btn,false)}
+}
+
+/* ---- verificar achados (feito pelo Claude, na conversa) ---- */
+const APP_URL='https://claude.ai/artifact/AGWKetqUMaZxUpmD1ciGgP';
+function pedidoVerif(){
+ const f=ler($('#sheetBody'));const sites=[f.vinted?'Vinted':'',f.micolet?'Micolet':''].filter(Boolean);
+ const M=[...S.marcas].sort((a,b)=>num(b.revenda)-num(a.revenda)).slice(0,num(f.nMarcas)||12);
+ return 'Verificação de achados para a Outra Dona.\n\nNo navegador (com a sessão já iniciada), abre '+(sites.join(' e ')||'a Vinted')+' e procura, para cada marca abaixo, peças '+(f.publico==='Todos'?'':'de '+f.publico.toLowerCase()+' ')+(f.tamanhos?'nos tamanhos '+f.tamanhos+' ':'')+'publicadas nos últimos '+(num(f.dias)||2)+' dias, abaixo do preço máximo indicado. Usa a pesquisa normal do site, como uma pessoa a navegar, sem automatizar nada.\n\nMarcas e preço máximo a pagar:\n'+M.map(b=>'• '+b.marca+': até '+eur(maxCompra(b))+' (revende por ~'+eur0(b.revenda)+')').join('\n')+'\n\nPara cada achado que cumpra a regra (revenda de pelo menos 4 vezes o custo com portes, e acima de 12 €), regista-o no radar da app Outra Dona ('+APP_URL+'), coleção «avisos», com: data, marca, peca, tipo, tamanho, estado, preco, portes, origem, link, revenda, mult, veredicto («Comprar» ou «Talvez»), razao, riscos e status «Por avaliar». Não compres nada. No fim, guarda a data e a hora em config/geral, no campo ultimaVerif, e diz-me o resumo.';
+}
+function sheetVerificar(){
+ const tam=[...new Set(S.clientes.map(c=>(c.tamanho||'').split('/')[0].trim()).filter(Boolean))].slice(0,5).join(', ');
+ const u=cfg().ultimaVerif;
+ abrir('<h2>Verificar achados</h2><p class="sub just">A app não consegue abrir a Vinted nem a Micolet. Quem faz a verificação é o Claude, na conversa, com o navegador onde a sua mulher já tem sessão iniciada, como uma pessoa a navegar. Os bons achados aparecem depois no radar, «por avaliar».</p>'+
+ (u?'<p class="hint">Última verificação: <b>'+esc(u)+'</b></p>':'')+
+ '<div class="grid"><label class="chk"><input type="checkbox" name="vinted" checked> Vinted</label><label class="chk"><input type="checkbox" name="micolet" checked> Micolet</label>'+sel('Público','publico','Mulher',['Mulher','Criança','Todos'])+fld('Tamanhos','tamanhos',tam||'S, M, 36, 38')+fld('Publicadas nos últimos (dias)','dias',2,'number')+fld('Quantas marcas do radar','nMarcas',Math.min(12,S.marcas.length||12),'number')+'</div>'+
+ (S.marcas.length?'':'<p class="warnc">O radar ainda não tem marcas. Junte algumas no separador Radar.</p>')+
+ '<h3>Pedido para o Claude</h3><div class="out" id="verTxt"></div>'+
+ '<ol class="hint" style="margin:12px 0 0;padding-left:20px"><li>Carregue em «Copiar pedido».</li><li>Abra uma conversa com o Claude e cole o pedido.</li><li>Quando terminar, os achados aparecem no radar com o aviso no topo da app.</li></ol>'+
+ '<div class="bar"><button class="btn pri" data-act="copiar" data-id="verTxt">Copiar pedido</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir o Claude</a></div>');
+ $('#verTxt').textContent=pedidoVerif();
+}
+
+/* ---------- ações ---------- */
+const ACT={
+ tab:id=>{S.tab=id;render();window.scrollTo(0,0)},
+ fechar:()=>fechar(),
+ novaPeca:()=>sheetPeca(null),
+ peca:id=>sheetPeca(id),
+ guardarPeca:()=>guardarPeca(),
+ apagarPeca:async id=>{if(S.ed&&S.ed.confirm!==id){S.ed.confirm=id;toast('Carregue outra vez em Apagar para confirmar.');return}await apagar('pecas',id);fechar()},
+ aiFoto:(id,b)=>aiFoto(b),aiDesc:(id,b)=>aiDesc(b),
+ novaCliente:()=>sheetCliente(null),cliente:id=>sheetCliente(id),
+ guardarCliente:async()=>{await guardar('clientes',{...S.ed.o,...ler($('#sheetBody'))});fechar();toast('Cliente guardada')},
+ apagarCliente:async id=>{if(S.ed&&S.ed.confirm!==id){S.ed.confirm=id;toast('Carregue outra vez em Apagar para confirmar.');return}await apagar('clientes',id);fechar()},
+ caixaPara:id=>sheetNova('Personalizada',id),
+ novaCaixa:()=>sheetNova('Personalizada'),novoPack:()=>sheetNova('Pack temático'),
+ aiCaixa:(id,b)=>aiCaixa(b),guardarNova:()=>guardarNova(),
+ caixa:id=>sheetCaixa(id),
+ enviada:async id=>{const b=S.caixas.find(x=>x.id===id);await guardar('caixas',{...b,estado:'Enviada',enviada:hoje(),nota:($('#notaVer')||{}).value??b.nota});sheetCaixa(id);toast('Marcada como enviada')},
+ fecharCaixa:id=>fecharCaixa(id),cancelarCaixa:id=>cancelarCaixa(id),
+ aiLegenda:(id,b)=>aiLegenda(id,b),
+ apagarCaixa:async id=>{if(!S.ed||S.ed.confirm!==id){S.ed={confirm:id};toast('Carregue outra vez em Apagar para confirmar.');return}const b=S.caixas.find(x=>x.id===id);for(const pid of (b&&b.pecas)||[]){const p=pecaById(pid);if(p&&p.stock==='Reservada')await guardar('pecas',{...p,stock:'Em stock',caixaId:null})}await apagar('caixas',id);fechar()},
+ novaMarca:()=>sheetMarca(null),marca:id=>sheetMarca(id),
+ guardarMarca:async()=>{const o={...S.ed.o,...ler($('#sheetBody'))};if(!o.marca){toast('Escreva a marca');return}await guardar('marcas',o);fechar()},
+ apagarMarca:async id=>{await apagar('marcas',id);fechar()},
+ aiMarcas:(id,b)=>aiMarcas(b),
+ avaliar:()=>sheetAvaliar(),correrAval:(id,b)=>correrAval(b),
+ comprei:async id=>{const a=S.avisos.find(x=>x.id===id);await guardar('avisos',{...a,status:'Comprado'});sheetPeca(null,{marca:a.marca,tipo:a.tipo||'Camisola',tamanho:a.tamanho,custo:a.preco,portes:a.portes,origem:a.origem==='Micolet'?'Micolet':a.origem==='Vinted'?'Vinted':'Outro',preco:a.revenda,foto:a.foto,fotoLocal:a.fotoLocal,notas:a.peca?'Achado: '+a.peca:''})},
+ descartar:async id=>{const a=S.avisos.find(x=>x.id===id);await guardar('avisos',{...a,status:'Descartado'})},
+ apagarAviso:id=>apagar('avisos',id),
+ per:id=>{S.per=id;render()},
+ verificar:()=>sheetVerificar(),
+ lote:()=>sheetLote(),correrLote:(id,b)=>correrLote(b),
+ paradas:()=>sheetParadas(),aiParadas:(id,b)=>aiParadas(b),packParadas:()=>packParadas(),
+ baixar:async id=>{const p=pecaById(id);const s=S.par.sug[id]||sugestaoRegra(p);await guardar('pecas',{...p,preco:Math.round(s.novo),notas:((p.notas?p.notas+'\n':'')+'Preço baixado de '+eur0(p.preco)+' a '+dataPT(hoje())).trim()});const L=S.pecas.filter(x=>x.stock==='Em stock'&&dias(x.entrada)>45).sort((a,b)=>dias(b.entrada)-dias(a.entrada));delete S.par.sug[id];$('#parList').innerHTML=parList(L);toast('Preço atualizado')},
+ mic:()=>mic(),aplMed:()=>aplicarMedidas(),aiMed:(id,b)=>aiMedidas(b),
+ config:()=>sheetConfig(),guardarConfig:async()=>{await guardar('config',{...S.ed.o,...ler($('#sheetBody')),id:'geral'});fechar();toast('Dados guardados')},
+ fichaMsg:()=>sheetFichaMsg(null),fichaMsgPara:id=>sheetFichaMsg(id),correrFicha:(id,b)=>correrFicha(b),
+ responder:()=>sheetResponder(),respPara:id=>sheetResponder(id),
+ respCaixa:id=>{const b=S.caixas.find(x=>x.id===id);sheetResponder(b.clienteId,{Proposta:'Proposta de caixa enviada',Enviada:'Seguimento 7 dias depois',Fechada:'Seguimento 7 dias depois'}[b.estado]||'Outra',id)},
+ correrResp:(id,b)=>correrResp($('#sheetBody [data-act=correrResp]')||b),
+ planSemana:(id,b)=>planSemana(b),
+ calcPreco:()=>{const o=ler($('#sheetBody'));if(!num(o.custo)){toast('Escreva primeiro o custo');return}const el=$('#sheetBody [name=preco]');el.value=precoAlvo(o);regra()},
+ pubPeca:id=>sheetPublicar('peca',id),pubCaixa:id=>sheetPublicar('caixa',id),porFila:()=>porFila(),aiPub:(id,b)=>aiPub(b),
+ tirarFila:async id=>{if(!S.ed||S.ed.confirm!==id){S.ed={confirm:id};toast('Carregue outra vez em Tirar para confirmar.');return}await apagar('fila',id);S.ed=null},
+ copiar:async(id)=>{const el=document.getElementById(id);if(!el)return;const t=el.value??el.textContent;try{await navigator.clipboard.writeText(t);toast('Copiado')}catch(e){if(el.select){el.select()}else{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('Texto selecionado: copie com Ctrl+C')}},
+ limparEx:async()=>{for(const c of COLS){for(const x of S[c].filter(x=>x.ex))await apagar(c,x.id)}toast('Exemplos apagados. O mural é seu.')}
+};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab]');if(t){ACT.tab(t.dataset.tab);return}
+ const b=e.target.closest('[data-act]');if(!b)return;
+ if(b.tagName==='A')return;
+ e.preventDefault();const f=ACT[b.dataset.act];if(f)f(b.dataset.id,b,e);
+});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')fechar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)fechar()});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='q'){S.f.q=el.value;$('#wall').innerHTML=wallHTML();return}
+ if(el.id==='cq'){S.cq=el.value;const y=scrollY;render();const n=$('#cq');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}scrollTo(0,y);return}
+ if(el.dataset&&el.dataset.n&&S.nova){const k=el.dataset.n;S.nova[k]=el.type==='number'?num(el.value):el.value;if(!el.dataset.redraw)return}
+ if(['custo','portes','preco','prep','refVinted'].includes(el.name))regra();
+ if(MED.includes(el.name)&&el.closest('#sheetBody')&&el.isTrusted!==false&&e.isTrusted)setF('medOrigem','Medida à mão');
+ if($('#verTxt')&&['tamanhos','dias','nMarcas'].includes(el.name))$('#verTxt').textContent=pedidoVerif();
+});
+document.addEventListener('change',async e=>{
+ if(e.target.id==='impFotos'){const f=e.target.files[0];e.target.value='';if(f)importarFotos(f);return}
+ const el=e.target;
+ if(el.id==='fStock'){S.f.stock=el.value;render();return}
+ if(el.id==='fTipo'){S.f.tipo=el.value;render();return}
+ if(el.id==='verT'){S.verTratados=el.checked;render();return}
+ if(el.dataset&&el.dataset.redraw&&S.nova){S.nova[el.dataset.n]=el.value;S.nova.sel=[];S.nova.porque={};drawNova();return}
+ if(el.dataset&&el.dataset.sel&&S.nova){const id=el.dataset.sel;S.nova.sel=el.checked?[...new Set([...S.nova.sel,id])]:S.nova.sel.filter(x=>x!==id);drawCands();return}
+ if(el.id==='semSel'){S.semSel=el.value;render();return}
+ if($('#verTxt')&&['vinted','micolet','publico'].includes(el.name)){$('#verTxt').textContent=pedidoVerif();return}
+ if(el.dataset&&el.dataset.feito!==undefined){const w=S.semanas.find(x=>x.id===S.semSel);if(w){const posts=(w.posts||[]).map((p,i)=>i===Number(el.dataset.feito)?{...p,feito:el.checked}:p);await guardar('semanas',{...w,posts})}return}
+ if(el.id==='loteIn'&&el.files){const fs=[...el.files].slice(0,30);S.lote.files=fs;$('#loteInfo').textContent=fs.length+(fs.length===1?' foto escolhida':' fotos escolhidas')+(el.files.length>30?' (máximo 30)':'');
+  $('#loteProg').innerHTML=fs.map(f=>{const u=URL.createObjectURL(f);return '<div><img src="'+u+'" alt=""><span class="s">'+esc(f.name)+'</span><span class="s">à espera</span></div>'}).join('');
+  $('#loteProg').querySelectorAll('div').forEach(d=>{const s=d.querySelectorAll('.s');s[0].className='hint';s[1].className='s hint'});return}
+ if(el.id==='fotoIn'&&el.files&&el.files[0]){
+  try{const blob=await shrink(el.files[0],1400,.84);S.ed.blob=blob;if(S.ed.c==='msg'){$('#phPrev').textContent='Print junto: '+el.files[0].name}else{const u=URL.createObjectURL(blob);$('#phPrev').innerHTML='<img src="'+u+'" alt="">'}}catch(err){toast('Não foi possível ler a imagem')}
+ }
+});
+render();ligar();
+}
+</script>
+</body>
+</html>
