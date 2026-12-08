@@ -952,7 +952,7 @@ async function linkCaixa(id){
  const msg='Olá'+(cli&&cli.nome?' '+cli.nome.split(' ')[0]:'')+'! Preparámos uma proposta para si 💌 Veja as peças, as medidas e os preços neste link e escolha as que quer: '+url;
  const out=$('#legOut');if(out)out.innerHTML='<p class="hint just">Envie este link à cliente (Instagram ou WhatsApp). Ela vê as fotos e as medidas, escolhe as peças e diz o que achou das outras. A resposta aparece aqui na caixa.</p><label class="f"><span>Mensagem com o link</span><textarea id="linkMsg">'+esc(msg)+'</textarea></label><div class="bar" style="position:static;border:0;padding:0;background:none"><button class="btn" data-act="copiar" data-id="linkMsg">Copiar mensagem</button><a class="btn" target="_blank" rel="noopener" href="'+esc(url)+'">Ver como a cliente vê</a></div>';
  try{await navigator.clipboard.writeText(msg);toast('Mensagem com o link copiada')}catch(e){}
- if(b.estado==='Proposta'){const x=S.caixas.find(y=>y.id===id);await guardar('caixas',{...x,estado:'Enviada'})}
+ if(b.estado==='Proposta'&&b.tipo!=='Pack temático'){const x=S.caixas.find(y=>y.id===id);await guardar('caixas',{...x,estado:'Enviada'})}
 }
 function aplicarResp(id){const b=S.caixas.find(x=>x.id===id);const q=new Set((b.resposta&&b.resposta.escolhidas)||[]);document.querySelectorAll('#sheetBody input[name=ficou]').forEach(i=>{i.checked=q.has(i.value)});toast('Marquei as peças que a cliente escolheu')}
 function sheetCaixa(id){
