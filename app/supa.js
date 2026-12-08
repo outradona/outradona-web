@@ -48,7 +48,7 @@ const assets={
 async function chamar(prompt,opts){
   opts=opts||{};
   const imgs=[];for(const b of (opts.images||[]))imgs.push({data:await toB64(b),type:b.type||'image/jpeg'});
-  const {data,error}=await sb.functions.invoke('ia',{body:{prompt,images:imgs,tier:opts.modelTier==='fast'?'fast':'default'}});
+  const {data,error}=await sb.functions.invoke('ia',{body:{prompt,images:imgs,tier:opts.modelTier==='fast'?'fast':'default',max_tokens:opts.maxTokens||3500}});
   if(error){let m='';try{const c=await error.context.json();m=c.message||c.error}catch(e){}
     const e=new Error(m||error.message);if(/429/.test(String(error.context&&error.context.status)))e.code='rate_limited';throw e}
   return {text:data.text||''};
