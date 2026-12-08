@@ -29,6 +29,7 @@ p.txt,.just{text-align:justify;hyphens:auto}
 </head>
 <body>
 <style>
+html,body{overflow-x:hidden;max-width:100%}
 .top{background:var(--amora);color:#fff;padding:18px max(4vw,16px) 0;position:relative}
 .top-in{max-width:1240px;margin:0 auto}
 .brand{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;padding-bottom:16px;border-bottom:2px dashed rgb(255 255 255 / .28)}
@@ -55,7 +56,11 @@ p.txt,.just{text-align:justify;hyphens:auto}
  .tabs .lg{display:none}.tabs .sh{display:inline}
  .tabs .pill{position:absolute;top:2px;right:calc(50% - 22px);min-width:18px;height:18px;font-size:11px}
  .brand{border-bottom:0;padding-bottom:18px}
- .hb{width:100%}.hb .btn{flex:1}
+ .hb{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.hb .btn{width:100%;min-width:0;padding:0 10px;font-size:14px}
+ .brand{flex-wrap:wrap}
+ .tools .btn{flex:1 1 auto;padding:0 12px;font-size:14px;min-width:0}
+ .tools input{flex:1 1 100%}
+ .btn{white-space:normal;text-align:center;line-height:1.15}
 }
 .strip{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 0 0;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--deal) 12%,var(--bg));border:1px solid color-mix(in srgb,var(--deal) 35%,var(--line))}
 .note{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:var(--panel);font-size:15px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -454,7 +459,7 @@ function vPecas(){
  const st=S.pecas.filter(p=>p.stock==='Em stock'),old=st.filter(p=>dias(p.entrada)>60).length,inv=st.reduce((s,p)=>s+num(p.custo)+num(p.portes),0);
  const par=st.filter(p=>dias(p.entrada)>45).length,rv=S.pecas.filter(p=>p.rever).length;
  return '<h2>Mural de peças</h2><p class="sub">'+st.length+' em stock, '+eur0(inv)+' investidos'+(old?' · <span class="dealc">'+old+(old===1?' parada':' paradas')+' há mais de 60 dias</span>':'')+(rv?' · '+rv+' por rever':'')+'</p>'+
- '<div class="tools"><button class="btn" data-act="lote">Fotos em lote</button><label class="btn">Importar fotos (ficheiro do Claude)<input type="file" id="impFotos" accept=".json,application/json" hidden></label><button class="btn" data-act="paradas">Rever paradas'+(par?' <span class="pill">'+par+'</span>':'')+'</button></div>'+
+ '<div class="tools"><button class="btn" data-act="lote">Fotos em lote</button><label class="btn">Importar fotos<input type="file" id="impFotos" accept=".json,application/json" hidden></label><button class="btn" data-act="paradas">Rever paradas'+(par?' <span class="pill">'+par+'</span>':'')+'</button></div>'+
  '<div class="tools"><input id="q" type="search" placeholder="Procurar marca, cor, estilo…" value="'+esc(S.f.q)+'" aria-label="Procurar">'+
  '<select id="fStock" aria-label="Estado">'+['Em stock','Reservada','Vendida','Por rever','Todas'].map(o=>'<option'+(o===S.f.stock?' selected':'')+'>'+o+'</option>').join('')+'</select>'+
  '<select id="fTipo" aria-label="Tipo"><option value="">Todos os tipos</option>'+TIPOS.map(o=>'<option'+(o===S.f.tipo?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></div><div id="wall">'+wallHTML()+'</div>';
