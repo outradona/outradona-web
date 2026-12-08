@@ -297,7 +297,46 @@ async function shrink(file,max,q){
  }finally{URL.revokeObjectURL(url)}
 }
 const fotoSrc=o=>o&&o.foto?(/^https:\/\//.test(o.foto)?o.foto:'/_blob/'+encodeURIComponent(o.foto)):(o&&o.fotoLocal&&(window.__sb||!/^https?:/.test(o.fotoLocal))?o.fotoLocal:'');
-async function fotoBlob(o){if(o._blob)return o._blob;const s=fotoSrc(o);if(!s)return null;try{const r=await fetch(s);return r.ok?await r.blob():null}catch(e){return null}}
+const PROXY='https://omvwffdfkxprkhlyglxl.supabase.co/functions/v1/foto?u=';
+async function fotoBlob(o){if(o._blob)return o._blob;const s=fotoSrc(o);if(!s)return null;const u=/^https:\/\//.test(s)&&!/supabase\.co\//.test(s)?PROXY+encodeURIComponent(s):s;try{const r=await fetch(u);return r.ok?await r.blob():null}catch(e){return null}}
+const imgDe=b=>new Promise((ok,ko)=>{const i=new Image();const u=URL.createObjectURL(b);i.onload=()=>{ok(i)};i.onerror=ko;i.src=u});
+function rr(x,c,y,w,h,r){x.beginPath();x.moveTo(c+r,y);x.arcTo(c+w,y,c+w,y+h,r);x.arcTo(c+w,y+h,c,y+h,r);x.arcTo(c,y+h,c,y,r);x.arcTo(c,y,c+w,y,r);x.closePath()}
+function caber(x,img,X,Y,W,H){const k=Math.min(W/img.width,H/img.height);const w=img.width*k,h=img.height*k;x.drawImage(img,X+(W-w)/2,Y+(H-h)/2,w,h)}
+function fundoMarca(x,W,H){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#fbe6ec');g.addColorStop(1,'#f1dcc8');x.fillStyle=g;x.fillRect(0,0,W,H)}
+let _bgr=null;
+async function fundoLimpo(){
+ const o=S.ed.o;const msg=$('#aiMsg');const blob=S.ed.blob||await fotoBlob(o);if(!blob){toast('Não consegui abrir a foto desta peça.');return}
+ msg.textContent='A preparar o recorte… (da primeira vez descarrega o modelo, cerca de 40 MB, pode demorar 1 a 2 minutos)';
+ try{
+  if(!_bgr)_bgr=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
+  const cut=await _bgr.removeBackground(blob,{output:{format:'image/png'},progress:(k,a,b)=>{if(b)msg.textContent='A descarregar o modelo… '+Math.round(a/b*100)+'%'}});
+  msg.textContent='A compor a foto…';
+  const img=await imgDe(cut);const W=1080,H=1350;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  fundoMarca(x,W,H);x.save();x.shadowColor='rgba(60,30,40,.18)';x.shadowBlur=40;x.shadowOffsetY=18;caber(x,img,W*.08,H*.07,W*.84,H*.84);x.restore();
+  const out=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));
+  if(!o.fotoOriginal&&(o.foto||o.fotoLocal))o.fotoOriginal=o.foto||o.fotoLocal;
+  S.ed.blob=out;$('#phPrev').innerHTML='<img src="'+URL.createObjectURL(out)+'" alt="">';
+  msg.textContent='Pronto: só o fundo mudou, a peça fica igual. Carregue em «Guardar» para ficar com esta foto (a original fica guardada).';
+ }catch(e){msg.textContent='Não foi possível limpar o fundo: '+(e.message||e)}
+}
+async function imagemPack(id){
+ const b=S.caixas.find(x=>x.id===id);if(!b)return;const ps=(b.pecas||[]).map(pecaById).filter(Boolean);const out=$('#legOut');
+ out.innerHTML='<p class="hint">A montar a imagem do pack…</p>';
+ const imgs=[];for(const p of ps.slice(0,6)){const bl=await fotoBlob(p);if(bl){try{imgs.push(await imgDe(bl))}catch(e){}}}
+ if(!imgs.length){out.innerHTML='<p class="warnc">As peças deste pack não têm fotos que eu consiga abrir.</p>';return}
+ const W=1080,H=1350;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');fundoMarca(x,W,H);
+ try{await document.fonts.load('64px "DM Serif Display"')}catch(e){}
+ x.fillStyle='#3a2229';x.textAlign='center';x.font='64px "DM Serif Display", Georgia, serif';x.fillText(b.titulo||'Pack',W/2,125);
+ x.font='30px system-ui, sans-serif';x.fillStyle='#7a5a63';x.fillText((b.tema&&b.tema!==b.titulo?b.tema+' · ':'')+ps.length+' peças'+(num(b.preco)?' · '+num(b.preco).toFixed(0)+' €':''),W/2,178);
+ const T=215,B=H-120,L=50,R=W-50,g=22,n=imgs.length;let cells=[];
+ const grid=(c,r)=>{const cw=(R-L-g*(c-1))/c,ch=(B-T-g*(r-1))/r;const a=[];for(let j=0;j<r;j++)for(let i=0;i<c;i++)a.push([L+i*(cw+g),T+j*(ch+g),cw,ch]);return a};
+ if(n===1)cells=grid(1,1);else if(n===2)cells=grid(2,1);else if(n===3){const cw=(R-L-g)/2,ch=(B-T-g)/2;cells=[[L,T,cw,B-T],[L+cw+g,T,cw,ch],[L+cw+g,T+ch+g,cw,ch]]}else if(n===4)cells=grid(2,2);else cells=grid(3,2);
+ imgs.forEach((im,i)=>{const [X,Y,w,h]=cells[i];x.save();x.shadowColor='rgba(60,30,40,.15)';x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle='#fff';rr(x,X,Y,w,h,22);x.fill();x.restore();x.save();rr(x,X,Y,w,h,22);x.clip();caber(x,im,X+14,Y+14,w-28,h-28);x.restore()});
+ x.fillStyle='#3a2229';x.font='40px "DM Serif Display", Georgia, serif';x.fillText('Outra Dona',W/2,H-58);x.font='24px system-ui, sans-serif';x.fillStyle='#7a5a63';x.fillText('outradona.pt · @outradona.pt',W/2,H-24);
+ const bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));const up=await subirFoto(bl);
+ if(up.foto){await guardar('caixas',{...b,capa:up.foto});out.innerHTML='<p class="hint">Imagem do pack guardada. Vai ser a primeira foto quando publicar nas redes.</p><img src="'+esc(up.foto)+'" alt="" style="width:100%;border-radius:14px">'}
+ else out.innerHTML='<p class="warnc">A imagem foi montada mas não ficou guardada.</p><img src="'+up.fotoLocal+'" alt="" style="width:100%;border-radius:14px">';
+}
 async function subirFoto(blob){
  if(S.assets){try{const r=await S.assets.upload(blob);return {foto:r.id}}catch(e){toast('A foto não foi guardada: '+(e.message||e))}}
  return {fotoLocal:URL.createObjectURL(blob)};
@@ -515,7 +554,7 @@ function sheetPeca(id,pre){
  const p=id?{...pecaById(id)}:{stock:'Em stock',entrada:hoje(),origem:'Micolet',publico:'Mulher',tipo:'Camisola',estado:'Muito bom',estacao:'Todo o ano',...(pre||{})};
  S.ed={c:'pecas',o:p,blob:null};
  abrir('<h2>'+(id?esc(p.marca||'Peça'):'Nova peça')+'</h2><p class="sub">'+(id?'Entrou a '+dataPT(p.entrada)+' · '+dias(p.entrada)+' dias':'Fotografe a peça inteira; se der, com a etiqueta visível.')+'</p>'+
- '<div class="photo-row"><div class="ph-big" id="phPrev">'+imgOr(p)+'</div><div class="ph-actions"><label class="btn"><input type="file" accept="image/*" id="fotoIn" hidden>'+(fotoSrc(p)?'Trocar foto':'Escolher foto')+'</label>'+(S.ai&&S.aiImg?'<button class="btn ai" data-act="aiFoto">Analisar foto com IA</button>':'')+'<p class="hint just" id="aiMsg">A IA identifica marca, tipo, cor, estado e o preço provável de revenda.</p></div></div>'+
+ '<div class="photo-row"><div class="ph-big" id="phPrev">'+imgOr(p)+'</div><div class="ph-actions"><label class="btn"><input type="file" accept="image/*" id="fotoIn" hidden>'+(fotoSrc(p)?'Trocar foto':'Escolher foto')+'</label>'+(S.ai&&S.aiImg?'<button class="btn ai" data-act="aiFoto">Analisar foto com IA</button>':'')+(window.__sb&&fotoSrc(p)?'<button class="btn ai" data-act="fundoLimpo">Fundo limpo (IA)</button>':'')+'<p class="hint just" id="aiMsg">A IA identifica marca, tipo, cor, estado e o preço provável de revenda.</p></div></div>'+
  '<div class="grid">'+fld('Marca','marca',p.marca)+sel('Tipo','tipo',p.tipo,TIPOS)+sel('Público','publico',p.publico,PUBLICO)+fld('Tamanho da etiqueta','tamanho',p.tamanho)+fld('Cor','cor',p.cor)+fld('Estilo','estilo',p.estilo,'text',' placeholder="clássico, escritório"')+sel('Estação','estacao',p.estacao,ESTACAO)+sel('Estado','estado',p.estado,ESTADO)+'</div>'+
  '<div style="margin-top:12px">'+fld('Defeitos','defeitos',p.defeitos)+'</div>'+
  '<h3>Medidas em cm (peça deitada)</h3><div class="voz"><label class="f"><span>Dite ou escreva as medidas</span><input id="medTxt" placeholder="axila 47, cintura 40, comprimento 70"></label><button class="btn mic" id="micBtn" data-act="mic"'+(S.dict?'':' hidden')+'>Ditar</button><button class="btn apl" data-act="aplMed">Aplicar</button></div><p class="hint" id="medMsg"></p>'+
@@ -743,7 +782,7 @@ function legendaBase(ps,pk){
  return '«'+(pk.titulo||pk.tema||'Pack')+'» · '+ps.length+' peças por '+eur0(pk.preco)+'\n\n'+ps.map((p,i)=>(i+1)+'. '+L(p).replace(/\n/g,' · ')).join('\n')+'\n\nEscreve PACK por mensagem para o reservares.\n\n#outradona #modapreamada #pecascomhistoria #packderoupa #modasustentavel'}
 function sheetPublicar(kind,id){
  const pk=kind==='caixa'?S.caixas.find(x=>x.id===id):null;const ps=pk?(pk.pecas||[]).map(pecaById).filter(Boolean):[pecaById(id)].filter(Boolean);
- const fx=p=>p.foto||(/^https:\/\//.test(p.fotoLocal||'')?p.fotoLocal:'');const fotos=ps.map(fx).filter(Boolean).slice(0,10);const semFoto=ps.filter(p=>!fx(p)).length;
+ const fx=p=>p.foto||(/^https:\/\//.test(p.fotoLocal||'')?p.fotoLocal:'');const fotos=[...(pk&&pk.capa?[pk.capa]:[]),...ps.map(fx).filter(Boolean)].slice(0,10);const semFoto=ps.filter(p=>!fx(p)).length;
  S.ed={c:'fila',o:{tipo:kind,ref:id,titulo:pk?(pk.titulo||'Pack'):[ps[0].marca,ps[0].tipo].filter(Boolean).join(' · '),fotos,pecas:ps.map(p=>p.id)}};
  const ja=S.fila.find(f=>f.ref===id&&f.estado!=='Erro');
  abrir('<h2>Publicar nas redes</h2><p class="sub just">A publicação entra na fila. O Claude trata da fila uma vez por dia: põe as fotos num endereço público e agenda-a na Metricool para o Instagram @outradona.pt.</p>'+
@@ -889,7 +928,7 @@ function sheetCaixa(id){
  (fe?(b.estado==='Fechada'?'<p>Recebido: <b>'+eur(b.recebido)+'</b> · devolvidas: '+num(b.devolvidas)+'</p>':''):'<div class="grid" style="margin-top:12px">'+fld('Valor recebido (€)','recebido',b.recebido??b.preco,'number')+'</div>')+
  '<div style="margin-top:12px"><label class="f"><span>'+(b.tipo==='Pack temático'?'Texto do pack':'Nota para a cliente')+'</span><textarea id="notaVer" name="nota">'+esc(b.nota||'')+'</textarea></label></div><div id="legOut"></div>'+
  '<div class="bar">'+(b.estado==='Proposta'?'<button class="btn pri" data-act="enviada" data-id="'+esc(id)+'">Marcar como enviada</button>':'')+(b.estado==='Enviada'||b.estado==='Proposta'?'<button class="btn '+(b.estado==='Enviada'?'pri':'')+'" data-act="fecharCaixa" data-id="'+esc(id)+'">Fechar (pago)</button><button class="btn" data-act="cancelarCaixa" data-id="'+esc(id)+'">Cancelar</button>':'')+
- '<button class="btn" data-act="copiar" data-id="notaVer">Copiar nota</button>'+(b.tipo==='Pack temático'&&!fe?'<button class="btn" data-act="pubCaixa" data-id="'+esc(id)+'">Publicar nas redes</button>':'')+(S.ai?'<button class="btn ai" data-act="aiLegenda" data-id="'+esc(id)+'">Legenda Instagram</button>'+(cli?'<button class="btn ai" data-act="respCaixa" data-id="'+esc(id)+'">Mensagem para a cliente</button>':''):'')+'<button class="btn ghost dealc" data-act="apagarCaixa" data-id="'+esc(id)+'">Apagar</button></div>');
+ '<button class="btn" data-act="copiar" data-id="notaVer">Copiar nota</button>'+(b.tipo==='Pack temático'&&window.__sb?'<button class="btn ai" data-act="imagemPack" data-id="'+esc(id)+'">Imagem do pack</button>':'')+(b.tipo==='Pack temático'&&!fe?'<button class="btn" data-act="pubCaixa" data-id="'+esc(id)+'">Publicar nas redes</button>':'')+(S.ai?'<button class="btn ai" data-act="aiLegenda" data-id="'+esc(id)+'">Legenda Instagram</button>'+(cli?'<button class="btn ai" data-act="respCaixa" data-id="'+esc(id)+'">Mensagem para a cliente</button>':''):'')+'<button class="btn ghost dealc" data-act="apagarCaixa" data-id="'+esc(id)+'">Apagar</button></div>');
 }
 async function fecharCaixa(id){
  const b=S.caixas.find(x=>x.id===id);const ps=(b.pecas||[]).map(pecaById).filter(Boolean);
@@ -982,7 +1021,7 @@ const ACT={
  fechar:()=>fechar(),
  novaPeca:()=>sheetPeca(null),
  peca:id=>sheetPeca(id),
- guardarPeca:()=>guardarPeca(),
+ guardarPeca:()=>guardarPeca(),fundoLimpo:()=>fundoLimpo(),imagemPack:id=>imagemPack(id),
  apagarPeca:async id=>{if(S.ed&&S.ed.confirm!==id){S.ed.confirm=id;toast('Carregue outra vez em Apagar para confirmar.');return}await apagar('pecas',id);fechar()},
  aiFoto:(id,b)=>aiFoto(b),aiDesc:(id,b)=>aiDesc(b),
  novaCliente:()=>sheetCliente(null),cliente:id=>sheetCliente(id),
