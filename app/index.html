@@ -882,23 +882,25 @@ const ESTADOS_V=['Novo com etiquetas','Novo sem etiquetas','Muito bom','Bom','Sa
 function sheetVender(){
  S.vd={files:[],r:null,id:null};
  abrir('<h2>Anunciar na Vinted</h2><p class="sub just">Tire ou escolha as fotos da peça (inclua a etiqueta da marca e do tamanho, e algum defeito). A IA escreve o título e a descrição, preenche marca, tamanho, estado e categoria, e sugere o preço. Depois é só colar na app da Vinted.</p>'+
- '<label class="btn pri" style="display:inline-flex;align-items:center;cursor:pointer">Escolher fotos<input type="file" id="vdFiles" accept="image/*" multiple hidden></label>'+
+ '<p class="hint">Tem várias peças? <a href="#" data-act="loteVinted">Enviar fotos de várias peças de uma vez</a></p><label class="btn pri" style="display:inline-flex;align-items:center;cursor:pointer">Escolher fotos<input type="file" id="vdFiles" accept="image/*" multiple hidden></label>'+
  '<div id="vdThumbs" style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0"></div><div class="grid">'+fld('Quanto custou? (€, opcional)','vdCusto','','number')+fld('Origem','vdOrigem','Micolet')+'</div><div id="vdOut"></div>'+
  '<div class="bar"><button class="btn pri" data-act="vdIA" id="vdBtn" disabled>Criar anúncio com IA</button></div>');
  $('#vdFiles').onchange=e=>{S.vd.files=[...e.target.files].slice(0,20);$('#vdThumbs').innerHTML=S.vd.files.map(f=>'<img src="'+URL.createObjectURL(f)+'" style="width:72px;height:90px;object-fit:cover;border-radius:10px">').join('');$('#vdBtn').disabled=!S.vd.files.length};
 }
+async function prepararAnuncio(files,custo,origem){
+  const imgs=[];for(const f of files.slice(0,4))imgs.push(await shrink(f,1024,.8));
+  const radar=S.marcas.map(m=>({marca:m.marca,revenda:m.revenda,real:realMarca(m.marca)}));
+  const r=await aiJSON('És a vendedora da Outra Dona na Vinted Portugal. Analisa as fotos desta peça (podem mostrar a etiqueta, o tamanho e defeitos) e prepara o anúncio. '+VOC+' Regras: título com marca, tipo de peça, cor e tamanho, no máximo 60 caracteres, sem emojis nem maiúsculas a mais; descrição em português de Portugal, curta e honesta (3 a 6 frases): o que é, como fica, tecido se visível, estado real e defeitos, medidas se as souberes estimar, e termina com «Envio rápido e cuidado.» e 4 hashtags; nada de inventar a marca se não for visível. Preço: o valor a que uma peça igual se vende de facto na Vinted em Portugal, pelo estado e pela marca; usa o radar como referência quando a marca lá estiver. Responde só com JSON: {"titulo":"","descricao":"","marca":"","tipo":"um de: '+TIPOS.join(', ')+'","publico":"Mulher, Homem ou Criança","categoria":"caminho da categoria na Vinted, ex.: Mulher > Roupa > Vestidos > Vestidos midi","tamanho":"","cor":"","material":"","estado":"um de: '+ESTADOS_V.join(', ')+'","defeitos":"","preco":0,"preco_minimo":0,"confianca":"baixa, média ou alta","nota":"1 frase para a vendedora: o que confirmar antes de publicar"}. Radar: '+JSON.stringify(radar),{images:imgs});
+  const fotos=[];for(const f of files){const blob=await shrink(f,1600,.88);const up=await subirFoto(blob);if(up.foto)fotos.push(up.foto)}
+  const est=(r.estado||'').startsWith('Novo com')?'Novo com etiqueta':(r.estado||'').startsWith('Novo')?'Muito bom':(['Muito bom','Bom'].includes(r.estado)?r.estado:'Bom');
+    const o=await guardar('pecas',{stock:'Em stock',entrada:hoje(),origem,publico:pick(r.publico,PUBLICO)||'Mulher',tipo:pick(r.tipo,TIPOS)||'Camisa/Blusa',marca:r.marca||'',tamanho:r.tamanho||'',cor:r.cor||'',estado:est,defeitos:r.defeitos||'',preco:num(r.preco),custo:custo||undefined,foto:fotos[0],fotos,titulo:r.titulo,categoriaVinted:r.categoria||'',anuncio:(r.titulo||'')+'\n\n'+(r.descricao||''),estacao:'Todo o ano',paraVinted:true});
+  return {r,o};
+}
 async function vdIA(b){
  const V=S.vd;if(!V.files.length)return;busy(b,true,'A analisar as fotos…');
  try{
-  const imgs=[];for(const f of V.files.slice(0,4))imgs.push(await shrink(f,1024,.8));
-  const radar=S.marcas.map(m=>({marca:m.marca,revenda:m.revenda,real:realMarca(m.marca)}));
-  const r=await aiJSON('És a vendedora da Outra Dona na Vinted Portugal. Analisa as fotos desta peça (podem mostrar a etiqueta, o tamanho e defeitos) e prepara o anúncio. '+VOC+' Regras: título com marca, tipo de peça, cor e tamanho, no máximo 60 caracteres, sem emojis nem maiúsculas a mais; descrição em português de Portugal, curta e honesta (3 a 6 frases): o que é, como fica, tecido se visível, estado real e defeitos, medidas se as souberes estimar, e termina com «Envio rápido e cuidado.» e 4 hashtags; nada de inventar a marca se não for visível. Preço: o valor a que uma peça igual se vende de facto na Vinted em Portugal, pelo estado e pela marca; usa o radar como referência quando a marca lá estiver. Responde só com JSON: {"titulo":"","descricao":"","marca":"","tipo":"um de: '+TIPOS.join(', ')+'","publico":"Mulher, Homem ou Criança","categoria":"caminho da categoria na Vinted, ex.: Mulher > Roupa > Vestidos > Vestidos midi","tamanho":"","cor":"","material":"","estado":"um de: '+ESTADOS_V.join(', ')+'","defeitos":"","preco":0,"preco_minimo":0,"confianca":"baixa, média ou alta","nota":"1 frase para a vendedora: o que confirmar antes de publicar"}. Radar: '+JSON.stringify(radar),{images:imgs});
-  V.r=r;V.categoria=r.categoria;
-  const fotos=[];for(const f of V.files){const blob=await shrink(f,1600,.88);const up=await subirFoto(blob);if(up.foto)fotos.push(up.foto)}
-  const est=(r.estado||'').startsWith('Novo com')?'Novo com etiqueta':(r.estado||'').startsWith('Novo')?'Muito bom':(['Muito bom','Bom'].includes(r.estado)?r.estado:'Bom');
   const custo=num(($('#sheetBody input[name="vdCusto"]')||{}).value);const origem=(($('#sheetBody input[name="vdOrigem"]')||{}).value)||'';
-  const o=await guardar('pecas',{stock:'Em stock',entrada:hoje(),origem,publico:pick(r.publico,PUBLICO)||'Mulher',tipo:pick(r.tipo,TIPOS)||'Camisa/Blusa',marca:r.marca||'',tamanho:r.tamanho||'',cor:r.cor||'',estado:est,defeitos:r.defeitos||'',preco:num(r.preco),custo:custo||undefined,foto:fotos[0],fotos,titulo:r.titulo,categoriaVinted:r.categoria||'',anuncio:(r.titulo||'')+'\n\n'+(r.descricao||''),estacao:'Todo o ano',paraVinted:true});
-  V.id=o&&o.id;V.fotos=fotos;vdMostrar();
+  const {r,o}=await prepararAnuncio(V.files,custo,origem);V.r=r;V.id=o&&o.id;vdMostrar();
  }catch(e){toast(aiErr(e))}finally{busy(b,false)}
 }
 function vdMostrar(){
@@ -911,6 +913,38 @@ function vdMostrar(){
  '<p class="hint just">Na Vinted escolha as fotos guardadas, cole o título e a descrição e escolha a categoria, a marca, o tamanho, o estado e o preço indicados acima. A peça já ficou guardada no mural da app.</p>'+
  '<div class="bar"><button class="btn pri" data-act="vdFeito">Já publiquei</button></div>';
  const bar=$('#vdBtn');if(bar)bar.closest('.bar').remove();
+}
+function sheetLoteVinted(){
+ S.lv={files:[],cortes:new Set()};
+ abrir('<h2>Várias peças de uma vez</h2><p class="sub just">Escolha todas as fotos de uma vez (até 60), tiradas peça a peça e por ordem. A app separa-as por peça; confirme a separação tocando na foto onde começa cada peça nova. Depois a IA prepara um anúncio para cada peça.</p>'+
+ '<label class="btn pri" style="display:inline-flex;align-items:center;cursor:pointer">Escolher fotos<input type="file" id="lvFiles" accept="image/*" multiple hidden></label>'+
+ '<div class="grid" style="margin-top:12px">'+fld('Origem','lvOrigem','Micolet')+'</div><div id="lvGrupos" style="margin-top:12px"></div><p class="hint" id="lvMsg"></p>'+
+ '<div class="bar"><button class="btn pri" data-act="lvIA" id="lvBtn" disabled>Preparar anúncios com IA</button></div>');
+ $('#lvFiles').onchange=e=>{
+  const F=[...e.target.files].slice(0,60).sort((a,b)=>a.lastModified-b.lastModified);S.lv.files=F;S.lv.cortes=new Set([0]);
+  const ts=F.map(f=>f.lastModified);const spread=ts.length>1?ts[ts.length-1]-ts[0]:0;
+  if(spread>10000){for(let i=1;i<F.length;i++)if(ts[i]-ts[i-1]>40000)S.lv.cortes.add(i)}
+  else{for(let i=3;i<F.length;i+=3)S.lv.cortes.add(i)}
+  S.lv.auto=spread>10000;lvDesenhar();
+ };
+}
+function lvGrupos(){const g=[];S.lv.files.forEach((f,i)=>{if(S.lv.cortes.has(i)||!g.length)g.push([]);g[g.length-1].push(f)});return g}
+function lvDesenhar(){
+ const G=lvGrupos();let k=0;
+ $('#lvGrupos').innerHTML=(S.lv.auto?'<p class="hint just">Separei pelas horas a que as fotos foram tiradas.</p>':'<p class="note just">Não consegui ler as horas das fotos: separei de 3 em 3. Toque na primeira foto de cada peça para acertar.</p>')+
+  G.map((g,n)=>'<div style="margin:8px 0"><b>Peça '+(n+1)+'</b> <span class="hint">('+g.length+' fotos)</span><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">'+g.map(f=>{const i=k++;return '<img data-act="lvCorte" data-id="'+i+'" src="'+URL.createObjectURL(f)+'" title="Começa aqui uma peça nova" style="width:64px;height:80px;object-fit:cover;border-radius:10px;cursor:pointer;'+(S.lv.cortes.has(i)&&i>0?'outline:3px solid #8c1d40;':'')+'">'}).join('')+'</div></div>').join('');
+ $('#lvBtn').disabled=!G.length;$('#lvBtn').textContent='Preparar '+G.length+' anúncio'+(G.length>1?'s':'')+' com IA';
+}
+function lvCorte(i){i=+i;if(i===0)return;S.lv.cortes.has(i)?S.lv.cortes.delete(i):S.lv.cortes.add(i);lvDesenhar()}
+async function lvIA(b){
+ const G=lvGrupos();if(!G.length)return;const origem=(($('#sheetBody input[name="lvOrigem"]')||{}).value)||'';
+ busy(b,true,'A preparar…');let ok=0;
+ for(let n=0;n<G.length;n++){
+  $('#lvMsg').textContent='A preparar a peça '+(n+1)+' de '+G.length+'… (não feche esta janela)';
+  try{await prepararAnuncio(G[n],0,origem);ok++}catch(e){toast('Peça '+(n+1)+': '+aiErr(e))}
+ }
+ busy(b,false);fechar();S.f.stock='Por publicar na Vinted';render();
+ toast(ok+' de '+G.length+' anúncios prontos. Estão no mural em «Por publicar na Vinted».');
 }
 async function sheetPubVinted(id){
  const p=pecaById(id);if(!p)return;const a=(p.anuncio||'').split('\n');const tit=p.titulo||a[0]||'';const desc=a.slice(a[0]===tit?2:0).join('\n').trim();
@@ -1189,7 +1223,7 @@ const ACT={
  peca:id=>sheetPeca(id),
  guardarPeca:()=>guardarPeca(),fundoLimpo:()=>fundoLimpo(),aiCompras:(id,b)=>aiCompras(b),gerarModelo:id=>gerarModelo(id),imagemPack:id=>imagemPack(id),
  apagarPeca:async id=>{if(S.ed&&S.ed.confirm!==id){S.ed.confirm=id;toast('Carregue outra vez em Apagar para confirmar.');return}await apagar('pecas',id);fechar()},
- aiFoto:(id,b)=>aiFoto(b),aiDesc:(id,b)=>aiDesc(b),vender:()=>sheetVender(),vdIA:(id,b)=>vdIA(b),vdFotos:()=>vdFotos(),vdFeito:()=>vdFeito(),pubVinted:id=>sheetPubVinted(id),verPorPublicar:()=>{S.f.stock='Por publicar na Vinted';render()},
+ aiFoto:(id,b)=>aiFoto(b),aiDesc:(id,b)=>aiDesc(b),vender:()=>sheetVender(),loteVinted:()=>sheetLoteVinted(),lvCorte:id=>lvCorte(id),lvIA:(id,b)=>lvIA(b),vdIA:(id,b)=>vdIA(b),vdFotos:()=>vdFotos(),vdFeito:()=>vdFeito(),pubVinted:id=>sheetPubVinted(id),verPorPublicar:()=>{S.f.stock='Por publicar na Vinted';render()},
  novaCliente:()=>sheetCliente(null),cliente:id=>sheetCliente(id),
  guardarCliente:async()=>{await guardar('clientes',{...S.ed.o,...ler($('#sheetBody'))});fechar();toast('Cliente guardada')},
  apagarCliente:async id=>{if(S.ed&&S.ed.confirm!==id){S.ed.confirm=id;toast('Carregue outra vez em Apagar para confirmar.');return}await apagar('clientes',id);fechar()},
