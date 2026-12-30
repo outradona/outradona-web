@@ -90,10 +90,10 @@ function pedirPin(user){
   });
 }
 pronto=new Promise(async resolve=>{
-  const ok=async()=>{const {data}=await sb.rpc('e_equipa');return data===true};
-  const fim=async s=>{if(!(s.user.user_metadata||{}).pin)await pedirPin(s.user);resolve()};
+  const ok=async()=>{for(let i=0;i<3;i++){const {data,error}=await sb.rpc('e_equipa');if(!error)return data===true;await new Promise(r=>setTimeout(r,1500))}return null};
+  const fim=async s=>{let novo=false;try{novo=localStorage.getItem('od-novopin')==='1';localStorage.removeItem('od-novopin')}catch(e){}if(novo||!(s.user.user_metadata||{}).pin)await pedirPin(s.user);resolve();sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')location.reload()})};
   const {data:{session}}=await sb.auth.getSession();
-  if(session&&await ok()){await fim(session);return}
+  if(session){const v=await ok();if(v===true){await fim(session);return}if(v===null){document.body.insertAdjacentHTML('beforeend','<div id="entrada"><div class="ent-in"><h1>Outra Dona</h1><p>Sem ligação ao servidor. Verifique a internet e volte a abrir a app.</p><button onclick="location.reload()">Tentar outra vez</button></div></div>');return}}
   let modo='pin';const lembrado=(()=>{try{return localStorage.getItem('od-email')||''}catch(e){return ''}})();
   const g=document.createElement('div');g.id='entrada';document.body.appendChild(g);
   const draw=(aviso)=>{
@@ -103,12 +103,12 @@ pronto=new Promise(async resolve=>{
     g.querySelector('form').onsubmit=async e=>{e.preventDefault();const email=em.value.trim();try{localStorage.setItem('od-email',email)}catch(x){}
       if(modo==='pin'){msg.textContent='A entrar…';const {error}=await sb.auth.signInWithPassword({email,password:pin.value});
         if(error)msg.textContent='Email ou PIN errados. Se ainda não criaste PIN, entra por email.';return}
-      const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:true}});
+      try{localStorage.setItem('od-novopin','1')}catch(x){}const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:true}});
       msg.textContent=error?'Não foi possível enviar: '+error.message:'Link enviado para '+email+'. Abre o email neste aparelho.'};
   };
   draw(session?'Este email ('+session.user.email+') não faz parte da equipa.':'');
   if(session)await sb.auth.signOut();
   let feito=false;
-  sb.auth.onAuthStateChange(async(ev,s)=>{if(feito||!s)return;if(await ok()){feito=true;g.remove();await fim(s)}else{await sb.auth.signOut();modo='link';draw('Este email não faz parte da equipa.')}});
+  sb.auth.onAuthStateChange(async(ev,s)=>{if(feito||!s)return;if(await ok()===true){feito=true;g.remove();await fim(s)}else{await sb.auth.signOut();modo='link';draw('Este email não faz parte da equipa.')}});
 });
 })();

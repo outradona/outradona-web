@@ -413,12 +413,13 @@ function aiErr(e){
  if(c==='rate_limited')return 'Muitos pedidos seguidos. Tente daqui a um minuto.';
  return 'A IA não respondeu'+(e&&e.message?': '+e.message:'.');
 }
+async function semIA(){if(S.ai)return;S.ai=await Promise.race([use('sample'),new Promise(r=>setTimeout(()=>r(null),8000))]);if(!S.ai)throw new Error('a sessão terminou. Feche a app, volte a abri-la e entre de novo (o trabalho não se perdeu: as fotos continuam no telemóvel).')}
 async function aiJSON(prompt,opts){
- const r=await S.ai.json(prompt,{modelTier:'default',...(opts||{})});
+ await semIA();const r=await S.ai.json(prompt,{modelTier:'default',...(opts||{})});
  if(typeof r==='string'){const t=r.replace(/```json|```/g,'');const i=t.indexOf('{'),j=t.lastIndexOf('}');try{return JSON.parse(i>=0&&j>i?t.slice(i,j+1):t.trim())}catch(e){throw {message:'resposta inválida'}}}
  return r;
 }
-async function aiText(prompt){const r=await S.ai(prompt,{modelTier:'default'});return (r&&r.text)||''}
+async function aiText(prompt){await semIA();const r=await S.ai(prompt,{modelTier:'default'});return (r&&r.text)||''}
 function busy(b,on,txt){if(!b)return;if(on){b.dataset.t=b.textContent;b.textContent=txt||'A pensar…';b.disabled=true}else{b.textContent=b.dataset.t||b.textContent;b.disabled=false}}
 
 /* ---------- render ---------- */
