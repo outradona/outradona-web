@@ -898,7 +898,8 @@ async function prepararAnuncio(files,custo,origem){
   return {r,o};
 }
 async function vdIA(b){
- const V=S.vd;if(!V.files.length)return;busy(b,true,'A analisar as fotos…');
+ const V=S.vd;if(!V.files.length)return;
+ if(V.files.length>5){const F=V.files;sheetLoteVinted();$('#lvFiles').onchange({target:{files:F}});toast('São '+F.length+' fotos: parecem várias peças. Confirme a separação e carregue em «Preparar anúncios com IA».');return}busy(b,true,'A analisar as fotos…');
  try{
   const custo=num(($('#sheetBody input[name="vdCusto"]')||{}).value);const origem=(($('#sheetBody input[name="vdOrigem"]')||{}).value)||'';
   const {r,o}=await prepararAnuncio(V.files,custo,origem);V.r=r;V.id=o&&o.id;vdMostrar();
